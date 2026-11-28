@@ -397,7 +397,19 @@ const AcademicCatalog = (function () {
             { number: 7, name: 'Pipelining and Parallel Processing', file: 'EC502_Module7_Notes.pdf' }
           ]
         },
-        { code: 'EC503', name: 'Digital Communication and Stochastic Process', category: 'Professional Core', status: 'pending' },
+        {
+          code: 'EC503',
+          name: 'Digital Communication and Stochastic Process',
+          folder: '5th SEM/03. Digital Communication and Stochastic Process',
+          combinedPdf: 'EC503_Digital_Communication_and_Stochastic_Process.pdf',
+          category: 'Professional Core',
+          modules: [
+            { number: 1, name: 'Introduction to Stochastic Processes', file: 'EC503_Module1_Notes.pdf' },
+            { number: 2, name: 'Signal Vector Representation', file: 'EC503_Module2_Notes.pdf' },
+            { number: 3, name: 'Digital Data Transmission', file: 'EC503_Module3_Notes.pdf' },
+            { number: 4, name: 'Digital Modulation Techniques', file: 'EC503_Module4_Notes.pdf' }
+          ]
+        },
         { code: 'EC504', name: 'Digital Signal Processing', category: 'Professional Core', status: 'pending' },
         { code: 'PE-EC505A', name: 'Nano Electronics', category: 'Professional Elective', status: 'pending' },
         { code: 'PE-EC505B', name: 'Speech and Audio Processing', category: 'Professional Elective', status: 'pending' },

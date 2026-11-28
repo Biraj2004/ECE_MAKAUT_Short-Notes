@@ -1,0 +1,643 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC503}\;\color{mydark}--- Digital Communication and Stochastic Process}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 2 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC503 --- Module 2 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC503 --- Digital Communication and Stochastic Process}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:1T:0P \quad$\bullet$\quad 3.5 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 2 Exam Notes: Signal Vector Representation}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Signal Vector Representation}
+\begin{tcolorbox}[defbox,title={Signal space and orthonormal basis}]
+A signal space is the vector space spanned by the candidate waveforms over $[0,T]$. An orthonormal basis consists of mutually orthogonal unit-energy waveforms $\phi_k(t)$ spanning this space. A message point is the vector of projections of one waveform. The collection of these points is the signal constellation.
+\end{tcolorbox}
+
+\subsection{Inner Product, Energy, Distinguishability and Schwarz Inequality}
+For real finite-energy signals over $[0,T]$, the inner product, orthonormality condition, coordinates, and signal expansion are:
+\[
+\begin{aligned}
+\langle x,y\rangle&=\int_0^T x(t)y(t)\,dt,&
+\langle\phi_i,\phi_j\rangle&=\delta_{ij},\\
+s_{mk}&=\langle s_m,\phi_k\rangle,&
+s_m(t)&=\sum_{k=1}^{N}s_{mk}\phi_k(t).
+\end{aligned}
+\]
+For complex waveforms conjugate $y(t)$ inside the integral. For real signals, the signal energy $E_m$, Euclidean distance $d_{ij}$, and angle $\theta_{ij}$ between two signal vectors satisfy:
+\[
+ E_m=\|\mathbf s_m\|^2,\qquad
+ d_{ij}^2=\|\mathbf s_i-\mathbf s_j\|^2=E_i+E_j-2\langle s_i,s_j\rangle,\qquad
+ \cos\theta_{ij}=\frac{\langle s_i,s_j\rangle}{\sqrt{E_i E_j}}.
+\]
+\begin{itemize}[leftmargin=*]
+\item \textbf{Signal--Vector Analogy:} Just as a Euclidean vector has coordinates along orthogonal unit axes, a finite-energy signal has coordinates $s_{mk}$ along orthonormal unit-energy waveforms $\phi_k(t)$. Energy equals squared vector length ($\|\mathbf s_m\|^2$).
+\item \textbf{Distinguishability:} Distinct waveforms map to distinct constellation points. Under fixed AWGN power $N_0/2$, larger Euclidean distance $d_{ij}$ reduces pairwise error probability. For equal energy $E$, orthogonal signals give $d^2=2E$ ($\theta=90^\circ$) whereas antipodal signals give $d^2=4E$ ($\theta=180^\circ$).
+\item \textbf{Schwarz inequality.} For any two finite-energy signals, $|\langle x,y\rangle|^2\le\|x\|^2\|y\|^2$.
+  \begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item For real signals and $y\ne0$, expand the squared norm for real $\alpha$:
+  \[
+   \|x-\alpha y\|^2=\|x\|^2-2\alpha\langle x,y\rangle+\alpha^2\|y\|^2\ge0.
+  \]
+  \item Set $\alpha=\langle x,y\rangle/\|y\|^2$. The result is $\|x\|^2-|\langle x,y\rangle|^2/\|y\|^2\ge0$.
+  \item Equality holds when the residual vanishes, that is, $x=\alpha y$ in this proof.
+  \end{enumerate}
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Geometric Interpretation: Antipodal vs. Orthogonal Signal Constellations}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.25cm,y=1.15cm,font=\small]
+  % Left: Antipodal
+  \draw[->] (-2.2,0)--(2.2,0) node[right] {$\phi_1$};
+  \fill[myteal] (-1.4,0) circle (2.2pt) node[below=3pt] {$\mathbf{s}_0=(-\sqrt{E})$};
+  \fill[myteal] (1.4,0) circle (2.2pt) node[below=3pt] {$\mathbf{s}_1=(+\sqrt{E})$};
+  \draw[myred,<->,thick] (-1.35,0.45)--(1.35,0.45) node[midway,above] {$d_{\min}=2\sqrt{E}$};
+  \node[font=\footnotesize\bfseries] at (0,-1.15) {(a) Antipodal Signals ($\theta=180^\circ$)};
+
+  % Right: Orthogonal
+  \begin{scope}[xshift=5.6cm, yshift=-0.2cm]
+    \draw[->] (-0.4,0)--(2.3,0) node[right] {$\phi_1$};
+    \draw[->] (0,-0.3)--(0,1.9) node[above] {$\phi_2$};
+    \fill[myteal] (1.5,0) circle (2.2pt) node[below=3pt] {$\mathbf{s}_0=(\sqrt{E},0)$};
+    \fill[myteal] (0,1.5) circle (2.2pt) node[left=3pt] {$\mathbf{s}_1=(0,\sqrt{E})$};
+    \draw[myred,<->,thick] (1.45,0.05)--(0.05,1.45) node[midway,above right] {$d_{\min}=\sqrt{2E}$};
+    \node[font=\footnotesize\bfseries] at (0.9,-0.98) {(b) Orthogonal Signals ($\theta=90^\circ$)};
+  \end{scope}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Gram--Schmidt Orthogonalization}
+\begin{tcolorbox}[defbox,title={Gram--Schmidt procedure}]
+Gram--Schmidt constructs an orthonormal basis by subtracting projections onto previous basis functions and normalizing each nonzero residual.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item Start with the first nonzero waveform. Divide it by its energy norm to form $\phi_1$.
+\item For the next waveform form $u_m=s_m-\sum_k\langle s_m,\phi_k\rangle\phi_k$. Each previous basis function has zero inner product with $u_m$.
+\item If $\|u_m\|=0$, the waveform lies in the existing span. Otherwise append $\phi_{\mathrm{new}}=u_m/\|u_m\|$.
+\item Project every candidate onto the finished basis, including candidates that contributed no new axis.
+\end{enumerate}
+\begin{tcolorbox}[examplebox,title={Worked problem: build a basis and measure distance}]
+\textbf{Given.} On $0\le t<2$, $s_1$ equals $1$ on $[0,1)$ and $0$ on $[1,2)$. The signal $s_2$ equals $1$ throughout and $s_3=2s_1$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{First axis.} $E_1=1$, so $\phi_1=s_1$.
+\item \textbf{Second axis.} $\langle s_2,\phi_1\rangle=1$. The residual $s_2-\phi_1$ is $1$ on the second interval only. It already has unit energy, so it becomes $\phi_2$.
+\item \textbf{Third signal.} $s_3$ leaves zero residual. Project it onto the two existing axes along with $s_1$ and $s_2$.
+\end{enumerate}
+\[
+\mathbf s_1=(1,0),\quad \mathbf s_2=(1,1),\quad \mathbf s_3=(2,0),
+\qquad d_{23}=\sqrt{1^2+1^2}=\sqrt2.
+\]
+The second and third waveforms have positive inner product even though the axes are orthogonal.
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Signal constellation of the Gram--Schmidt example}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=2.1cm,y=1.55cm]
+\draw[->] (-0.22,0)--(2.83,0) node[right] {along $\phi_1$};
+\draw[->] (0,-0.32)--(0,1.47) node[above] {along $\phi_2$};
+\draw[dashed,gray] (0,1)--(1,1)--(1,0);
+\draw[myred,densely dotted,thick] (1,1)--(2,0) node[midway,above right] {$d_{23}$};
+\fill[myteal] (1,0) circle (1.7pt) node[below] {$\mathbf s_1$};
+\fill[myteal] (1,1) circle (1.7pt) node[above] {$\mathbf s_2$};
+\fill[myteal] (2,0) circle (1.7pt) node[below] {$\mathbf s_3$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Projection by inner products when the axes are not orthogonal}
+For linearly independent, nonorthonormal spanning waveforms $g_1,\ldots,g_N$, projections generally differ from expansion coefficients.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Form the Gram matrix.} Write $s(t)=\sum_jc_jg_j(t)$ and set $G_{ij}=\langle g_i,g_j\rangle$ for real signals.
+\item \textbf{Solve for coefficients.} Calculate the projections $\ell_i=\langle g_i,s\rangle$, then solve $\mathbf G\mathbf c=\boldsymbol\ell$.
+\item \textbf{Calculate energy.} Use $\mathbf c^\mathsf{T}\mathbf G\mathbf c$. For an orthonormal basis $\mathbf G=\mathbf I$, so the projections give the coefficients directly and energy is their squared norm.
+\end{enumerate}
+\begin{tcolorbox}[examplebox,title={Worked problem: compare nonorthogonal and orthonormal coordinates}]
+Use two unit-length time slots and represent each waveform by its constant values in the slots. Take $g_1=(1,0)$, $g_2=(1,1)$ and $s=(1,2)$. The projections are $(1,3)$. To find the coefficients in the original basis, solve
+\[
+ \mathbf G=\begin{bmatrix}1&1\\1&2\end{bmatrix},
+ \qquad
+ \mathbf G\begin{bmatrix}c_1\\c_2\end{bmatrix}
+ =\begin{bmatrix}1\\3\end{bmatrix}.
+\]
+Subtract the first row equation from the second to obtain $c_2=2$, then $c_1=-1$. The resulting vector $-g_1+2g_2=(1,2)$ has energy $5$. Gram--Schmidt gives axes $(1,0)$ and $(0,1)$, for which the same vector has coefficients $(1,2)$ and energy $1^2+2^2$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: a three-waveform basis without visible time slots}]
+On $0\le t\le1$, consider $s_1=1$, $s_2=t$ and $s_3=1-t$. First take $\phi_1=1$. The projection of $t$ on $\phi_1$ is $1/2$, so
+\[
+ u_2=t-\tfrac12,\quad \|u_2\|^2=\int_0^1(t-\tfrac12)^2\,dt=\tfrac1{12},
+ \quad \phi_2=\sqrt{12}(t-\tfrac12).
+\]
+The third waveform is $s_1-s_2$ and introduces no new dimension. Its coordinates are therefore the first vector minus the second:
+\[
+ \mathbf s_1=(1,0),\quad \mathbf s_2=(\tfrac12,1/\sqrt{12}),\quad
+ \mathbf s_3=(\tfrac12,-1/\sqrt{12}).
+\]
+The distance between the last two points is $2/\sqrt{12}$. Direct integration of $(2t-1)^2$ gives $d_{23}^2=1/3$, verifying the geometry.
+\end{tcolorbox}
+
+\section{Detection in Gaussian Noise}
+\begin{tcolorbox}[defbox,title={Likelihood and decision rule}]
+The likelihood of hypothesis $H_m$ is the conditional density of the observed vector given that $s_m$ was sent, viewed as a function of $m$. Maximum likelihood (ML) selects the largest likelihood. Maximum a posteriori (MAP) selects the largest posterior probability and minimizes average symbol error under equal error costs.
+\end{tcolorbox}
+
+\subsection{Projection of the noisy received waveform}
+In additive white Gaussian noise (AWGN) with two-sided PSD $N_0/2$, $r(t)=s_m(t)+n(t)$. Each correlator yields $r_k=s_{mk}+n_k$, where $n_k=\langle n,\phi_k\rangle$. The output vector noise is jointly Gaussian and
+\[
+\begin{aligned}
+\mathbb E[n_i n_j]
+ &=\int_0^T\int_0^T \tfrac{N_0}{2}\delta(t-u)\phi_i(t)\phi_j(u)\,dt\,du\\
+ &=\tfrac{N_0}{2}\delta_{ij}.
+\end{aligned}
+\]
+The components are independent with variance $N_0/2$. Components perpendicular to the signal space carry independent noise only. Coloured Gaussian noise generally requires whitening or a covariance-weighted distance.
+
+\subsection{Derivation of the optimum correlation receiver}
+\[
+p(\mathbf r\mid H_m)=(\pi N_0)^{-N/2}
+             \exp[-\|\mathbf r-\mathbf s_m\|^2/N_0].
+\]
+\begin{enumerate}[leftmargin=*]
+\item Take the logarithm. The likelihood decreases with squared distance, so ML selects the nearest point.
+\item Expand squared distance as $\|\mathbf r\|^2-2\mathbf r\cdot\mathbf s_m+E_m$. Drop the common term and maximise $\mathbf r\cdot\mathbf s_m-E_m/2$.
+\item For MAP add $(N_0/2)\ln P_m$ to the score, where $P_m$ is the prior probability. This follows from maximizing $\ln p(\mathbf r\mid H_m)+\ln P_m$. Equal priors reduce MAP to ML.
+\item Obtain $\mathbf r\cdot\mathbf s_m$ from the basis projections or a direct correlator per candidate. Sampling a matched filter with impulse response $s_m(T-t)$ at $T$ gives that same direct correlation value.
+\end{enumerate}
+\begin{tcolorbox}[tikzbox,title={Optimum correlation receiver in white Gaussian noise}]
+\centering
+\begin{tikzpicture}[>=Stealth,course/.style={draw=myteal,fill=hdrteal,rounded corners,align=center,text width=2.6cm,minimum height=1.05cm,font=\small}]
+\node[course] (bank) at (0,0) {Basis correlator\\bank};
+\node[course] (stats) at (4.1,0) {Scores and\\energy offsets};
+\node[course] (decision) at (8.2,0) {Maximum score\\decision};
+\draw[->] (-2.38,0) node[above] {$r(t)$} -- (bank);
+\draw[->] (bank)--node[above] {$\mathbf r$} (stats);
+\draw[->] (stats)--(decision);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Derivation of the matched filter}
+\begin{tcolorbox}[defbox,title={Matched filter}]
+A matched filter is a linear filter whose time-reversed, conjugated impulse response is proportional to the signal to be detected. Sampling its output at the chosen decision instant maximizes the output signal-to-noise ratio in white noise for that waveform.
+\end{tcolorbox}
+
+Take a real signal $s$ supported on $[0,T]$ and set $g(t)=h(T-t)$ over that interval.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Signal sample.} The output at $T$ is $\langle s,g\rangle$.
+\item \textbf{Noise variance.} White noise contributes $(N_0/2)\int |h(t)|^2\,dt$.
+\item \textbf{Filter support.} Energy outside the interval adds noise without contributing to the signal sample, so take $h$ supported on $[0,T]$.
+\end{itemize}
+Apply Schwarz to the sampled signal-to-noise ratio:
+\[
+ \mathrm{SNR}_{\rm out}=\frac{|\langle s,g\rangle|^2}{(N_0/2)\|g\|^2}
+       \le \frac{2\|s\|^2}{N_0}.
+\]
+Equality holds for $g=Ks$, or $h(t)=Ks(T-t)$. With complex input the convolution uses $h(t)=K s^*(T-t)$. A filter matched to $s_i-s_j$ directly forms the difference of two candidate correlations for a binary test. The bias still comes from energy and priors.
+\begin{tcolorbox}[tikzbox,title={Equivalent real-signal implementations at the decision instant}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,align=center,text width=3cm,minimum height=0.88cm,font=\small}]
+\node[b] (m) at (0,0) {Multiply by $s(t)$};
+\node[b] (i) at (4.25,0) {Integrate over $[0,T]$};
+\node[b] (h) at (0,-1.48) {Filter with $s(T-t)$};
+\node[b] (v) at (4.25,-1.48) {Sample at $T$};
+\draw[->] (-2.6,0) node[above] {$r(t)$}--(m);
+\draw[->] (-2.6,-1.48) node[above] {$r(t)$}--(h);
+\draw[->] (m)--(i); \draw[->] (h)--(v);
+\draw[->] (i.east)--++(1.1,0) node[right] {$z$};
+\draw[->] (v.east)--++(1.1,0) node[right] {$z$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: rectangular burst at a matched-filter output}]
+Let $s(t)=A$ on $[0,T)$ and zero outside, and take $K=1$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the output.} The matched impulse response is rectangular too. As the overlap grows and shrinks, the output is $A^2t$ for $0\le t<T$ and $A^2(2T-t)$ for $T\le t\le2T$.
+\item \textbf{Evaluate at the peak.} At $T$ the mean is $A^2T=E$ and the noise variance is $N_0E/2$. The sampled SNR is $E^2/(N_0E/2)=2E/N_0$.
+\item \textbf{Check late sampling.} For a delay $0<\Delta<T$, the signal overlap becomes shorter by $\Delta$ seconds.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Decision boundaries and probability of error}
+The ML boundary between two candidates satisfies
+\[
+ \mathbf r\cdot(\mathbf s_i-\mathbf s_j)=(E_i-E_j)/2.
+\]
+It is the perpendicular bisector between the points. The full region is the intersection of the half-spaces against all competitors. MAP shifts a binary boundary toward the less probable point. If $\mathcal D_m$ is the correct region for $H_m$,
+\[
+P_e=1-\sum_m P_m\int_{\mathcal D_m}p(\mathbf r\mid H_m)\,d\mathbf r.
+\]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Project onto one axis.} For equally likely signals, use the axis joining their points and put the threshold at the midpoint.
+\item \textbf{Normalize the distance.} Each signal is $d/2$ from the threshold. Divide by the noise standard deviation $\sqrt{N_0/2}$ to get $P_e=Q(d/\sqrt{2N_0})$.
+\item \textbf{Extend to more signals.} The result gives a pairwise crossing probability. Summing the pairwise terms gives a union bound because those events can overlap.
+\end{enumerate}
+\begin{tcolorbox}[defbox,title={Gaussian tail, error function and complementary error function}]
+$Q(x)$ is the probability that a standard normal variable exceeds $x$. The error function $\operatorname{erf}(z)$ and complementary error function $\operatorname{erfc}(z)$ express Gaussian tail areas on a $\sqrt{2}$ scale:
+\[
+\begin{aligned}
+ Q(x)&=\frac1{\sqrt{2\pi}}\int_x^\infty e^{-u^2/2}\,du,&
+ \operatorname{erf}(z)&=\frac2{\sqrt\pi}\int_0^z e^{-v^2}\,dv,\\
+ Q(x)&=\tfrac12\operatorname{erfc}(x/\sqrt2),&
+ \operatorname{erfc}(z)&=1-\operatorname{erf}(z).
+\end{aligned}
+\]
+\textbf{Key Properties:} $\operatorname{erf}(0)=0$, $\operatorname{erf}(\infty)=1$, $\operatorname{erf}(-z)=-\operatorname{erf}(z)$ (odd symmetry), and $\operatorname{erfc}(-z)=2-\operatorname{erfc}(z)$ with $Q(-x)=1-Q(x)$.
+\end{tcolorbox}
+
+\subsection{Unequal energies, multiway decisions and labelled errors}
+For real observations $\mathbf r$, the MAP boundary between hypotheses $i,j$ follows from setting their scores equal:
+\[
+ \mathbf r\cdot(\mathbf s_j-\mathbf s_i)
+     =\tfrac12(E_j-E_i)+\tfrac{N_0}{2}\ln(P_i/P_j).
+\]
+Use the sign of the score difference to pick the side. This boundary may contain a portion where both candidates lose to a third point. For equal priors the pairwise error event remains a crossing of the perpendicular bisector even when the actual winning region is smaller.
+\begin{tcolorbox}[examplebox,title={Worked problem: exact symbol errors for equally spaced three-level PAM}]
+Three equiprobable points lie at $-2$, $0$ and $2$ on a real axis. The projection noise has standard deviation $0.5$. The two thresholds are $-1$ and $1$.
+\begin{itemize}[leftmargin=*]
+\item For either exterior point, there is one inward error tail at distance $1$. The conditional error is $Q(2)$.
+\item For the center point, the two tails are disjoint. The conditional error is $2Q(2)$.
+\item Average over the three hypotheses to get $P_s=(4/3)Q(2)\approx0.0303$. Dividing by a bit count would need a mapping and the probabilities of different label mistakes.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Three-level PAM: exact decision intervals}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.45cm,y=1cm]
+\draw[->] (-3.7,0)--(3.7,0) node[right] {$r$};
+\foreach \x/\val in {-2/-2,0/0,2/2}{
+  \fill[myteal] (\x,0) circle (2pt) node[below] {$\val$};
+}
+\foreach \x/\val in {-1/-1,1/1}{
+  \draw[myred,dashed] (\x,-0.25)--(\x,0.86) node[above] {$\val$};
+}
+\node at (-2,0.58) {Choose left};
+\node at (0,0.58) {Choose center};
+\node at (2,0.58) {Choose right};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Correlator versus energy detector}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Correlator.} Keeps the sign of its linear statistic. A coherent receiver can use that sign to distinguish antipodal signals.
+\item \textbf{Energy detector.} Keeps squared magnitude, for example the sum of squared I/Q projections. Two phase hypotheses with the same energy give indistinguishable energy statistics unless the receiver uses additional time or phase information.
+\end{itemize}
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{4cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Operating Condition}} & \multicolumn{1}{c|}{\textbf{Receiver Reasoning}} \\ \hline
+Known carrier and AWGN & Project onto candidate basis and apply Euclidean ML decision geometry. \\ \hline
+Known unequal priors & Add log-prior offset $(N_0/2)\ln P_m$ to the ML correlation score (MAP rule). \\ \hline
+Colored Gaussian noise ($\mathbf{C}$) & Apply pre-whitening filter or minimize $(\mathbf r-\mathbf s_i)^\mathsf{T}\mathbf C^{-1}(\mathbf r-\mathbf s_i)$. \\ \hline
+Unknown carrier phase & Compare tone energies via quadrature I/Q squaring (non-coherent FSK). \\ \hline
+\end{tabularx}%
+\endgroup
+
+\subsection{Type-I and Type-II errors}
+\begin{tcolorbox}[defbox,title={Binary testing errors}]
+A Type-I error rejects a true null hypothesis $H_0$ (false alarm). A Type-II error fails to reject $H_0$ when $H_1$ is true (miss). Their conditional probabilities are $\alpha$ and $\beta$. Detection probability is $1-\beta$.
+\end{tcolorbox}
+
+Let a scalar observation under $H_0,H_1$ have means $\mu_0<\mu_1$ and common standard deviation $\sigma$. Decide $H_1$ for $r>\eta$. Then
+\[
+ \alpha=Q((\eta-\mu_0)/\sigma),\quad
+ \beta=Q((\mu_1-\eta)/\sigma),\quad
+ P_e=P_0\alpha+P_1\beta .
+\]
+Increasing the threshold reduces false alarms and raises misses. A Neyman--Pearson test maximizes detection probability subject to a false-alarm limit.
+\begin{tcolorbox}[examplebox,title={Worked problem: unequal priors in binary detection}]
+Take $\mu_0=0$, $\mu_1=2$, $\sigma=1$, $P_0=0.8$ and $P_1=0.2$. Under ML, $\eta=1$ and $P_e=Q(1)\approx0.1587$. For MAP, solve
+\[
+\begin{aligned}
+ \ln\frac{p(r\mid H_1)}{p(r\mid H_0)}
+ &=\tfrac12[r^2-(r-2)^2]=2r-2,\\
+ 2\eta-2&=\ln(P_0/P_1)=\ln 4,\qquad \eta\approx1.693.
+\end{aligned}
+\]
+Thus $\alpha\approx0.0452$, $\beta\approx0.3795$ and $P_e\approx0.112$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: set a fixed false-alarm threshold}]
+For the same two normal means and unit variance, limit false alarms to $5\%$. Setting $Q(\eta)=0.05$ gives $\eta=Q^{-1}(0.05)\approx1.645$. The miss rate is $Q(2-1.645)\approx0.361$. This threshold satisfies the false-alarm requirement. If the allowed false-alarm rate were smaller, the threshold and miss rate would both increase.
+\end{tcolorbox}
+
+\subsection{Likelihood-ratio threshold and operating trade-off}
+\begin{tcolorbox}[defbox,title={Likelihood-ratio test and ROC}]
+A likelihood-ratio test compares $p(r\mid H_1)/p(r\mid H_0)$ to a threshold. An ROC (receiver operating characteristic) plots the detection probability $1-\beta$ against false-alarm probability $\alpha$ as the threshold varies.
+\end{tcolorbox}
+
+With monotonic Gaussian likelihood ratio and $\mu_1>\mu_0$, put $d=(\mu_1-\mu_0)/\sigma$. Set the threshold using $\eta=\mu_0+\sigma Q^{-1}(\alpha)$. Substituting in the detection probability gives
+\[
+ 1-\beta=Q\!\left(Q^{-1}(\alpha)-d\right).
+\]
+Larger $d$ gives a higher detection probability at the same false-alarm rate. MAP chooses the threshold using priors. A false-alarm specification chooses it from the null distribution, even when the priors are unknown.
+\begin{tcolorbox}[examplebox,title={Worked problem: include unequal error costs}]
+Use $\mu_0=0$, $\mu_1=2$, $\sigma=1$ and equal priors. The false-alarm cost is four units, the miss cost is one unit, and correct decisions have zero cost.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Compare decision costs.} Declaring $H_1$ costs $4\Pr(H_0\mid r)$ on average, while declaring $H_0$ costs $\Pr(H_1\mid r)$. Choose the lower cost.
+\item \textbf{Set the threshold.} Under equal priors, declare $H_1$ when the likelihood ratio exceeds $4$. The Gaussian threshold rises from $1$ to $1+\frac12\ln 4\approx1.693$.
+\item \textbf{Explain the trade-off.} The detector accepts more misses in exchange for fewer expensive false alarms.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Binary Gaussian densities and detector calibration}
+\begin{tcolorbox}[tikzbox,title={Equal-variance Gaussian hypotheses and the decision threshold}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.37cm,y=3.2cm,font=\small]
+\draw[->] (-2.4,0)--(5.0,0) node[right] {$r$};
+\draw[->] (-2.34,0)--(-2.34,1.05) node[above] {Density};
+\fill[hdrteal,domain=1.5:4.95,samples=45] (1.5,0)--plot(\x,{0.8*exp(-(\x)^2/1.2)})--(4.95,0)--cycle;
+\fill[hdrred,domain=-2.3:1.5,samples=45] (-2.3,0)--plot(\x,{0.8*exp(-(\x-3)^2/1.2)})--(1.5,0)--cycle;
+\draw[myteal,thick,domain=-2.3:4.95,samples=80] plot(\x,{0.8*exp(-(\x)^2/1.2)});
+\draw[myred,thick,domain=-2.3:4.95,samples=80] plot(\x,{0.8*exp(-(\x-3)^2/1.2)});
+\draw[dashed] (1.5,-0.055)--(1.5,0.63) node[above] {$\eta$};
+\node[myteal] at (0,0.93) {$p(r\mid H_0)$};
+\node[myred] at (3,0.93) {$p(r\mid H_1)$};
+\node[below] at (0,0) {$\mu_0$};
+\node[below] at (3,0) {$\mu_1$};
+\node at (0,0.39) {Decide $H_0$};
+\node at (3,0.39) {Decide $H_1$};
+\end{tikzpicture}
+\par
+\small The two shaded tails give $\beta$ to the left and $\alpha$ to the right.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Why two thresholds can occur.} Unequal variances give different quadratic coefficients in the log-likelihood ratio, so equality can have two roots.
+\item \textbf{How to select a region.} Test the sign of the score in each interval. With both means zero and $H_1$ having the larger variance, large magnitudes on either side support $H_1$.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: two thresholds with different noise levels}]
+Use zero means, equal priors and standard deviations $\sigma_0=1$, $\sigma_1=2$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the decision region.} The log-likelihood ratio is $-\ln 2+3r^2/8$. Decide $H_1$ when $|r|>\sqrt{(8/3)\ln 2}\approx1.36$.
+\item \textbf{Compute errors.} The false-alarm probability is $2Q(1.36)\approx0.174$. The miss probability is $1-2Q(1.36/2)\approx0.504$.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[formulabox,title={Exam Analysis Procedure: Signal-Space Detection}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Define the observation interval $[0,T]$ and construct the orthonormal basis $\{\phi_k(t)\}$. Project the candidate signals to find the message points $\mathbf{s}_m$.
+\item Check the real-axis noise variance $\sigma^2=N_0/2$. Write the ML or MAP score and derive the decision boundary. With equal priors in AWGN, the pairwise boundary is the perpendicular bisector.
+\item Use the decision regions to express the required probability as a Gaussian tail. Reduce to $Q(x)$ or $\operatorname{erfc}(z)$ where appropriate.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of Detection Schemes}]
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2.5pt}
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Detection Method}} & \multicolumn{1}{c|}{\textbf{Decision Criterion \& Exam Keypoint}} \\ \hline
+Maximum Likelihood (ML) & Selects $\mathbf{s}_m$ minimizing Euclidean distance $\|\mathbf{r}-\mathbf{s}_m\|$; optimal for equal priors. \\ \hline
+Maximum A Posteriori (MAP) & Maximizes $P_m p(\mathbf{r}\mid H_m)$; shifts threshold toward the less likely hypothesis. \\ \hline
+Correlator / Matched Filter & Equivalent linear structures maximizing output $\mathrm{SNR}_{\max}=2E/N_0$ at $t=T$. \\ \hline
+Neyman--Pearson Test & Maximizes detection probability $1-\beta$ subject to fixed false-alarm cap $\alpha$. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 2}\\[3pt]
+  {\small\color{mydark} Signal Vector Representation $|$ EC503}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{4pt}
+
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{B{4.8cm}Y}
+Signal Coordinates & $s_{mk} = \langle s_m, \phi_k \rangle = \int_0^T s_m(t)\phi_k(t)\,dt$ \\[3pt]
+Squared Distance & $d_{ij}^2 = \|\mathbf{s}_i - \mathbf{s}_j\|^2 = E_i + E_j - 2\langle s_i, s_j \rangle$ \\[3pt]
+Schwarz Inequality & $|\langle x,y \rangle|^2 \le \|x\|^2 \|y\|^2$ \\[3pt]
+Matched Filter Response & $h(t) = K s(T-t)$, \quad $\mathrm{SNR}_{\max} = \frac{2E}{N_0}$ \\[3pt]
+ML Correlation Score & $\mathbf{r}\cdot\mathbf{s}_m - \frac{E_m}{2}$ \quad (MAP adds $+\frac{N_0}{2}\ln P_m$) \\[3pt]
+White Noise Variance & $\sigma_n^2 = \frac{N_0}{2}$ per orthonormal axis \\[3pt]
+Binary AWGN Error & $P_e = Q\!\left(\frac{d}{\sqrt{2N_0}}\right) = \tfrac{1}{2}\operatorname{erfc}\!\left(\frac{d}{2\sqrt{N_0}}\right)$ \\[3pt]
+Weighted Hypothesis Error & $P_e = P_0 \alpha + P_1 \beta$ \quad ($\alpha=$ Type-I, $\beta=$ Type-II)
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=2.5pt, topsep=0pt]
+  \item \textbf{Orthonormal Basis:} Mutually orthogonal unit-energy waveforms $\{\phi_k(t)\}$ satisfying $\int_0^T \phi_i(t)\phi_j(t)\,dt = \delta_{ij}$.
+  \item \textbf{Signal Constellation:} The geometric plot of message vectors $\mathbf{s}_m$ representing candidate waveforms in Euclidean signal space.
+  \item \textbf{Gram--Schmidt Procedure:} An iterative algorithm converting $M$ arbitrary waveforms into $N \le M$ orthonormal basis functions.
+  \item \textbf{Matched Filter:} A linear filter with impulse response $h(t)=s(T-t)$ that maximizes output signal-to-noise ratio at sampling instant $T$.
+  \item \textbf{Likelihood Function:} Conditional observation probability density $p(\mathbf{r}\mid H_m)$ evaluated across candidate hypotheses.
+  \item \textbf{Decision Boundary:} The hyperplane where competing hypothesis scores tie, bisecting equal-prior signals orthogonally.
+  \item \textbf{Type-I \& Type-II Errors:} Type-I ($\alpha$, false alarm) rejects a true $H_0$; Type-II ($\beta$, miss) accepts $H_0$ when $H_1$ is true.
+  \item \textbf{ROC Curve:} Plot of detection probability ($1-\beta$) versus false-alarm probability ($\alpha$) across varying thresholds.
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=3pt]
+\item \Q{Why normalize Gram--Schmidt basis functions to unit energy?}
+Unit-energy normalization ensures that vector coordinates equal inner-product projections and Euclidean norm squared equals physical signal energy.
+\item \Q{What does a zero residual $u_m = 0$ indicate during Gram--Schmidt orthogonalization?}
+It shows that waveform $s_m(t)$ is a linear combination of the already constructed basis functions and adds no new signal-space dimension.
+\item \Q{How do orthogonal and antipodal signal constellations differ in Euclidean distance?}
+For equal symbol energy $E$, orthogonal points satisfy $d=\sqrt{2E}$, whereas antipodal points satisfy $d=2\sqrt{E}$ (a $3\,\mathrm{dB}$ energy advantage).
+\item \Q{Why can noise components orthogonal to the signal space be ignored in AWGN?}
+Because AWGN projections onto orthogonal dimensions are statistically independent of signal-space coordinates and identically distributed under all hypotheses.
+\item \Q{Compare correlation receiver and matched filter implementations.}
+Both yield identical output sample values at $t=T$ and achieve maximum SNR $2E/N_0$; the correlator integrates $r(t)s(t)$ over $[0,T]$ while the matched filter convolves $r(t)$ with $s(T-t)$.
+\item \Q{When does Maximum A Posteriori (MAP) detection reduce to Maximum Likelihood (ML)?}
+When all transmitted message symbols are equiprobable ($P_m = 1/M$), the prior offset $(N_0/2)\ln P_m$ is identical across hypotheses.
+\item \Q{When can the energy bias term $E_m/2$ be omitted in a correlation receiver?}
+When every candidate waveform has identical signal energy (e.g., BPSK, QPSK, orthogonal FSK).
+\item \Q{What is the relationship between $Q(x)$, $\operatorname{erf}(z)$, and $\operatorname{erfc}(z)$?}
+$Q(x)=\tfrac{1}{2}\operatorname{erfc}(x/\sqrt{2})=\tfrac{1}{2}[1-\operatorname{erf}(x/\sqrt{2})]$.
+\item \Q{Define Type-I and Type-II errors in statistical signal detection.}
+Type-I error ($\alpha$) is false alarm (deciding $H_1$ under $H_0$); Type-II error ($\beta$) is miss (deciding $H_0$ under $H_1$).
+\item \Q{What does the Receiver Operating Characteristic (ROC) curve represent?}
+It plots $P_D = 1-\beta$ against $P_{FA} = \alpha$ as the decision threshold varies, illustrating the fundamental sensitivity-versus-false-alarm trade-off.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}

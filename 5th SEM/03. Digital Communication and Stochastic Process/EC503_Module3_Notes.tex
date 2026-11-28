@@ -1,0 +1,742 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC503}\;\color{mydark}--- Digital Communication and Stochastic Process}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 3 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC503 --- Module 3 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC503 --- Digital Communication and Stochastic Process}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:1T:0P \quad$\bullet$\quad 3.5 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 3 Exam Notes: Digital Data Transmission}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Digital Data Transmission}
+\begin{tcolorbox}[defbox,title={Sampling and pulse amplitude modulation}]
+Sampling records the values $x(nT_s)$ of a continuous signal at regular intervals $T_s$. Pulse amplitude modulation (PAM) conveys samples or symbols by varying the heights of pulses at scheduled times.
+\end{tcolorbox}
+
+\subsection{Sampling theorem and forms of PAM}
+For a low-pass signal bandlimited to $B$ Hz, ideal recovery needs $f_s=1/T_s\ge 2B$ under the usual bandlimit and edge assumptions. Practical anti-alias filtering needs a guard band, so choose $f_s>2B$.
+\[
+ x_s(t)=\sum_n x(nT_s)\delta(t-nT_s),\qquad
+ X_s(f)=\frac1{T_s}\sum_k X(f-kf_s).
+\]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Replicate.} The sampling train has spectral lines spaced by $f_s$. Multiplication in time convolves these lines with $X(f)$ and produces shifted copies.
+\item \textbf{Check overlap.} Overlapping copies fold high-frequency content into the wanted band, causing aliasing.
+\item \textbf{Reconstruct.} An ideal low-pass filter selects the central replica when the copies are separated.
+\end{enumerate}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Ideal PAM.} Weighted impulses model instantaneous samples.
+\item \textbf{Natural PAM.} A periodic gate passes short slices of the input. The pulse top follows $x(t)$ while the gate is open.
+\item \textbf{Flat-top PAM.} A sample-and-hold keeps the sampled level for width $\tau$. Its hold pulse has response $\tau\operatorname{sinc}(f\tau)e^{-j\pi f\tau}$. The magnitude droop is the aperture effect and can be equalised within the useful band.
+\end{itemize}
+Here $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$ with value $1$ at zero.
+\subsection{Reconstruction and an aliasing calculation}
+With ideal impulse sampling and no spectral overlap, a reconstruction filter of gain $T_s$ on the central replica recovers the original spectrum. Choosing an ideal passband up to $f_s/2$ makes the interpolation kernel $\operatorname{sinc}(t/T_s)$. Thus
+\[
+ x(t)=\sum_n x(nT_s)\operatorname{sinc}(t/T_s-n)
+\]
+for a bandlimited input sampled within the theorem's conditions. At $t=mT_s$ only the term $n=m$ contributes. Between samples many sinc pulses contribute. A practical filter can approximate the central-band selection when there is a transition band.
+\begin{tcolorbox}[examplebox,title={Worked problem: locate an aliased sinusoid}]
+\textbf{Given.} Sample a $5$ kHz cosine at $8$ kHz with initial phase zero.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the aliased frequency.} The discrete angle $2\pi(5/8)$ differs from $2\pi(-3/8)$ by $2\pi$. Since cosine is even, the samples also match a $3$ kHz cosine.
+\item \textbf{Predict reconstruction.} The ideal filter selects the $3$ kHz component, which lies below the $4$ kHz Nyquist edge.
+\item \textbf{Preserve the original.} Sample above $10$ kHz and use a suitable analog anti-alias filter to pass the band containing the $5$ kHz tone.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={PAM: natural pulses follow the input, flat-top pulses follow the held sample}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.1cm,y=0.65cm,font=\small]
+\draw[->] (0,0)--(8.1,0) node[right] {$t$};
+\draw[->] (0,2.2)--(8.1,2.2) node[right] {$t$};
+\node[anchor=west] at (0,4.35) {Natural PAM};
+\node[anchor=west] at (0,1.95) {Flat-top PAM};
+\draw[gray,dashed] (0,2.7)--(7.8,3.95);
+\draw[gray,dashed] (0,0.5)--(7.8,1.75);
+\foreach \x in {1,3,5,7}{
+  \pgfmathsetmacro{\h}{0.5+0.16*\x}
+  \draw[myteal,thick] (\x,2.2)--(\x,{2.2+\h})--({\x+0.62},{2.2+\h+0.1})--({\x+0.62},2.2);
+  \draw[myred,thick] (\x,0)--(\x,\h)--({\x+0.62},\h)--({\x+0.62},0);
+}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Interlacing and time-division multiplexing}
+\begin{tcolorbox}[defbox,title={Time-division multiplexing of samples}]
+Time-division multiplexing (TDM) interlaces samples from different channels in assigned time slots. A frame contains the scheduled slots once. A synchronized demultiplexer routes each slot back to its channel.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Frame contents.} Frame $n$ carries $x_1[n],x_2[n],\ldots,x_K[n]$ for $K$ equal-rate sources.
+\item \textbf{Rates.} Frames occur at $f_s$. Payload sample slots occur at $Kf_s$, excluding framing overhead.
+\item \textbf{Demultiplexing.} Recover the slot timing and locate a frame boundary before routing samples to the correct channels.
+\item \textbf{Implementation.} An analog PAM commutator shares a sampler or transmission path. A digital multiplexer combines code words after encoding.
+\end{itemize}
+\begin{tcolorbox}[tikzbox,title={Interlaced samples of three channels}]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+\foreach \a/\lab in {0/{A_n},1/{B_n},2/{C_n},3/{A_{n+1}},4/{B_{n+1}},5/{C_{n+1}}}{
+\draw[myteal] (\a,0) rectangle ++(1,0.68);
+\node at (\a+0.5,0.34) {$\lab$};
+}
+\draw[myred,|-|] (0,0.95)--node[above] {Frame $n$} (3,0.95);
+\draw[myred,|-|] (3,0.95)--node[above] {Frame $n+1$} (6,0.95);
+\draw[->,>=Stealth] (0,-0.26)--(6.45,-0.26) node[right] {$t$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{PCM, quantization and binary encoding}
+\begin{tcolorbox}[defbox,title={Pulse code modulation}]
+Pulse code modulation (PCM) represents each sampled value by the binary label of a quantization level. Quantisation maps the continuous amplitude to one of a finite set of reconstruction levels.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item Bandlimit and sample the source. Choose the peak range and an $n$-bit word length.
+\item For a uniform midrise quantizer on $[-V_{\max},V_{\max})$, form $L=2^n$ bins of width $\Delta=2V_{\max}/L$. Bin $k$ has midpoint $-V_{\max}+(k+\tfrac12)\Delta$ for $k=0,\ldots,L-1$.
+\item Encode the bin index as $n$ bits. For example, natural binary assigns labels $00,01,10,11$ to four consecutive bins. The label and reconstruction value are separate quantities. Serialize the words for transmission.
+\item Recover the bits and frame alignment. Decode indices, rebuild the quantized sample amplitudes and low-pass filter the reconstructed waveform. The payload bit rate is $R_b=nf_s$ per channel.
+\end{enumerate}
+In-range error $e=x_q-x$ satisfies $|e|\le\Delta/2$. With many levels and an input that sweeps the bins smoothly, approximate $e$ as uniform over the interval. The resulting quantization noise power is
+\[
+\sigma_q^2=\frac1\Delta\int_{-\Delta/2}^{\Delta/2} e^2\,de
+           =\frac{\Delta^2}{12}.
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Overload.} Clipping invalidates the in-range error bound $|e|\le\Delta/2$.
+\item \textbf{Full-scale sine.} With $P_x=V_{\max}^2/2$, $\mathrm{SQNR}=(3/2)2^{2n}$, or approximately $6.02n+1.76$ dB.
+\item \textbf{Model limits.} Lower signal amplitude reduces SQNR. A coherent periodic input can make quantization error correlated with the signal.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: PCM index, multiplexer rate and noise}]
+\textbf{Given.} Four channels, $8$ kHz per channel, eight bits per sample, and full-scale endpoints $\pm1$ V.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the step.} There are $256$ bins, so $\Delta=7.8125$ mV.
+\item \textbf{Encode $x=0.1$ V.} The bin index is $k=\lfloor1.1/\Delta\rfloor=140$, or $10001100$ in binary, with $\Delta$ expressed in volts.
+\item \textbf{Reconstruct.} $x_q=-1+(140.5)\Delta=0.09765625$ V, so $e=-2.344$ mV.
+\item \textbf{Report system values.} Each channel needs $64$ kb/s and TDM needs $256$ kb/s without framing. Full-scale sine SQNR is about $49.92$ dB.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{PCM transmitter, receiver and quantizer conventions}
+\begin{tcolorbox}[tikzbox,title={PCM processing from analog input to reconstructed output}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.55cm,align=center,minimum height=0.9cm,font=\small}]
+\node[b] (a) at (0,0) {Anti-alias filter};
+\node[b] (s) at (3.48,0) {Sample and hold};
+\node[b] (q) at (6.96,0) {Quantize};
+\node[b] (e) at (10.44,0) {Binary encoder};
+\node[b] (c) at (10.44,-1.55) {Channel};
+\node[b] (d) at (6.96,-1.55) {Detect and decode};
+\node[b] (h) at (3.48,-1.55) {Rebuild levels};
+\node[b] (l) at (0,-1.55) {Reconstruction\\low-pass filter};
+\draw[->] (a)--(s); \draw[->] (s)--(q); \draw[->] (q)--(e); \draw[->] (e)--(c);
+\draw[->] (c)--(d); \draw[->] (d)--(h); \draw[->] (h)--(l);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Midrise.} Zero is a decision threshold. For four levels and step $\Delta$, the reconstruction values are $\pm\Delta/2,\pm3\Delta/2$. An exactly zero input is sent to one of its adjacent bins by the tie rule.
+\item \textbf{Midtread.} Zero is a reconstruction value, with a dead zone commonly bounded by $\pm\Delta/2$. A symmetric midtread quantizer has an odd number of levels when both end levels are paired. A binary code can leave an unused label or choose an asymmetric endpoint arrangement.
+\item \textbf{Granular and overload regions.} Compute the in-range error using the chosen threshold convention. If the input lies beyond the specified full-scale range, report saturation separately rather than applying $\Delta/2$ to an overloaded sample.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: select word length from an SQNR target}]
+\textbf{Target.} Achieve at least $50$ dB SQNR under the high-resolution model, with negligible overload.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Full scale.} Solve $n\ge(50-1.76)/6.02\approx8.01$ and round up to nine bits.
+\item \textbf{Half scale.} Half the amplitude quarters the signal power for the same step size, costing about $6.02$ dB.
+\item \textbf{Check the word length.} Nine bits gives about $49.92$ dB at half scale, so ten bits are needed for the same target.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Non-uniform quantization and companding}
+\begin{tcolorbox}[defbox,title={Companding}]
+Companding compresses the amplitude scale before uniform quantization and expands it after decoding. This produces narrow equivalent steps near zero and wider steps at high amplitude.
+\end{tcolorbox}
+
+Let $u=x/V_{\max}$, $|u|\le1$. The ideal normalized compression laws, with natural logarithms, are
+\[
+\begin{aligned}
+ C_{\mu}(u)&=\operatorname{sgn}(u)\frac{\ln(1+\mu|u|)}{\ln(1+\mu)},\\
+ C_A(u)&=\operatorname{sgn}(u)
+ \begin{cases}
+ A|u|/(1+\ln A), & 0\le |u|<1/A,\\
+ (1+\ln(A|u|))/(1+\ln A), & 1/A\le |u|\le1 .
+ \end{cases}
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Telephony constants.} Typical values are $\mu=255$ and $A=87.6$. Practical equipment uses segmented approximations.
+\item \textbf{Expansion.} Replace the code by its quantized compressed value, then invert the same law. For example,
+\[
+ C_\mu^{-1}(v)=\operatorname{sgn}(v)\frac{(1+\mu)^{|v|}-1}{\mu}.
+\]
+\item \textbf{Trade-off.} Companding gives weak signals finer resolution and higher SQNR, with coarser steps at high amplitudes.
+\end{itemize}
+
+\section{Predictive and Delta Coding}
+\begin{tcolorbox}[defbox,title={DPCM, delta modulation and adaptive delta modulation}]
+Differential PCM (DPCM) encodes a quantized prediction error. Delta modulation (DM) sends one bit per sample to command an upward or downward step. Adaptive delta modulation (ADM) changes that step size according to recent decisions.
+\end{tcolorbox}
+
+\subsection{Prediction loop and matched receiver}
+\begin{enumerate}[leftmargin=*]
+\item Predict $\widehat x[n]=\sum_{i=1}^{p}a_i\widetilde x[n-i]$ using prior reconstructed samples.
+\item Compute error $d[n]=x[n]-\widehat x[n]$. Quantize it to $\widetilde d[n]$ and transmit its index.
+\item Rebuild $\widetilde x[n]=\widehat x[n]+\widetilde d[n]$ locally and at the receiver. Identical starting conditions and predictor coefficients give matching histories on an error-free link.
+\end{enumerate}
+If correlation keeps the prediction error variance small, DPCM can use fewer bits for similar distortion. A channel error can perturb later predictions. Encoding the difference between consecutive true input samples would leave the encoder without the receiver's quantization history.
+\subsection{Step-size trade-off}
+With fixed step $\Delta_D$, DM updates $\widetilde x[n]=\widetilde x[n-1]+\Delta_D\operatorname{sgn}(x[n]-\widetilde x[n-1])$. Use a fixed convention for equality. The largest staircase slope has magnitude $\Delta_D f_s$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Slope overload.} The input rises or falls faster than the staircase. For $x=A\sin(2\pi f_m t)$ require $\Delta_D f_s\ge 2\pi f_m A$ to avoid a sustained slope mismatch.
+\item \textbf{Granular noise.} A large step makes the reconstruction hunt above and below a slowly varying input.
+\item \textbf{ADM.} Repeated decisions of the same sign enlarge the step. Alternating decisions shrink it. The receiver repeats the same update. Bounds on step size avoid unstable growth and very slow recovery.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: minimum delta step for a sinusoid}]
+Use $A=1$ V, $f_m=1$ kHz and $f_s=32$ kHz.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Calculate the limit.} $\Delta_D\ge 2\pi(1000)/32000=0.1963$ V.
+\item \textbf{Test a smaller step.} At $0.10$ V the staircase can follow $3200$ V/s, while the input reaches $6283$ V/s.
+\item \textbf{Choose a practical step.} Around $0.20$ V meets the slope check. On flatter parts it can increase granular noise.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Predictor timing and a delta encoder trace}
+\begin{tcolorbox}[tikzbox,title={DPCM encoder and the matching reconstruction loop}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.6cm,align=center,minimum height=0.9cm,font=\small}]
+\node[b] (s) at (0,0) {Subtract\\prediction};
+\node[b] (q) at (3.55,0) {Quantize\\residual};
+\node[b] (e) at (7.1,0) {Encode index};
+\node[b] (a) at (3.55,-1.58) {Add back\\prediction};
+\node[b] (p) at (0,-1.58) {Predict from\\past outputs};
+\draw[->] (-2.4,0) node[above] {$x[n]$}--(s);
+\draw[->] (s)--(q); \draw[->] (q)--(e);
+\draw[->] (q)--node[right] {$\widetilde d[n]$} (a);
+\draw[->] (a)--(p);
+\draw[->] (p)--(s);
+\draw[->] (p.south)--++(0,-0.55)-| (a.south);
+\node[below,font=\small] at (1.78,-2.6) {Prediction is formed before the current reconstruction.};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: trace the delta encoder and its replica}]
+Let the initial reconstructed level be $0$ V, step size $0.25$ V, and input samples be $0.10,0.60,0.90,0.62,0.28$ V. At each sample compare the input to the \emph{previous} reconstruction. Let bit $1$ mean step up and bit $0$ step down.
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{1.8cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}\hline
+\multicolumn{1}{|c|}{\textbf{Sample}} & \multicolumn{1}{c|}{\textbf{Input (V)}} & \multicolumn{1}{c|}{\textbf{Prior (V)}} & \multicolumn{1}{c|}{\textbf{Bit}} & \multicolumn{1}{c|}{\textbf{New (V)}} \\ \hline
+1 & 0.10 & 0 & 1 & 0.25 \\ \hline
+2 & 0.60 & 0.25 & 1 & 0.50 \\ \hline
+3 & 0.90 & 0.50 & 1 & 0.75 \\ \hline
+4 & 0.62 & 0.75 & 0 & 0.50 \\ \hline
+5 & 0.28 & 0.50 & 0 & 0.25 \\ \hline
+\end{tabularx}%
+\endgroup
+
+\par\vspace{4pt}The receiver starts at the same level and obtains the last column by integrating the received steps, using only the bits. A run of upward decisions demonstrates why an adaptive encoder may increase its step size. It does not on its own prove that the signal was slope overloaded.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: why prediction can reduce quantization load}]
+Suppose a zero-mean input has variance $\sigma_x^2$ and adjacent-sample correlation coefficient $\rho=0.9$. In an ideal predictor calculation neglect reconstruction noise and use $\widehat x[n]=a x[n-1]$. Then
+\[
+\begin{aligned}
+ \mathbb E[d^2]&=\sigma_x^2(1-2a\rho+a^2)\\
+               &=\sigma_x^2[(a-\rho)^2+1-\rho^2].
+\end{aligned}
+\]
+The minimum occurs at $a=\rho$ and gives residual variance $0.19\sigma_x^2$, a reduction of about $7.2$ dB. In the actual DPCM loop the predictor uses reconstructed history and may require retuning. Quantizer design also depends on overload probability and the residual distribution.
+\end{tcolorbox}
+
+\section{Line Coding and Spectrum}
+\begin{tcolorbox}[defbox,title={Line coder and regenerative repeater}]
+A line coder maps data bits to electrical pulse sequences for a baseband link. A regenerative repeater recovers timing, decides the incoming symbols and sends fresh pulses with restored amplitude and timing. Errors in its decisions can propagate along the link.
+\end{tcolorbox}
+
+\subsection{Digital link and code rules}
+\begin{tcolorbox}[tikzbox,title={Baseband digital transmission chain and regenerative repeater}]
+\centering
+\begin{tikzpicture}[>=Stealth,sblock/.style={draw=myteal,rounded corners,fill=hdrteal,font=\small,align=center,text width=2.05cm,minimum height=0.95cm}]
+\node[sblock] (s) at (0,0) {Source\\and encoder};
+\node[sblock] (m) at (2.85,0) {Multiplexer};
+\node[sblock] (c) at (5.7,0) {Line coder};
+\node[sblock,text width=2.26cm] (r) at (8.55,0) {Regenerative\\repeater};
+\node[sblock] (d) at (11.4,0) {Receiver\\and demux};
+\foreach \a/\b in {s/m,m/c,c/r,r/d}{\draw[->] (\a)--(\b);}
+
+% Repeater internal inset below
+\node[sblock, draw=myred, fill=hdrred, text width=2.15cm, minimum height=0.75cm, font=\scriptsize] (eq) at (1.5,-1.75) {Equalizer \&\\Amplifier};
+\node[sblock, draw=myred, fill=hdrred, text width=2.15cm, minimum height=0.75cm, font=\scriptsize] (te) at (4.5,-2.75) {Timing\\Extractor};
+\node[sblock, draw=myred, fill=hdrred, text width=2.15cm, minimum height=0.75cm, font=\scriptsize] (dc) at (7.5,-1.75) {Decision\\Circuit};
+\node[sblock, draw=myred, fill=hdrred, text width=2.15cm, minimum height=0.75cm, font=\scriptsize] (pg) at (10.5,-1.75) {Pulse\\Regenerator};
+\draw[->] (-0.4,-1.75) node[left,font=\scriptsize] {Distorted} -- (eq);
+\draw[->] (eq) -- (dc);
+\draw[->,myred] (eq.south) |- (te.west);
+\draw[->,myred] (te.east) -| (dc.south);
+\draw[->] (dc) -- (pg);
+\draw[->] (pg) -- (12.2,-1.75) node[right,font=\scriptsize] {Clean};
+\node[anchor=west,font=\scriptsize\bfseries\color{myred}] at (-0.2,-1.15) {Regenerative Repeater Internal Architecture:};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Non-return-to-zero (NRZ) and return-to-zero (RZ).} NRZ levels last the full bit interval $T_b$. In half-duty RZ an active level occupies the first $T_b/2$ and returns to zero for the rest.
+\item \textbf{Unipolar.} Use $A$ for one and $0$ for zero. It has a nonzero mean with random balanced bits.
+\item \textbf{Polar.} Use $+A$ and $-A$ for one and zero. Equiprobable bits give zero mean, yet long identical runs in NRZ hide timing.
+\item \textbf{Bipolar alternate mark inversion (AMI).} Zeros use zero volts. Ones alternate between $+A$ and $-A$. This suppresses DC. Long strings of zeros still need scrambling or a timing strategy.
+\item \textbf{Manchester.} Each bit has opposite polar halves and a transition in the middle. Choose $+A$ then $-A$ for one, the reverse for zero, and use the same convention at the decoder.
+\item \textbf{Differential encoding.} In the NRZI convention used here, a one inverts the previous line state and a zero repeats it. An overall inversion leaves transition decisions unchanged. Differential Manchester uses a mandatory mid-bit transition for timing and an optional boundary transition for data. State the convention when drawing it.
+\end{itemize}
+For bits $1,0,1,1,0$ with positive first AMI mark, AMI levels are $+A,0,-A,+A,0$. With NRZI initially at $-A$, the levels are $+A,+A,-A,+A,+A$.
+\begin{tcolorbox}[tikzbox,title={Line-code waveforms for data 1, 0, 1, 1, 0}]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=0.72cm]
+\foreach \x in {0,...,5}{\draw[gray,densely dotted] (\x,-1.9)--(\x,6.3);}
+\foreach \x/\bit in {0.5/1,1.5/0,2.5/1,3.5/1,4.5/0}{\node at (\x,6.55) {\bit};}
+\foreach \y/\name in {5.6/Unipolar NRZ,4.2/Polar NRZ,2.8/Polar RZ,1.4/AMI NRZ,0/Manchester,-1.4/NRZI (Diff.)}{
+  \draw[gray,thin] (0,\y)--(5,\y);
+  \node[left,font=\small] at (-0.12,\y) {\name};
+}
+% Unipolar NRZ: 1,0,1,1,0 -> high 0..1, 2..4
+\draw[myteal,thick] (0,6.0)--(1,6.0)--(1,5.6)--(2,5.6)--(2,6.0)--(4,6.0)--(4,5.6)--(5,5.6);
+% Polar NRZ
+\draw[myteal,thick] (0,4.6)--(1,4.6)--(1,3.8)--(2,3.8)--(2,4.6)--(4,4.6)--(4,3.8)--(5,3.8);
+% Polar RZ
+\draw[myteal,thick] (0,3.2)--(0.5,3.2)--(0.5,2.8)--(1,2.8)--(1,2.4)--(1.5,2.4)--(1.5,2.8)--(2,2.8)--(2,3.2)--(2.5,3.2)--(2.5,2.8)--(3,2.8)--(3,3.2)--(3.5,3.2)--(3.5,2.8)--(4,2.8)--(4,2.4)--(4.5,2.4)--(4.5,2.8)--(5,2.8);
+% AMI NRZ: +A, 0, -A, +A, 0
+\draw[myteal,thick] (0,1.8)--(1,1.8)--(1,1.4)--(2,1.4)--(2,1.0)--(3,1.0)--(3,1.8)--(4,1.8)--(4,1.4)--(5,1.4);
+% Manchester
+\draw[myteal,thick] (0,0.4)--(0.5,0.4)--(0.5,-0.4)--(1.5,-0.4)--(1.5,0.4)--(2.5,0.4)--(2.5,-0.4)--(3,-0.4)--(3,0.4)--(3.5,0.4)--(3.5,-0.4)--(4.5,-0.4)--(4.5,0.4)--(5,0.4);
+% NRZI (init -A): +A, +A, -A, +A, +A
+\draw[myred,thick] (0,-1.0)--(2,-1.0)--(2,-1.8)--(3,-1.8)--(3,-1.0)--(5,-1.0);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Derive the power spectra}
+Write $x(t)=\sum_k a_k p(t-kT_b-U)$ with random clock offset $U$, coefficient autocorrelation $R_a[m]$ and pulse transform $P(f)$. Average the waveform product over $U$, then take its Fourier transform:
+\[
+ S_x(f)=\frac{|P(f)|^2}{T_b}\sum_{m=-\infty}^{\infty}R_a[m]e^{-j2\pi f mT_b}.
+\]
+For independent levels with variance $\sigma_a^2$ and mean $\mu_a$ the sum has a flat continuous term $\sigma_a^2$ and a line comb from $\mu_a^2$. Specifically,
+\[
+ S_x(f)=\frac{\sigma_a^2}{T_b}|P(f)|^2
+   +\frac{\mu_a^2}{T_b^2}\sum_k |P(k/T_b)|^2\delta(f-k/T_b).
+\]
+For a unit rectangular pulse of width $D$, $|P_D(f)|^2=D^2\operatorname{sinc}^2(fD)$. With equiprobable independent data:
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.45}
+\noindent\begin{tabularx}{\linewidth}{|B{3.3cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Line Code}} & \multicolumn{1}{c|}{\textbf{Two-Sided PSD and Spectral Properties}} \\ \hline
+Unipolar NRZ / RZ & $D=T_b$ or $T_b/2$, $\sigma_a^2=A^2/4$, $\mu_a=A/2$. NRZ retains a DC impulse; RZ adds lines at odd harmonics. \\ \hline
+Polar NRZ / RZ & $D=T_b$ or $T_b/2$, $\sigma_a^2=A^2$, $\mu_a=0$. No DC line; first positive spectral null at $1/D$. \\ \hline
+Bipolar AMI (NRZ/RZ) & $S_x(f) = \displaystyle\frac{A^2}{T_b}|P_D(f)|^2\sin^2(\pi f T_b)$. DC null at $f=0$ via mark alternation. \\ \hline
+Manchester & $S_x(f) = A^2 T_b\operatorname{sinc}^2(fT_b/2)\sin^2(\pi fT_b/2)$. Zero DC; peak near $0.8/T_b$, first null at $2/T_b$. \\ \hline
+Differential NRZ (NRZI) & Independent equiprobable bits produce stationary polar states, giving the Polar NRZ PSD. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[tikzbox,title={Comparison of Normalized Baseband Line-Code Power Spectra}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=3.1cm,y=2.2cm,font=\small]
+\draw[->] (-0.1,0)--(2.5,0) node[right] {$f/R_b$};
+\draw[->] (0,-0.05)--(0,1.25) node[above] {$S_x(f)/(A^2 T_b)$};
+\foreach \x/\lab in {1/{1},2/{2}}{\draw (\x,0.03)--(\x,-0.03) node[below] {$\lab$};}
+% Polar NRZ: sinc^2(x)
+\draw[myteal,thick,domain=0.01:2.35,samples=70] plot(\x,{(sin(180*\x)/(3.14159*\x))^2});
+% AMI NRZ: 0.5 * sinc^2(x) * sin^2(pi*x)
+\draw[myred,dashed,thick,domain=0.01:2.35,samples=70] plot(\x,{0.5*(sin(180*\x)/(3.14159*\x))^2*(sin(180*\x))^2});
+% Manchester: sinc^2(x/2) * sin^2(pi*x/2)
+\draw[mypurple,densely dotted,very thick,domain=0.01:2.35,samples=70] plot(\x,{(sin(90*\x)/(1.5708*\x))^2*(sin(90*\x))^2});
+% Legend
+\draw[myteal,thick] (1.35,1.08)--(1.65,1.08) node[right,mydark] {Polar NRZ};
+\draw[myred,dashed,thick] (1.35,0.88)--(1.65,0.88) node[right,mydark] {Bipolar AMI};
+\draw[mypurple,densely dotted,very thick] (1.35,0.68)--(1.65,0.68) node[right,mydark] {Manchester};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{AMI.} $R_a[0]=A^2/2$ and $R_a[\pm1]=-A^2/4$. For $|m|>1$, intervening fair bits make the sign parity equally likely, so $R_a[m]=0$. Thus the spectrum factor is $(A^2/2)[1-\cos(2\pi fT_b)]$.
+\item \textbf{Manchester.} Subtract a delayed half-bit pulse from the first half-bit pulse. Its transform is $P_{T_b/2}(f)[1-e^{-j\pi fT_b}]$.
+\item \textbf{Differential Manchester.} With fair independent boundary choices and balanced initial polarity, the first-half signs are independent and polar. The same two-half pulse then gives the same PSD.
+\end{itemize}
+
+\section{Pulse Shaping, Equalisation and Timing}
+The receiver must recover each symbol from a sum of overlapping pulses. The pulse shape sets the interference at the sampling instants, while clock recovery determines where those instants fall.
+\begin{tcolorbox}[defbox,title={Intersymbol interference and Nyquist criterion}]
+Intersymbol interference (ISI) occurs when other symbols contribute to a symbol's decision sample. The first Nyquist criterion requires the combined transmit pulse, channel and receive filter to have unit response at the intended sampling instant and zero response at every other integer symbol spacing.
+\end{tcolorbox}
+
+\subsection{Nyquist condition in time and frequency}
+For symbols $a_k$ spaced by $T$, let $g(t)$ be the overall pulse response. Then
+\[
+ y(nT)=a_n g(0)+\sum_{k\ne n}a_k g((n-k)T)+w(nT).
+\]
+Zero ISI follows if $g(nT)=\delta[n]$. The discrete-time spectrum of these samples is the periodically summed analog spectrum divided by $T$:
+\[
+ \sum_n g(nT)e^{-j2\pi f nT}
+   =\frac1T\sum_{k=-\infty}^{\infty}G(f-k/T).
+\]
+Hence shifted copies of $G(f)$ must sum to $T$. The minimum one-sided low-pass bandwidth is $1/(2T)$. A sinc pulse meets the ideal rectangular spectral limit, with long tails. Raised cosine (RC) uses roll-off $\alpha$ and a cosine transition between $(1-\alpha)/(2T)$ and $(1+\alpha)/(2T)$:
+\[
+ g_{\mathrm{RC}}(t)=\operatorname{sinc}(t/T)
+                  \frac{\cos(\pi\alpha t/T)}{1-(2\alpha t/T)^2},
+ \qquad B_{\mathrm{LP}}=\frac{1+\alpha}{2T}.
+\]
+Use limits at removable singularities. Matched root-raised-cosine (RRC) filters at transmitter and receiver give RC overall when the channel is flat and timing is correct.
+\subsection{Eye pattern and timing extraction}
+\begin{tcolorbox}[defbox,title={Eye pattern and timing recovery}]
+An eye pattern overlays many symbol intervals on the same time axis using a recovered clock. Timing recovery adjusts the receiver's sampling phase and rate to follow the transmitted symbol clock.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Height.} Vertical opening at the sample time indicates separation between decision levels and tolerance to noise.
+\item \textbf{Width.} Horizontal opening indicates tolerance to timing displacement. Spread of crossing times can indicate jitter.
+\item \textbf{Clock extraction.} Transition-rich codes help. A clock extractor can rectify or square the signal or detect edges to create symbol-rate components, then filter and lock with a phase-locked loop (PLL).
+\item \textbf{Sampled timing loop.} Compare early and late samples or use a timing-error detector. A loop filter smooths adjustments to a clock or interpolator. Long transition-free runs make many timing estimates less reliable.
+\end{itemize}
+\begin{tcolorbox}[tikzbox,title={Binary eye: sample where vertical opening is largest}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=3.8cm,y=0.95cm]
+\draw[->] (-0.13,0)--(2.12,0) node[right] {Time};
+\draw[->] (0,-1.05)--(0,1.22) node[above] {Level};
+\draw[gray,densely dotted] (0,0.76)--(2,0.76) (0,-0.76)--(2,-0.76);
+\draw[myteal,thick] (0,0) .. controls (0.46,1) and (1.54,1) .. (2,0);
+\draw[myteal,thick] (0,0) .. controls (0.46,-1) and (1.54,-1) .. (2,0);
+\draw[myteal] (0,0) .. controls (0.5,1.18) and (1.5,1.18) .. (2,0);
+\draw[myteal] (0,0) .. controls (0.5,-1.18) and (1.5,-1.18) .. (2,0);
+\draw[myred,<->] (1,-0.72)--node[right] {Eye height} (1,0.72);
+\node[below] at (1,-1.01) {Sample instant};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Equaliser and zero forcing}
+\begin{tcolorbox}[defbox,title={Zero-forcing equalizer}]
+An equalizer compensates channel distortions that spread symbols into other decision samples. A zero-forcing (ZF) equalizer aims to remove sampled ISI by inverting the channel or forcing specified off-center pulse samples to zero.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Frequency-domain zero forcing.} Choose $W(f)=G_{\rm target}(f)/H(f)$ where the channel response $H$ is invertible in the useful band.
+\item \textbf{Tapped-delay implementation.} Solve $(c*h)[k]=\delta[k-d]$ at the specified lags for the chosen delay $d$.
+\item \textbf{Limits.} Deep fades amplify noise. Exact inversion can be unstable or noncausal and is impossible at a spectral null.
+\item \textbf{MMSE alternative.} Minimum mean-square error equalization trades residual ISI against noise enhancement.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: first postcursor cancellation}]
+For sampled channel $h[0]=1$, $h[1]=0.4$, use $c[0]=1$, $c[1]=-0.4$. The cascade samples are
+\[
+ g[0]=1,\qquad g[1]=0.4-0.4=0,\qquad g[2]=-0.16.
+\]
+This two-tap filter cancels the first postcursor only. The ideal causal inverse has $c[n]=(-0.4)^n$ for $n\ge0$. It is stable here and removes all remaining postcursors. Independent input noise of variance $\sigma^2$ acquires variance $\sigma^2/(1-0.16)$ under the ideal inverse.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: check a raised-cosine bandwidth budget}]
+A four-level PAM link carries $128$ kb/s.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Symbol rate.} Two bits per symbol gives $R_s=64$ kbaud.
+\item \textbf{Bandwidth at $\alpha=0.25$.} The one-sided bandwidth is $1.25(64)/2=40$ kHz.
+\item \textbf{Fit a $36$ kHz channel.} Solve $(1+\alpha)64/2\le36$ to get $\alpha\le0.125$. Smaller roll-off narrows the transition and lengthens the pulse tails, making timing and filter length more important.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Timing-Loop Operation and Clock Recovery}
+In a sampled receiver, the converter can run from a local clock. An interpolator estimates intermediate values at the decision instants selected by the timing loop.
+\begin{tcolorbox}[tikzbox,title={Symbol timing recovery with interpolation}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.5cm,align=center,minimum height=0.82cm,font=\small}]
+\node[b] (i) at (0,0) {Interpolator};
+\node[b] (d) at (4.0,0) {Decision sampler};
+\node[b] (e) at (8.0,0) {Timing-error detector};
+\node[b] (f) at (8.0,-1.35) {Loop filter};
+\node[b] (n) at (0,-1.35) {Phase and rate control};
+\draw[->] (-2.5,0) node[above] {Samples}--(i);
+\draw[->] (i)--(d); \draw[->] (d)--(e);
+\draw[->] (e)--(f); \draw[->] (f)--(n); \draw[->] (n)--(i);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Estimate timing error.} Transition samples or early--late correlation supply the direction of the timing correction.
+\item \textbf{Update the clock.} The loop filter smooths noisy phase corrections. Phase and rate control adjust the sampling phase and track a small clock mismatch.
+\item \textbf{Maintain transitions.} A preamble aids acquisition. Line coding helps maintain timing information when the payload would otherwise have long constant runs.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: calculate sampled ISI and the worst eye opening}]
+Let $g[0]=1$, $g[1]=0.35$ and all other taps be zero.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{List the possible samples.} For polar $\pm1$ symbols without noise, $y_n=a_n+0.35a_{n-1}$. The samples are $\{0.65,1.35\}$ for $+1$ and $\{-1.35,-0.65\}$ for $-1$.
+\item \textbf{Read the eye opening.} The worst vertical separation at threshold $0$ is $1.30$, so the one-sided noise margin is $0.65$.
+\item \textbf{Check equalization.} Cancelling $g[1]$ increases the ideal opening. Account for equalizer noise gain before estimating actual error performance.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: zero-forcing equations with precursor and postcursor}]
+Consider $h[-1]=0.2$, $h[0]=1$, $h[1]=0.2$. Choose symmetric equalizer coefficients $c[-1]=c[1]=a$, $c[0]=b$. Require the cascade's center to be one and the adjacent samples zero:
+\[
+ 0.4a+b=1,\qquad a+0.2b=0 \implies b=1/0.92\approx1.087,\quad a\approx-0.2174,
+\]
+leaving residual taps at lags $\pm2$ of $0.2a\approx-0.0435$ (delay by one sample for causality).
+\end{tcolorbox}
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 3}\\[3pt]
+  {\small\color{mydark} Digital Data Transmission $|$ EC503}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{4pt}
+
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{B{4.8cm}Y}
+Sampling Theorem & $f_s \ge 2B$ (Nyquist rate for low-pass bandwidth $B$) \\[3pt]
+Uniform PCM Quantizer & $L = 2^n$, \quad $\Delta = \frac{2V_{\max}}{L}$, \quad $\sigma_q^2 = \frac{\Delta^2}{12}$ \\[3pt]
+PCM Bit Rate \& SQNR & $R_b = n f_s$, \quad $\mathrm{SQNR}_{\mathrm{dB}} \approx 6.02n + 1.76$ (full-scale sine) \\[3pt]
+Delta Slope Limit & $\Delta_D f_s \ge \max |dx(t)/dt| = 2\pi f_m A$ (sine wave) \\[3pt]
+Line Code PSD & $S_x(f) = \frac{|P(f)|^2}{T_b} \sum_m R_a[m] e^{-j2\pi f m T_b}$ \\[3pt]
+Zero-ISI Nyquist Condition & $g(nT) = \delta[n]$, \quad $B_{\mathrm{RC}} = \frac{1+\alpha}{2T}$ \quad ($0 \le \alpha \le 1$)
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=2.5pt, topsep=0pt]
+  \item \textbf{PAM:} Conveys continuous signal samples by varying the amplitudes of uniformly spaced pulses.
+  \item \textbf{PCM:} Digitizes analog signals through sampling, amplitude quantization, and binary codeword encoding.
+  \item \textbf{Companding:} Non-uniform logarithmic compression before quantization paired with inverse expansion at the decoder ($A$-law, $\mu$-law).
+  \item \textbf{Delta Modulation (DM):} One-bit differential coding sending staircase up/down commands with fixed step $\Delta_D$.
+  \item \textbf{Slope Overload:} DM tracking distortion occurring when the input signal changes faster than $\Delta_D f_s$.
+  \item \textbf{Regenerative Repeater:} Line unit performing equalization, clock extraction, symbol decision, and clean pulse regeneration.
+  \item \textbf{Intersymbol Interference (ISI):} Overlap of neighboring bandlimited pulses corrupting the current symbol's sample instant.
+  \item \textbf{Zero-Forcing Equalizer:} Linear transversal filter forcing adjacent sampled channel impulse responses to zero at symbol instants.
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, parsep=1pt, label=\textbf{Q\arabic*.}, itemsep=1.5pt]
+\item \Q{Why use an anti-aliasing low-pass filter prior to sampling?}
+To strictly bandlimit the signal below $f_s/2$ and prevent spectral replicas from overlapping (aliasing).
+\item \Q{What causes the aperture effect in flat-top PAM?}
+Holding each sample across width $\tau$ multiplies the spectrum by $\tau\operatorname{sinc}(f\tau)$, attenuating high frequencies.
+\item \Q{How much SQNR improvement does each extra bit per sample provide in uniform PCM?}
+Approximately $6.02\,\mathrm{dB}$ per bit ($\mathrm{SQNR}_{\mathrm{dB}}\approx 6.02n+1.76$ for a full-scale sinusoid).
+\item \Q{Why is non-uniform companding ($A$-law or $\mu$-law) used in voice telephony?}
+It allocates finer quantization steps to weak amplitudes, keeping SQNR nearly constant over a wide dynamic range.
+\item \Q{Distinguish between slope overload and granular noise in Delta Modulation.}
+Slope overload occurs when $\Delta_D f_s$ cannot track steep slopes; granular noise occurs when $\Delta_D$ is too large on flat regions.
+\item \Q{How does Adaptive Delta Modulation (ADM) overcome fixed-step DM limitations?}
+ADM scales step size dynamically upward during consecutive identical bits and downward during alternating bits.
+\item \Q{Why are Bipolar AMI and Manchester preferred over Unipolar NRZ on AC-coupled channels?}
+Both eliminate the DC spectral component; Manchester additionally guarantees a mid-bit transition for clock recovery.
+\item \Q{State Nyquist's first criterion for zero Intersymbol Interference.}
+The overall pulse must satisfy $g(nT)=\delta[n]$ (zero response at all nonzero integer multiples of symbol period $T$).
+\item \Q{What receiver margins are read from an Eye Pattern?}
+Vertical eye height shows amplitude/noise margin; horizontal eye width shows timing jitter tolerance.
+\item \Q{What is the primary drawback of a Zero-Forcing Equalizer?}
+Inverting a channel with a deep spectral fade ($|H(f)|\ll 1$) heavily amplifies additive channel noise.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Summary Comparison of Source Coding and Baseband Formats}]
+\par\vspace{2pt}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\setlength{\extrarowheight}{1.5pt}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\noindent\begin{tabularx}{\linewidth}{|B{3.3cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Scheme / Method}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Trade-off}} \\ \hline
+PCM & Direct $n$-bit quantization per sample; highest bit rate, robust SQNR. \\ \hline
+DPCM / DM / ADM & Encodes prediction residuals or 1-bit steps; lowers bit rate for correlated signals. \\ \hline
+Bipolar AMI & Three-level coding with DC null; weak clock sync on long zero runs. \\ \hline
+Manchester & Mid-bit transition eliminates DC and guarantees clock sync; doubles bandwidth. \\ \hline
+Raised Cosine (RRC) & Smooth roll-off $\alpha$ achieves zero ISI with practical decaying pulse tails. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+
+\end{document}

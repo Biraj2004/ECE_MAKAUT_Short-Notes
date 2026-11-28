@@ -1,0 +1,659 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC503}\;\color{mydark}--- Digital Communication and Stochastic Process}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 1 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC503 --- Module 1 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC503 --- Digital Communication and Stochastic Process}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:1T:0P \quad$\bullet$\quad 3.5 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 1 Exam Notes: Introduction to Stochastic Processes}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Introduction to Stochastic Processes}
+\begin{tcolorbox}[defbox,title={Stochastic process, sample path and ensemble}]
+A stochastic or random process is a family of random variables $X(t,\omega)$ indexed by time or another parameter $t$. Holding $t$ fixed gives a random variable over outcomes $\omega$. Holding $\omega$ fixed gives one sample path. The ensemble is the collection of all sample paths.
+\end{tcolorbox}
+
+\subsection{Classification by Time and State Space}
+The \textbf{parameter space} $T$ is the set of allowed time indices, and the \textbf{state space} $S$ is the set of values the process can take. Classifying $T$ and $S$ independently gives four distinct categories of stochastic processes:
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.2cm}|B{3.2cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Parameter Space}} & \multicolumn{1}{c|}{\textbf{State Space}} & \multicolumn{1}{c|}{\textbf{Engineering Example}} \\ \hline
+Discrete & Discrete & Hard-decision binary bits $X[n]\in\{0,1\}$ or Markov chains. \\ \hline
+Discrete & Continuous & Quantizer input samples of noise voltage from an ADC front-end. \\ \hline
+Continuous & Discrete & Random telegraph signal switching between two voltage levels. \\ \hline
+Continuous & Continuous & Continuous-time thermal noise waveform after an analog filter. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\subsection{Joint laws and probability questions}
+\begin{tcolorbox}[defbox,title={Finite-dimensional distribution}]
+The joint distribution of $X(t_1),\ldots,X(t_m)$ tells how values at the selected times occur together. First-order distributions give the law at each single time. A sequence of single-time distributions leaves dependence between samples unspecified.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Discrete states.} Build the joint probability table by using the same outcome in every sample column.
+\item \textbf{Continuous states.} Use probabilities of joint intervals or the joint cumulative distribution function.
+\item \textbf{Marginal law.} Sum or integrate out the coordinates you do not need.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: same marginal law, different dependence}]
+Let $A$ and $B$ be independent equiprobable $\pm1$ variables. Compare $X[0]=A$, $X[1]=A$ with $Y[0]=A$, $Y[1]=B$.
+\begin{enumerate}[leftmargin=*]
+\item Each individual sample has probability $1/2$ of either sign. Therefore all four sample means are zero and variances are one.
+\item The event that both samples are positive has probability $1/2$ for $X$. For $Y$ the probability is $(1/2)^2=1/4$.
+\item $R_X[0,1]=\mathbb E[A^2]=1$, while $R_Y[0,1]=\mathbb E[A]\mathbb E[B]=0$. Covariance and correlation coefficient have the same numerical values in this example.
+\end{enumerate}
+A histogram of individual samples would show the same two levels for both pairs. A joint histogram or correlation calculation reveals the difference.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: covariance alone cannot establish independence}]
+Let $U$ take $-1,0,1$ with probability $1/3$ each. Set $X[0]=U$ and $X[1]=U^2$. The cross product has expectation $\mathbb E[U^3]=0$. Also $\mathbb E[U]=0$, so the covariance vanishes. Yet
+\[
+ \Pr(X[1]=0\mid X[0]=0)=1,\qquad \Pr(X[1]=0)=\tfrac13.
+\]
+The second sample is determined by the first. This pair is uncorrelated and dependent. The usual implication from zero covariance to independence requires additional assumptions, such as joint Gaussianity.
+\end{tcolorbox}
+
+\subsection{Mean, correlation and covariance}
+\begin{tcolorbox}[defbox,title={Second-order statistics}]
+For a real process with finite second moments, the autocorrelation $R_X$ measures the uncentered product of two samples. Autocovariance $C_X$ measures their joint departures from their means. The correlation coefficient $\rho_X$ is the covariance divided by both standard deviations.
+\end{tcolorbox}
+
+\[
+\begin{aligned}
+m_X(t)&=\mathbb E[X(t)],&
+R_X(t_1,t_2)&=\mathbb E[X(t_1)X(t_2)],\\
+C_X(t_1,t_2)&=R_X(t_1,t_2)-m_X(t_1)m_X(t_2),&
+\rho_X(t_1,t_2)&=\frac{C_X(t_1,t_2)}{\sigma_X(t_1)\sigma_X(t_2)} .
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*]
+\item The variance is $C_X(t,t)=\sigma_X^2(t)$ and the mean-square value is $R_X(t,t)$. They coincide for a zero-mean process.
+\item Covariance has squared signal units, for example $\mathrm V^2$. Correlation coefficient is dimensionless, satisfies $|\rho_X|\le1$ and requires two nonzero variances.
+\item Independence implies zero covariance when expectations exist. For jointly Gaussian samples, zero covariance also implies independence.
+\item For complex signals conjugate the second sample in the product. For two different processes $X(t)$ and $Y(t)$, the cross-correlation is $R_{XY}(t_1,t_2)=\mathbb E[X(t_1)Y^*(t_2)]$.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: one random amplitude affects every sample}]
+Let $X[n]=An$ with $A\in\{1,3\}$ equiprobable. Then $\mathbb E[A]=2$, $\mathbb E[A^2]=5$ and $\operatorname{var}A=1$. At indices $2$ and $5$,
+\[
+R_X(2,5)=2\cdot5\cdot5=50,\quad
+C_X(2,5)=50-(4)(10)=10,\quad
+\rho_X(2,5)=\frac{10}{(2)(5)}=1.
+\]
+The mean changes with $n$, so this process is neither wide-sense nor strict-sense stationary.
+\end{tcolorbox}
+
+\subsection{Stationarity and ergodicity}
+\begin{tcolorbox}[defbox,title={Stationarity versus ergodicity}]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Strict-sense stationary (SSS).} A common time shift preserves every finite-dimensional joint distribution.
+\item \textbf{Wide-sense stationary (WSS).} Second moments are finite, the mean is constant, and autocorrelation depends only on time difference.
+\item \textbf{Ergodic in a statistic.} The long-time average along almost every sample path equals the corresponding ensemble average, in the stated convergence sense.
+\end{itemize}
+\end{tcolorbox}
+
+For $R_X(\tau)=\mathbb E[X(t+\tau)X^*(t)]$, a WSS process has
+\[
+\overline X_T=\frac1T\int_0^T X(t)\,dt,\qquad
+\widehat R_T(\tau)=\frac1T\int_0^T X(t+\tau)X^*(t)\,dt .
+\]
+\begin{itemize}[leftmargin=*]
+\item \textbf{SSS implies WSS} if second moments exist. A Gaussian WSS process is SSS because its mean vector and covariance matrix specify every finite-dimensional distribution (take a real Gaussian process here).
+\item \textbf{Mean ergodicity.} For real WSS, $\mathbb E[\overline X_T]=m_X$ and
+\[
+\operatorname{var}(\overline X_T)=\frac{2}{T}\int_0^T(1-\tau/T)C_X(\tau)\,d\tau .
+\]
+This follows by expanding the variance as a double integral and grouping pairs with equal lag. If $C_X$ is absolutely integrable, the variance tends to zero, giving mean-square convergence.
+\item \textbf{Correlation ergodicity.} Apply the averaging argument to the product process $X(t+\tau)X^*(t)$ separately. Mean ergodicity alone does not establish correlation ergodicity.
+\item \textbf{Counterexample.} $X(t)=A$ for all $t$ with $A=\pm1$ equally likely is SSS. The ensemble mean is zero but the path mean remains $A$, so the process is not mean ergodic.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: random-phase sinusoid}]
+Let $X(t)=A\cos(2\pi f_0t+\Theta)$, with fixed $A$, $f_0>0$ and uniform $\Theta$ on $[0,2\pi)$. The phase mean makes $m_X=0$. The cosine product identity gives
+\[
+\begin{aligned}
+R_X(t+\tau,t)&=\tfrac{A^2}{2}\cos(2\pi f_0\tau)
+ +\tfrac{A^2}{2}\mathbb E[\cos(4\pi f_0t+2\pi f_0\tau+2\Theta)]\\
+&=\tfrac{A^2}{2}\cos(2\pi f_0\tau).
+\end{aligned}
+\]
+A time shift adds a constant to uniform phase modulo $2\pi$, so this process is also SSS. Averaging over whole periods gives the same mean and autocorrelation on every path.
+\end{tcolorbox}
+
+\subsection{Verification of Stationarity and Ergodicity}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Wide-Sense Stationarity (WSS):} Compute the ensemble mean $m_X(t)$ and autocorrelation $R_X(t_1,t_2)$. Substitute $t_1=t+\tau$ and $t_2=t$. Constant mean and dependence solely on lag $\tau$ confirm WSS (along with finite second moments).
+\item \textbf{Strict-Sense Stationarity (SSS):} Verify that shifting all time instants $(t_1,\ldots,t_m)$ by an arbitrary $\Delta$ leaves every $m$-dimensional joint CDF/PDF invariant. Constant first- or second-order marginals alone do not guarantee SSS.
+\item \textbf{Mean and Correlation Ergodicity:} Compute $\mathbb{E}[\overline{X}_T]$ and verify $\lim_{T\to\infty}\operatorname{var}(\overline{X}_T)=0$ for mean-square mean ergodicity. Repeat the variance check on the lagged product $X(t+\tau)X^*(t)$ for autocorrelation ergodicity.
+\end{enumerate}
+For a real WSS sequence with covariance $C_X[k]$, the mean-square calculation counts the number of sample pairs at each lag:
+\[
+\begin{aligned}
+ \operatorname{var}\!\left(\frac1N\sum_{n=0}^{N-1}X[n]\right)
+   &=\frac1{N^2}\sum_{m,n=0}^{N-1}C_X[m-n]\\
+   &=\frac1N\sum_{k=-(N-1)}^{N-1}
+             (1-|k|/N)C_X[k].
+\end{aligned}
+\]
+Absolute summability of $C_X$ is sufficient because the magnitude is bounded by $\sum_k|C_X[k]|/N$. The corresponding continuous-time result counts the interval of admissible pair times of length $T-|\tau|$ inside the averaging window.
+\begin{tcolorbox}[examplebox,title={Worked problem: an offset that survives averaging}]
+\textbf{Given.} $X[n]=B+V[n]$, with a zero-mean random offset $B$ of variance $4$. The $V[n]$ are independent identically distributed zero-mean samples of variance $1$, independent of $B$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the covariance.} The process is stationary. The shared offset contributes $4$ at every lag and sample noise contributes only at lag zero, so $C_X[k]=4+\delta[k]$.
+\item \textbf{Average the record.} The $N$-sample average is $B+N^{-1}\sum_n V[n]$, with variance $4+1/N$.
+\item \textbf{Interpret the limit.} The independent noise averages away in mean square but the offset remains. A single long record does not recover the ensemble mean by averaging alone.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: WSS with changing one-time distributions}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Choose the sample laws.} At even indices use equiprobable $\pm1$. At odd indices use $0$ with probability $1/2$ and each of $\pm\sqrt2$ with probability $1/4$. Make the samples independent.
+\item \textbf{Check WSS.} All means are zero and variances are one. Independence gives zero correlation at nonzero lag, so $R_X[n+k,n]=\delta[k]$ and the process is WSS.
+\item \textbf{Test strict stationarity.} The probability of $X[n]=0$ changes under a one-sample shift. Even the one-time law fails the strict-stationarity test.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Autocorrelation, Cross-Correlation and Wiener--Khinchin Theorem}
+\begin{tcolorbox}[defbox,title={Power spectral density and Wiener--Khinchin theorem}]
+The power spectral density (PSD) $S_X(f)$ of a WSS signal describes mean-square power per unit bandwidth ($\mathrm{W/Hz}$ or $\mathrm{V^2/Hz}$). By the \textbf{Wiener--Khinchin theorem}, $S_X(f)$ and the autocorrelation $R_X(\tau)$ form a Fourier transform pair. Discrete spectral lines are represented by impulses with finite area.
+\end{tcolorbox}
+
+\[
+\begin{aligned}
+ S_X(f)&=\int_{-\infty}^{\infty}R_X(\tau)e^{-j2\pi f\tau}\,d\tau,\\
+ R_X(\tau)&=\int_{-\infty}^{\infty} S_X(f)e^{j2\pi f\tau}\,df,\\
+ R_X(0)&=\int_{-\infty}^{\infty} S_X(f)\,df.
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*]
+\item \textbf{Autocorrelation Properties (WSS real $X(t)$):}
+  \begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item \textit{Mean-Square Power:} $R_X(0)=\mathbb{E}[X^2(t)]\ge 0$ gives the total average power.
+  \item \textit{Even Symmetry:} $R_X(-\tau)=R_X(\tau)$ for real WSS processes ($R_X(-\tau)=R_X^*(\tau)$ for complex).
+  \item \textit{Maximum at Origin:} By Cauchy--Schwarz, $|R_X(\tau)|\le R_X(0)$ for all $\tau$.
+  \item \textit{DC \& Periodic Components:} If $X(t)$ has mean $m_X$, $\lim_{|\tau|\to\infty} R_X(\tau)=m_X^2$ (for ergodic zero-periodic components), adding $m_X^2\delta(f)$ to $S_X(f)$; periodic signals yield periodic $R_X(\tau)$.
+  \end{enumerate}
+\item \textbf{Cross-Correlation Properties (Jointly WSS $X(t), Y(t)$):}
+  \begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item \textit{Symmetry:} $R_{XY}(-\tau)=R_{YX}(\tau)$ (not generally even!).
+  \item \textit{Bounds:} $|R_{XY}(\tau)|\le \sqrt{R_X(0)R_Y(0)}$ and $|R_{XY}(\tau)|\le \frac{1}{2}[R_X(0)+R_Y(0)]$.
+  \item \textit{Orthogonality vs. Uncorrelatedness:} Orthogonal if $R_{XY}(\tau)=0$; uncorrelated if $C_{XY}(\tau)=R_{XY}(\tau)-m_X m_Y=0$.
+  \end{enumerate}
+\item \textbf{PSD \& LTI Filtering:} $S_X(f)\ge 0$ is real and even for real $X(t)$. Passing through an LTI filter $H(f)$ yields $S_Y(f)=|H(f)|^2 S_X(f)$. Ideal white noise has flat PSD $N_0/2$ and $R_N(\tau)=(N_0/2)\delta(\tau)$.
+\end{itemize}
+For discrete time, $S_X(e^{j\Omega})=\sum_{k=-\infty}^{\infty} R_X[k]e^{-j\Omega k}$ and $R_X[0]=(2\pi)^{-1}\int_{-\pi}^{\pi}S_X(e^{j\Omega})\,d\Omega$.
+
+\subsection{Random binary wave}
+\begin{tcolorbox}[defbox,title={Random binary wave}]
+A random binary wave holds an independent binary symbol $A_k$ over each interval of duration $T$. A uniformly random initial offset over $[0,T)$ makes the clock origin random and yields stationary statistics.
+\end{tcolorbox}
+
+For zero-mean equiprobable $\pm A$, the probability of two times at distance $|\tau|<T$ sharing a symbol interval is $1-|\tau|/T$. The product averages to $A^2$ in that case and to zero for independent intervals. With $\operatorname{sinc}(x)=\sin(\pi x)/(\pi x)$,
+\[
+ R_X(\tau)=A^2\max(1-|\tau|/T,0),\qquad
+ S_X(f)=A^2T\operatorname{sinc}^2(fT).
+\]
+For levels $0,A$ with $\Pr(A_k=A)=p$, add the baseline $p^2A^2$ to the covariance triangle of height $p(1-p)A^2$. In the spectrum this baseline is a DC line.
+\begin{tcolorbox}[tikzbox,title={Binary wave: hold waveform and triangular correlation}]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-0.25,0)--(5.65,0) node[right] {$t$};
+\draw[->] (0,-0.85)--(0,1) node[left] {$X(t)$};
+\draw[myteal,thick] (0,0.62)--(1.25,0.62)--(1.25,-0.62)--(2.5,-0.62)--(2.5,0.62)--(5,0.62);
+\node[left] at (0,0.62) {$A$};
+\node[left] at (0,-0.62) {$-A$};
+\foreach \x/\lab in {1.25/T,2.5/2T,3.75/3T,5/4T} {
+\draw[dashed,gray] (\x,-0.73)--(\x,0.8);
+\node[below] at (\x,-0.75) {$\lab$};
+}
+\begin{scope}[xshift=8.3cm]
+\draw[->] (-1.9,0)--(2,0) node[right] {$\tau$};
+\draw[->] (0,-0.26)--(0,1.1) node[above] {$R_X(\tau)$};
+\draw[myred,thick] (-1.8,0)--(-1.35,0)--(0,0.8)--(1.35,0)--(1.83,0);
+\node[above left] at (0,0.73) {$A^2$};
+\node[below] at (-1.35,0) {$-T$};
+\node[below] at (1.35,0) {$T$};
+\end{scope}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Deriving a binary-wave spectrum and calculating in-band power}
+For the polar wave, define $p(t)=1$ for $0\le t<T$ and zero otherwise. The overlap length of $p(t)$ and $p(t+\tau)$ is $(T-|\tau|)_+$, where the subscript means take the positive part. With $\widetilde p(t)=p(-t)$ this gives
+\[
+\begin{aligned}
+ R_X(\tau)&=\frac{A^2}{T}(p*\widetilde p)(\tau),\\
+ P(f)&=\int_0^T e^{-j2\pi ft}\,dt
+       =T e^{-j\pi fT}\operatorname{sinc}(fT),\\
+ S_X(f)&=\frac{A^2}{T}P(f)P^*(f)
+       =A^2 T\operatorname{sinc}^2(fT).
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Continuous spectrum.} The peak is $A^2T$ at DC and the first zeros are at $\pm1/T$. The total area is $A^2$, which equals the zero-lag correlation.
+\item \textbf{Unipolar DC line.} A nonzero mean adds a DC impulse whose area is the squared mean.
+\item \textbf{Power in a band.} Integrate the continuous curve over the band and include the area of each impulse it contains.
+\end{itemize}
+\begin{tcolorbox}[masonbox,title={Exam Point: Random Clock Offset and Zero-Frequency PSD}]
+\begin{enumerate}[leftmargin=*]
+\item A fixed symbol clock gives non-stationary two-time correlation at the same lag because samples fall within one bit interval at one clock phase and across intervals at another. Uniform random phase offset over $[0,T)$ restores WSS.
+\item A PSD can be nonzero continuously at $f=0$ even with zero mean; a DC impulse $m_X^2\delta(f)$ arises only from a nonzero DC mean.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: filter a white process}]
+An ideal low-pass filter of unit gain passes $[-4,4]$ kHz. Its input is zero-mean white voltage noise with two-sided density $2\times10^{-9}\,\mathrm{V}^2/\mathrm{Hz}$. Hence
+\[
+\begin{aligned}
+ \sigma_Y^2 &= (8000)(2\times10^{-9})
+              =1.6\times10^{-5}\,\mathrm{V}^2,\\
+ R_Y(\tau) &= \sigma_Y^2\,\operatorname{sinc}(8000\tau).
+\end{aligned}
+\]
+The output RMS noise is $4$ mV. Its first autocorrelation zero is at $125$ microseconds. This example links bandwidth, measured noise power and the time scale of correlation.
+\end{tcolorbox}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
+\section{Markov Chains}
+\begin{tcolorbox}[defbox,title={Markov chain and transition probability}]
+A discrete-time Markov chain is a sequence of states in which the conditional distribution of the next state, given the entire past and present, depends only on the present state. In a time-homogeneous chain the one-step probabilities $p_{ij}=\Pr(X_{n+1}=j\mid X_n=i)$ do not depend on $n$.
+\end{tcolorbox}
+
+\subsection{Transition matrix and the Chapman--Kolmogorov equations}
+\begin{enumerate}[leftmargin=*]
+\item Index each row by the starting state and each column by the arrival state. Every row of $P=[p_{ij}]$ sums to one.
+\item Define $p_{ij}^{(r)}=\Pr(X_{n+r}=j\mid X_n=i)$. For a route of length $r+s$, condition on its intermediate state $k$ after $r$ steps.
+\item Use the Markov property to remove the history before that intermediate state. Sum over all $k$:
+\[
+p_{ij}^{(r+s)}=\sum_k p_{ik}^{(r)}p_{kj}^{(s)},\qquad
+P^{(0)}=I,\quad P^{(1)}=P,\quad P^{(r)}=P^r.
+\]
+\item An initial probability row vector $\boldsymbol\pi_0$ evolves as $\boldsymbol\pi_r=\boldsymbol\pi_0P^r$. A stationary distribution satisfies $\boldsymbol\pi P=\boldsymbol\pi$ and $\sum_i\pi_i=1$.
+\end{enumerate}
+For a time-varying chain, multiply the successive one-step matrices in chronological order.
+\begin{tcolorbox}[tikzbox,title={Two-state communication link model}]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\node[draw,myteal,rounded corners,minimum width=2.3cm,minimum height=0.8cm] (g) at (0,0) {Good $G$};
+\node[draw,myred,rounded corners,minimum width=2.3cm,minimum height=0.8cm] (b) at (5,0) {Bad $B$};
+\draw[->] (g) to[bend left=22] node[above] {$0.1$} (b);
+\draw[->] (b) to[bend left=22] node[below] {$0.3$} (g);
+\path[->] (g) edge[loop left,looseness=8] node[left] {$0.9$} (g)
+          (b) edge[loop right,looseness=8] node[right] {$0.7$} (b);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: two-step, three-step and steady-state probabilities}]
+With $G$ first in row and column order,
+\[
+\begin{aligned}
+P&=\begin{bmatrix}0.9&0.1\\0.3&0.7\end{bmatrix},&
+P^2&=\begin{bmatrix}0.84&0.16\\0.48&0.52\end{bmatrix},\\
+p_{GB}^{(2)}&=0.9(0.1)+0.1(0.7)=0.16,&
+p_{GB}^{(3)}&=0.84(0.1)+0.16(0.7)=0.196 .
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Stationary distribution.} Solve $0.1\pi_G=0.3\pi_B$ and $\pi_G+\pi_B=1$ to get $(0.75,0.25)$. Starting in this distribution keeps the marginal probabilities constant.
+\item \textbf{Known starting state.} When the link starts in $G$, the two-step distribution is the first row of $P^2$.
+\end{itemize}
+\end{tcolorbox}
+
+An absorbing state has $p_{ii}=1$. A finite irreducible aperiodic chain converges to its unique stationary distribution from any initial distribution. Periodicity can prevent convergence: a chain that switches states every step has stationary vector $(1/2,1/2)$ yet alternates if started in one state.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: a closed form for many-step transitions}]
+In the link example let $q_n=\Pr(X_n=B\mid X_0=G)$. Paths ending in $B$ enter it from either $G$ or $B$, so
+\[
+\begin{aligned}
+q_{n+1}&=0.1(1-q_n)+0.7q_n=0.1+0.6q_n,\\
+q_{n+1}-0.25&=0.6(q_n-0.25),\\
+q_n&=0.25(1-0.6^n).
+\end{aligned}
+\]
+The last step uses $q_0=0$. This yields $q_3=0.196$, agrees with the matrix method and tends to the stationary bad-state probability $0.25$. If the link starts in $B$, use $q_0=1$ and obtain $q_n=0.25+0.75(0.6)^n$.
+\end{tcolorbox}
+
+\subsection{Path probabilities, runs and first arrival}
+For a time-homogeneous chain the probability of a specified path $i_0,\ldots,i_n$ is
+\[
+ \Pr(X_0=i_0)\prod_{r=0}^{n-1}p_{i_r i_{r+1}}.
+\]
+Conditioned on the starting state, drop the initial factor. A matrix-power entry sums over all intermediate paths, including paths that reach the destination early and leave again. A first-arrival event places an extra restriction on intermediate states.
+\begin{tcolorbox}[examplebox,title={Worked problem: bad endpoint versus first bad state}]
+Start the original two-state link at $G$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{At $B$ on step three.} Read the endpoint probability from $P^3$: $\Pr(X_3=B)=0.196$.
+\item \textbf{First at $B$ on step three.} The path is $G,G,G,B$, hence $(0.9)^2(0.1)=0.081$.
+\item \textbf{Visited $B$ by step three.} Use the complement of staying good all three steps: $1-(0.9)^3=0.271$.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Three-state chains and limiting behavior}
+\begin{tcolorbox}[defbox,title={Communicating states, absorbing states and period}]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Communicating states.} Each state can reach the other in finitely many steps with positive probability.
+\item \textbf{Irreducible chain.} All states belong to one communicating class.
+\item \textbf{Absorbing state.} Once entered, the chain remains in that state with probability one.
+\item \textbf{Period of a recurrent state.} The greatest common divisor of its possible positive return times.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Recognize a transition pattern.} Draw arrows only for positive entries. For an irreducible finite chain a self-loop at any state ensures aperiodicity. A finite periodic chain can have a stationary distribution even when its transient-time distributions oscillate.
+\item \textbf{Solve and check.} Find the nonnegative normalized row vector solving $\boldsymbol\pi P=\boldsymbol\pi$. Then consider irreducibility and periodicity before treating this vector as the common limit from every initial state.
+\item \textbf{Condition on a nonstationary start.} In a homogeneous chain the same matrix applies at every time. Marginal laws can still change until or unless the chain reaches stationarity.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: sparse three-state chain}]
+A link switches among modes $0,1,2$ with
+\[
+ P=\begin{bmatrix}
+  1/2&1/2&0\\
+  0&1/2&1/2\\
+  1&0&0
+ \end{bmatrix}.
+\]
+Starting at $0$, the only two-step route to $2$ goes through state $1$, so $p_{02}^{(2)}=(1/2)(1/2)=1/4$. The one-step distribution is $(1/2,1/2,0)$. Multiplying once more yields $(1/4,1/2,1/4)$.
+\[
+ \pi_1=\tfrac12\pi_0+\tfrac12\pi_1,\qquad
+ \pi_2=\tfrac12\pi_1,\qquad
+ \boldsymbol\pi=(2/5,2/5,1/5).
+\]
+The directed cycle through all states establishes irreducibility. The self-loop at $0$ establishes aperiodicity, so these probabilities describe limiting occupations.
+\end{tcolorbox}
+
+\subsection{A Markov model for correlated binary symbols}
+The random binary wave studied earlier used independent symbols. A Markov source models persistence when each bit is more likely to repeat than to change. Let $A_n\in\{+A,-A\}$ with flip probability $q$ from either state and a uniform initial state law. Its state law stays uniform, so $m_A=0$. Define $\zeta=1-2q$. Condition on the current symbol:
+\[
+ \mathbb E[A_{n+1}\mid A_n]=(1-q)A_n+q(-A_n)=\zeta A_n.
+\]
+Applying the same conditioning successively gives $\mathbb E[A_{n+k}\mid A_n]=\zeta^k A_n$ for $k\ge0$. Multiply by $A_n$ and average:
+\[
+ R_A[k]=A^2\zeta^{|k|},\qquad
+ S_A(e^{j\Omega})=
+ A^2\frac{1-\zeta^2}{1-2\zeta\cos\Omega+\zeta^2}
+ \quad (0<q<1).
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Discrete spectrum.} Add the positive- and negative-lag geometric series to obtain the expression above.
+\item \textbf{Continuous binary wave.} With a rectangular hold of duration $T$, evaluate the discrete spectral factor at $\Omega=2\pi fT$ and multiply it by $|P(f)|^2/T$, as in Module 3.
+\item \textbf{Independent limit.} At $q=1/2$ the sampled spectrum is flat and the independent polar binary-wave spectrum is recovered.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: quantify persistence and its spectral effect}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find persistence.} With $q=0.1$, $\zeta=0.8$ and the lag-$3$ normalized correlation is $0.8^3=0.512$.
+\item \textbf{Convert to probability.} The same-sign probability is $(1+0.512)/2=0.756$.
+\item \textbf{Compare spectral levels.} The discrete PSD is $9A^2$ at $\Omega=0$ and $A^2/9$ at $\Omega=\pi$. Persistence concentrates power at low frequencies even when the mean is zero.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[formulabox,title={Exam Analysis Procedure: From Process Model to PSD}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Identify the random parameters. For a Markov source, find $\mathbb{E}[A_{n+k}\mid A_n]$ before averaging the lagged product.
+\item Compute the mean $m_X(t)$ and autocorrelation $R_X(t_1,t_2)$. Check WSS before reducing to $R_X(\tau)$.
+\item Apply the Wiener--Khinchin transform. Verify $R_X(0)=\int S_X(f)\,df$ and identify any DC or periodic impulses.
+\end{enumerate}
+\end{tcolorbox}
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 1}\\[3pt]
+  {\small\color{mydark} Introduction to Stochastic Processes $|$ EC503}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{4pt}
+
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{B{4.8cm}Y}
+Autocorrelation & $R_X(t_1,t_2) = \mathbb{E}[X(t_1)X^*(t_2)]$, \quad $|R_X(\tau)| \le R_X(0)$ \\[3pt]
+Autocovariance & $C_X(t_1,t_2) = R_X(t_1,t_2) - m_X(t_1)m_X(t_2)$ (real) \\[3pt]
+Correlation Coefficient & $\rho_X(t_1,t_2) = \frac{C_X(t_1,t_2)}{\sigma_X(t_1)\sigma_X(t_2)}$, \quad $|\rho_X| \le 1$ \\[3pt]
+Cross-Correlation Bounds & $R_{XY}(-\tau) = R_{YX}(\tau)$, \quad $|R_{XY}(\tau)| \le \sqrt{R_X(0)R_Y(0)}$ \\[3pt]
+Wiener--Khinchin Pair & $S_X(f) = \mathcal{F}\{R_X(\tau)\}$, \quad $R_X(0) = \int_{-\infty}^{\infty} S_X(f)\,df$ \\[3pt]
+LTI Filter PSD & $S_Y(f) = |H(f)|^2 S_X(f)$ \\[3pt]
+Random Polar NRZ Wave & $R_X(\tau) = A^2(1 - |\tau|/T)_+$, \quad $S_X(f) = A^2 T \operatorname{sinc}^2(fT)$ \\[3pt]
+Chapman--Kolmogorov & $P^{(r+s)} = P^{(r)} P^{(s)}$, \quad $P^{(n)} = P^n$, \quad $\boldsymbol{\pi}_n = \boldsymbol{\pi}_0 P^n$
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=2.5pt, topsep=0pt]
+  \item \textbf{Stochastic Process:} A family of random variables $X(t,\omega)$ indexed by time $t$ over a probability sample space.
+  \item \textbf{Ensemble:} The complete collection of all possible sample paths (realizations) generated by a stochastic process.
+  \item \textbf{Wide-Sense Stationary (WSS):} A process with finite second moments, constant mean, and autocorrelation depending solely on time lag $\tau$.
+  \item \textbf{Ergodic Process:} A stationary process whose time averages over almost every long sample path equal the corresponding ensemble averages.
+  \item \textbf{Power Spectral Density (PSD):} Mean-square signal power per unit frequency ($\mathrm{W/Hz}$), equal to the Fourier transform of $R_X(\tau)$.
+  \item \textbf{Cross-Correlation:} Expected product $\mathbb{E}[X(t+\tau)Y^*(t)]$ measuring linear time-lagged similarity between two jointly WSS processes.
+  \item \textbf{Markov Chain:} A discrete-time stochastic sequence where the next-state distribution depends solely on the present state.
+  \item \textbf{Stationary Distribution:} A normalized probability row vector $\boldsymbol{\pi}$ invariant under one-step transition ($\boldsymbol{\pi}P = \boldsymbol{\pi}$, $\sum \pi_i = 1$).
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, parsep=1pt, label=\textbf{Q\arabic*.}, itemsep=1.5pt]
+\item \Q{What does fixing outcome $\omega$ vs fixing time $t$ produce in $X(t,\omega)$?}
+Fixing $\omega$ produces a deterministic sample path; fixing $t$ produces a single random variable.
+\item \Q{Can a continuous-time process have a discrete state space?}
+Yes, e.g., a random telegraph signal switching between $+A$ and $-A$ at random Poisson instants.
+\item \Q{What is the physical meaning of zero-lag autocorrelation $R_X(0)$?}
+$R_X(0)=\mathbb{E}[X^2(t)]$ equals total average (mean-square) power, matching variance when mean is zero.
+\item \Q{Why is $|\rho_X| \le 1$, and when does zero covariance imply independence?}
+$|\rho_X|\le 1$ follows from Cauchy--Schwarz inequality; zero covariance implies independence under joint Gaussianity.
+\item \Q{Does strict-sense stationarity imply mean ergodicity?}
+No. Random constant $X(t)=A$ ($A=\pm 1$ equiprobable) is SSS, yet its path mean stays $A$ rather than $0$.
+\item \Q{State the Wiener--Khinchin theorem.}
+For any WSS process, $R_X(\tau)$ and power spectral density $S_X(f)$ form a Fourier transform pair.
+\item \Q{Why randomize the clock offset $U \sim \mathcal{U}[0,T)$ in a random binary wave?}
+It removes fixed bit-boundary dependence so $R_X(t+\tau,t)$ depends solely on lag $\tau$ (WSS).
+\item \Q{How do autocorrelation and cross-correlation symmetry differ?}
+Real WSS autocorrelation is even ($R_X(-\tau)=R_X(\tau)$); cross-correlation obeys $R_{XY}(-\tau)=R_{YX}(\tau)$.
+\item \Q{What generates a Dirac delta spectral line at $f=0$ in a PSD?}
+A nonzero constant mean $m_X$ adds a DC impulse $m_X^2\delta(f)$.
+\item \Q{How are $n$-step transition probabilities found via Chapman--Kolmogorov?}
+Compute the $n$-th matrix power $P^{(n)}=P^n$ and read entry $p_{ij}^{(n)}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Summary Comparison of Stochastic Processes}]
+\par\vspace{2pt}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\setlength{\extrarowheight}{1.2pt}
+\renewcommand{\arraystretch}{1.1}
+\footnotesize
+\noindent\begin{tabularx}{\linewidth}{|B{3.3cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Process / Property}} & \multicolumn{1}{c|}{\textbf{Key Condition \& Exam Takeaway}} \\ \hline
+SSS (Strict-Sense) & All finite-dimensional joint CDFs invariant under arbitrary time shifts. \\ \hline
+WSS (Wide-Sense) & Constant mean $m_X$, finite $R_X(0)$, and $R_X(t+\tau,t)=R_X(\tau)$. \\ \hline
+Ergodic Process & Path time averages converge to ensemble averages. \\ \hline
+Wiener--Khinchin & $S_X(f) = \mathcal{F}\{R_X(\tau)\}$; $R_X(\tau)$ even and $|R_X(\tau)|\le R_X(0)$. \\ \hline
+Markov Chain & Next state depends only on present state; $P^{(n)}=P^n$. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+
+\end{document}

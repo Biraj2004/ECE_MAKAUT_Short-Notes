@@ -1,0 +1,832 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC503}\;\color{mydark}--- Digital Communication and Stochastic Process}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 4 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC503 --- Module 4 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC503 --- Digital Communication and Stochastic Process}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:1T:0P \quad$\bullet$\quad 3.5 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 4 Exam Notes: Digital Modulation Techniques}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Digital Modulation Techniques}
+\begin{tcolorbox}[defbox,title={Digital modulation}]
+Digital modulation maps bits or groups of bits to carrier waveforms. Amplitude shift keying (ASK) changes the amplitude, frequency shift keying (FSK) changes the tone frequency, and phase shift keying (PSK) changes the carrier phase.
+\end{tcolorbox}
+
+For $M=2^k$ symbols, $k$ bits select each waveform, $R_s=R_b/k$, and $E_s=kE_b$ when $E_b$ is the mean energy per transmitted bit. $E_s$ is in joules, with $N_0/2$ the two-sided AWGN PSD. State whether an error probability refers to bits or symbols.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Coherent detection.} Recover a carrier reference with the correct phase and frequency. Correlate with known real waveforms or their in-phase and quadrature (I/Q) components.
+\item \textbf{Non-coherent detection.} The carrier phase is unknown. Use phase-invariant statistics such as envelope or squared I/Q magnitude when amplitude or tone identifies the symbol.
+\item \textbf{Differential PSK (DPSK).} Encode the bit in the phase difference between adjacent symbols. A delay-and-multiply detector compares neighbouring intervals. A single-symbol envelope cannot distinguish two ideal PSK phases.
+\end{itemize}
+\subsection{ASK and binary comparison}
+On--off keying (OOK / binary ASK) sends $s_0=0$ and $s_1=\sqrt{E_1}\phi$, where $\phi$ is a unit-energy carrier burst.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Signal energy.} With equal priors, $E_b=E_1/2$ and the two points are separated by $\sqrt{E_1}$.
+\item \textbf{Coherent decision.} The correlator threshold is $\sqrt{E_1}/2$, giving $P_b=Q(\sqrt{E_b/N_0})$.
+\item \textbf{Non-coherent decision.} Compare the I/Q envelope with a threshold. The envelope is Rayleigh for off and Rician for on. The threshold balances false alarms and misses.
+\end{itemize}
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Scheme}} & \multicolumn{1}{c|}{\textbf{Binary Signal Feature}} & \multicolumn{1}{c|}{\textbf{Receiver Cue}} \\ \hline
+OOK (BASK) & No carrier or carrier burst & Coherent correlator with bias or envelope detector \\ \hline
+Orthogonal BFSK & One of two orthogonal tones & Select stronger tone correlation or I/Q energy \\ \hline
+Coherent BPSK & Opposite phases ($0, \pi$) of carrier & Sign of coherent correlation output \\ \hline
+DBPSK & Differential phase between adjacent bits & Phase comparison across two consecutive intervals \\ \hline
+\end{tabularx}%
+\endgroup
+
+\subsection{Threshold design for on--off keying}
+For coherent OOK let $z$ be the unit-energy carrier projection. Under off and on symbols its Gaussian means are $0$ and $\sqrt{E_1}$, with variance $\sigma^2=N_0/2$ in both cases. With priors $P_0,P_1$ and equal error costs,
+\[
+\begin{aligned}
+ \ln\frac{p(z\mid 1)}{p(z\mid 0)}
+    &=\frac{2z\sqrt{E_1}-E_1}{N_0},\\
+ \eta&=\frac{\sqrt{E_1}}{2}
+       +\frac{N_0}{2\sqrt{E_1}}\ln\frac{P_0}{P_1},\\
+ P_e&=P_0Q(\eta/\sigma)+P_1Q((\sqrt{E_1}-\eta)/\sigma).
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Coherent threshold.} A rare on symbol raises the threshold in the decision rule above.
+\item \textbf{Non-coherent false alarms.} Use $Z=I^2+Q^2$. Under off it is exponential with mean $N_0$, so $\Pr(Z>\eta_Z\mid0)=e^{-\eta_Z/N_0}$.
+\item \textbf{Non-coherent misses.} Under on, integrate the shifted two-dimensional Gaussian inside the radius $\sqrt{\eta_Z}$. The optimum energy threshold depends on SNR and priors.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: choose a non-coherent OOK false-alarm threshold}]
+Require false-alarm probability $0.01$ under off. Then $e^{-\eta_Z/N_0}=0.01$, hence $\eta_Z=N_0\ln100\approx4.605N_0$. The envelope threshold is $\sqrt{4.605N_0}$. This calculation sets the false-alarm rate using the noise-only law. An on-symbol energy is needed to compute the miss rate.
+\end{tcolorbox}
+
+\subsection{Coherent BPSK: signal, generation and detection}
+\begin{tcolorbox}[defbox,title={Binary phase shift keying}]
+Binary phase shift keying (BPSK) transmits one of two carrier bursts with a phase difference of $\pi$. For a common unit-energy carrier basis $\phi(t)$, the points are $+\sqrt{E_b}$ and $-\sqrt{E_b}$.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Map the data.} Assign bits to $a\in\{+1,-1\}$.
+\item \textbf{Modulate.} A product modulator flips the sign of the carrier using polar NRZ data, giving $s(t)=a\sqrt{E_b}\phi(t)$. For a rectangular burst and a suitable cycle count, $\phi(t)=\sqrt{2/T_b}\cos(2\pi f_ct)$ on $[0,T_b)$.
+\item \textbf{Detect.} Multiply by $\phi(t)$, integrate over the bit, sample and test the sign. A matched filter sampled at $T_b$ gives the same decision statistic.
+\end{enumerate}
+\begin{tcolorbox}[tikzbox,title={BPSK generation and coherent detection}]
+\centering
+\begin{tikzpicture}[>=Stealth,sblock/.style={draw=myteal,rounded corners,fill=hdrteal,font=\small,align=center,text width=2.02cm,minimum height=1cm}]
+\node[sblock] (map) at (0,0) {Polar bit\\mapper};
+\node[sblock] (prod) at (2.9,0) {Carrier\\multiplier};
+\node[sblock] (chan) at (5.8,0) {AWGN\\channel};
+\node[sblock] (corr) at (8.7,0) {Carrier\\correlator};
+\node[sblock] (dec) at (11.6,0) {Sample and\\test sign};
+\foreach \a/\b in {map/prod,prod/chan,chan/corr,corr/dec}{\draw[->] (\a)--(\b);}
+\draw[->] (2.9,-1.12) node[below] {\small Transmit carrier}--(prod);
+\draw[->] (8.7,-1.12) node[below] {\small Recovered reference}--(corr);
+\end{tikzpicture}
+\end{tcolorbox}
+
+With the positive bit sent, $r_1=\sqrt{E_b}+n_1$ with variance $N_0/2$ and an error occurs when $r_1<0$. The negative bit gives the symmetric error event. Therefore
+\[
+ P_b^{\rm BPSK}
+ =Q\left(\frac{\sqrt{E_b}}{\sqrt{N_0/2}}\right)
+ =Q\left(\sqrt{2E_b/N_0}\right)
+ =\tfrac12\operatorname{erfc}\left(\sqrt{E_b/N_0}\right).
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Phase error.} The coherent decision mean is reduced by the factor $\cos\theta$.
+\item \textbf{Phase ambiguity.} An unresolved carrier phase can invert the bit labels. Use a known pilot or differential encoding to resolve this ambiguity.
+\item \textbf{DBPSK error rate.} Differential detection gives $P_b=\frac12 e^{-E_b/N_0}$ with independent AWGN across adjacent symbols and constant carrier phase over that pair.
+\end{itemize}
+
+\section{M-ary PSK and Quadrature Modulation}
+Grouping $k$ bits into a phase symbol reduces the symbol rate by a factor of $k$. The trade-off is a smaller angular separation when more points share the same circle.
+\begin{tcolorbox}[defbox,title={M-ary PSK}]
+M-ary PSK places $M$ equal-energy points on a circle using phases $\theta_m=\theta_0+2\pi m/M$. Coherent detection quantizes the measured phase into the nearest angular sector in equal-prior white Gaussian noise.
+\end{tcolorbox}
+
+\subsection{Geometry and symbol error probability}
+In an orthonormal cosine and negative-sine basis over a symbol, the point is $\sqrt{E_s}(\cos\theta_m,\sin\theta_m)$. This assumes correct carrier synchronization and appropriate basis normalisation. Adjacent points are separated by $d_{\min}=2\sqrt{E_s}\sin(\pi/M)$. Each sector boundary is at a perpendicular distance $\sqrt{E_s}\sin(\pi/M)$ from its center point.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Nearest boundaries.} The probability of crossing one boundary is $Q(\sqrt{2E_s/N_0}\sin(\pi/M))$. For $M\ge4$, the two-boundary sum is an upper bound and approximates $P_s$ at high SNR. The overlap probability is small at high SNR.
+\item \textbf{Exact coherent result.} For equiprobable symbols in AWGN the angular integration of the Gaussian density gives, with $\gamma_s=E_s/N_0$,
+\[
+ P_s=\frac1\pi\int_0^{(M-1)\pi/M}
+ \exp\left(-\frac{\gamma_s\sin^2(\pi/M)}{\sin^2 u}\right)du.
+\]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Place the point.} Put the sent symbol at $(\sqrt{E_s},0)$ and draw the upper decision boundary at $\theta=\pi/M$.
+\item \textbf{Find the crossing distance.} A noise ray with upper-half direction $\varphi>\theta$ crosses the boundary at radius $\sqrt{E_s}\sin\theta/\sin(\varphi-\theta)$.
+\item \textbf{Integrate by direction.} The noise angle is uniform and $\Pr(R>r)=e^{-r^2/N_0}$ for the noise radius. Integrate the radial tail over the upper error directions and double by symmetry.
+\item \textbf{Check the limits.} Set $u=\varphi-\theta$ to obtain the stated limits. For $M=2$ the expression becomes the single-boundary BPSK error.
+\end{enumerate}
+\item \textbf{Gray labels.} At high SNR, nearest-neighbor errors with one-bit label changes give $P_b\approx P_s/\log_2M$. A symbol error can change several bits, so this relation is generally approximate.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Geometrical Representation: BPSK (1D) and 8-PSK (2D) Signal Constellations}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.25cm,y=1.25cm,font=\small]
+  % Left: BPSK 1D
+  \draw[->] (-2.0,0)--(2.0,0) node[right] {$\phi_1$};
+  \draw[dashed,myred] (0,-0.75)--(0,0.85) node[above] {Threshold};
+  \fill[myteal] (-1.2,0) circle (2.2pt) node[below=3pt] {$-\sqrt{E_b}$ (\texttt{0})};
+  \fill[myteal] (1.2,0) circle (2.2pt) node[below=3pt] {$+\sqrt{E_b}$ (\texttt{1})};
+  \node[font=\footnotesize\bfseries] at (0,-1.15) {(a) Coherent BPSK ($d_{\min}=2\sqrt{E_b}$)};
+
+  % Right: 8-PSK
+  \begin{scope}[xshift=5.6cm]
+    \draw[->,gray] (-1.7,0)--(1.7,0) node[right] {$\phi_1$};
+    \draw[->,gray] (0,-1.5)--(0,1.5) node[above] {$\phi_2$};
+    \draw[gray,densely dotted] (0,0) circle (1.15);
+    \foreach \k in {0,45,...,315}{
+      \fill[myteal] (\k:1.15) circle (1.9pt);
+      \draw[dashed,mgframe] (0,0)--({\k+22.5}:1.38);
+    }
+    \draw[myred,<->,thick] (0:1.15)--(45:1.15) node[midway,right=2pt,font=\scriptsize] {$d_{\min}$};
+    \node[font=\footnotesize\bfseries] at (0,-1.65) {(b) 8-PSK ($d_{\min}=2\sqrt{E_s}\sin(\pi/8)$)};
+  \end{scope}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: compare QPSK and 8-PSK at fixed bit rate}]
+At $R_b=240$ kb/s, QPSK uses $120$ kbaud and 8-PSK uses $80$ kbaud. With rectangular pulses the positive RF null-to-null widths are $240$ kHz and $160$ kHz. Now set $E_b/N_0=8$ dB, so $\gamma_b\approx6.31$. For 8-PSK, $\gamma_s=3\gamma_b\approx18.93$ and
+\[
+ P_s \lesssim 2Q\!\left(\sqrt{2(18.93)}\sin(\pi/8)\right)
+            \approx 1.86\times10^{-2}.
+\]
+This is a two-boundary upper bound and a useful nearest-neighbour estimate here. Gray-coded BER is approximately $P_s/3$. QPSK gives $P_b=Q(\sqrt{2(6.31)})\approx1.91\times10^{-4}$. The tighter angular sectors trade error performance for a lower symbol rate.
+\end{tcolorbox}
+
+\subsection{QPSK generation, detection and error rate}
+\begin{tcolorbox}[defbox,title={Quadrature phase shift keying}]
+Quadrature phase shift keying (QPSK) carries two bits per symbol by independently selecting the signs of the in-phase and quadrature carrier components. With equal branch energy, the four phases are separated by $\pi/2$.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item Convert serial data to two parallel streams. Map one bit to sign $a_I$ and the other to sign $a_Q$.
+\item Multiply the two branch pulses by orthogonal carriers and add them. The signal point is $\sqrt{E_s/2}(a_I,a_Q)$.
+\item At the receiver, correlate with the synchronized cosine and negative-sine bases. Sample both branches and decide their signs. Recombine the bits into the original order.
+\item Independent real AWGN projections make each bit decision equivalent to BPSK with energy $E_b=E_s/2$. Independent branch errors give
+\[
+ P_b=Q(\sqrt{2E_b/N_0}),\qquad P_s=1-(1-P_b)^2=2P_b-P_b^2.
+\]
+\end{enumerate}
+\begin{tcolorbox}[tikzbox,title={Gray-labelled QPSK decision regions}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.15cm,y=0.95cm]
+\draw[->,dashed] (-2.2,0)--(2.35,0) node[right] {$I$};
+\draw[->,dashed] (0,-1.7)--(0,1.85) node[above] {$Q$};
+\foreach \x/\y/\lab in {1/1/00,-1/1/10,-1/-1/11,1/-1/01}{
+\fill[myteal] (\x,\y) circle (2pt) node[right=4pt] {\texttt{\lab}};
+}
+\node[anchor=west,font=\small] at (3.1,0.85) {Axes are decision boundaries.};
+\node[anchor=west,font=\small] at (3.1,0.3) {Each coordinate magnitude is $\sqrt{E_s/2}$.};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\textbf{Offset QPSK (OQPSK)}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Branch timing.} Delay Q by one bit period, $T_b=T_s/2$. The I and Q transitions then alternate, so only one sign can change at a time.
+\item \textbf{Phase steps.} OQPSK steps are at most $90^\circ$. QPSK can step by $180^\circ$. The smaller steps reduce envelope dips with bandlimiting and help nonlinear power amplifiers.
+\item \textbf{Detection.} Align each branch's sampling instant. With rectangular independent branches and ideal coherent reception, the average PSD and AWGN bit error formula remain the same.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Quadrature modulator and offset branch timing}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.44cm,align=center,minimum height=0.9cm,font=\small}]
+\node[b] (m) at (0,0) {Split bits and\\map signs};
+\node[b] (i) at (3.7,0.8) {I pulse\\times cosine};
+\node[b] (q) at (3.7,-0.8) {Q pulse\\times minus sine};
+\node[b] (s) at (7.4,0) {Add branches};
+\draw[->] (m.east)--++(0.52,0)|-(i.west);
+\draw[->] (m.east)--++(0.52,0)|-(q.west);
+\draw[->] (i.east)--++(0.55,0)|-(s.west);
+\draw[->] (q.east)--++(0.55,0)|-(s.west);
+\draw[->] (s.east)--++(0.8,0) node[right] {$s(t)$};
+\node[font=\small] at (3.7,-1.65) {For OQPSK, delay the Q data branch by one bit interval.};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Split the input.} Send $r(t)$ through cosine and negative-sine branches using regenerated carriers.
+\item \textbf{Obtain the decision samples.} Integrate or matched-filter each branch over $[0,T_s]$.
+\item \textbf{Correct phase before slicing.} A shared phase error $\theta$ rotates an ideal phasor to $se^{j\theta}$ before noise. A pilot or carrier recovery loop estimates the rotation and lets the receiver realign the observations.
+\item \textbf{Recover the bits.} Slice the corrected I/Q samples by sign and recombine the two bits in a parallel-to-serial converter.
+\end{enumerate}
+
+\begin{tcolorbox}[tikzbox,title={Coherent QPSK Receiver Architecture (I/Q Correlators)}]
+\centering
+\begin{tikzpicture}[>=Stealth,sblock/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.25cm,align=center,minimum height=0.85cm,font=\footnotesize}]
+  \node[sblock] (ci) at (0,0.85) {Multiply by\\$\phi_1(t)$ (I)};
+  \node[sblock] (cq) at (0,-0.85) {Multiply by\\$\phi_2(t)$ (Q)};
+  \node[sblock] (ii) at (3.2,0.85) {Integrate $[0,T_s]$\\\& Sign Slicer};
+  \node[sblock] (iq) at (3.2,-0.85) {Integrate $[0,T_s]$\\\& Sign Slicer};
+  \node[sblock] (ps) at (6.6,0) {Parallel-to-\\Serial Combiner};
+  \draw[->] (-2.2,0) node[left,font=\small] {$r(t)$} |- (ci);
+  \draw[->] (-2.2,0) |- (cq);
+  \draw[->] (ci)--(ii); \draw[->] (cq)--(iq);
+  \draw[->] (ii.east)--++(0.4,0)|-(ps.165);
+  \draw[->] (iq.east)--++(0.4,0)|-(ps.195);
+  \draw[->] (ps.east)--++(0.9,0) node[right,font=\small] {$\hat{b}_k$};
+\end{tikzpicture}
+\end{tcolorbox}
+\begin{tcolorbox}[examplebox,title={Worked problem: identify an intended Gray label under rotation}]
+Use the diagram's label $00$ for the first quadrant. Its point is $1+j$ in scaled coordinates. A carrier offset of $60^\circ$ rotates it to
+\[
+ (1+j)(\tfrac12+j\tfrac{\sqrt3}{2})
+    =\tfrac{1-\sqrt3}{2}+j\tfrac{1+\sqrt3}{2}.
+\]
+The real part is negative and the imaginary part is positive. A slicer using the original axes gives label $10$ in the absence of noise. Multiplying by $e^{-j60^\circ}$ before decisions restores both signs. The example uses a phase offset fixed over the symbol.
+\end{tcolorbox}
+
+\subsection{Power spectrum of BPSK, QPSK and M-PSK}
+Let $p(t)$ be a unit-energy baseband pulse with transform $P(f)$, and use independent, balanced symbols. For complex envelope $v(t)=\sum_n a_np(t-nT_s)$ with $\mathbb E|a_n|^2=E_s$, the time-averaged envelope PSD is $E_s|P(f)|^2/T_s$. For the real RF signal $\sqrt2\,\Re[v(t)e^{j2\pi f_ct}]$, with separated positive and negative carrier bands, averaging gives
+\[
+ S_{\rm RF}(f)=\frac{E_s}{2T_s}
+       \left[|P(f-f_c)|^2+|P(-f-f_c)|^2\right].
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Rectangular pulse.} $|P(f)|^2=T_s\operatorname{sinc}^2(fT_s)$. The positive carrier's first nulls are at $f_c\pm1/T_s$, giving a null-to-null width of $2R_s$.
+\item \textbf{Symbol periods.} Use $T_s=T_b$ for BPSK, $T_s=2T_b$ for QPSK and $T_s=T_b\log_2 M$ for $M$-PSK.
+\item \textbf{Shaped pulse.} With raised-cosine overall shaping, a bandlimited transmit pulse with roll-off $\alpha$ occupies $(1+\alpha)R_s$ around the positive carrier. This is a different bandwidth measure from the rectangular-pulse first-null width.
+\item \textbf{Carrier line.} Balanced PSK adds no discrete carrier line in this model.
+\end{itemize}
+\begin{tcolorbox}[tikzbox,title={BPSK and QPSK spectra at the same bit rate}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=2.2cm,y=2.35cm,font=\small]
+\draw[->] (-2.65,0)--(2.68,0) node[right] {$f-f_c$};
+\draw[->] (0,-0.03)--(0,1.24) node[above] {Relative PSD};
+\foreach \x/\a in {-2/{-R_b},-1/{-R_b/2},1/{R_b/2},2/{R_b}} {
+  \draw (\x,0.02)--(\x,-0.02) node[below] {$\a$};
+}
+\draw[myteal,thick,domain=-2.55:-0.015,samples=86] plot(\x,{(sin(90*\x)/(1.5707963*\x))^2});
+\draw[myteal,thick,domain=0.015:2.55,samples=86] plot(\x,{(sin(90*\x)/(1.5707963*\x))^2});
+\draw[myred,dashed,thick,domain=-2.55:-0.015,samples=86] plot(\x,{(sin(180*\x)/(3.1415927*\x))^2});
+\draw[myred,dashed,thick,domain=0.015:2.55,samples=86] plot(\x,{(sin(180*\x)/(3.1415927*\x))^2});
+\draw[myteal,thick] (1.04,1.06)--(1.42,1.06) node[right,black] {BPSK};
+\draw[myred,dashed,thick] (1.04,0.84)--(1.42,0.84) node[right,black] {QPSK};
+\end{tikzpicture}
+\par
+\small Each positive-carrier lobe is shown relative to its own peak. The sketch is for rectangular pulses and a sufficiently separated negative-frequency image.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Fixed bit rate.} QPSK has $T_s=2T_b$, so its first null is half as far from $f_c$ as the BPSK first null.
+\item \textbf{Fixed symbol rate.} With the same pulse shape, both schemes have the same spectral width.
+\item \textbf{Reporting convention.} For RF allocation quote the width around the positive carrier. For baseband explicitly say whether you are quoting the positive edge or the band between both edges.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: apply one energy-per-bit ratio}]
+Compare coherent BPSK and Gray-coded QPSK in AWGN with equal bit energy and ideal synchronization.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Convert SNR.} At $E_b/N_0=6$ dB, $\gamma_b=10^{6/10}\approx3.981$.
+\item \textbf{Calculate errors.} Both have BER $Q(2.822)\approx2.39\times10^{-3}$. QPSK symbol error is about $4.77\times10^{-3}$.
+\item \textbf{Compare RF widths.} At $R_b=200$ kb/s, the rectangular-pulse positive-carrier null-to-null width is $400$ kHz for BPSK and $200$ kHz for QPSK.
+\end{enumerate}
+\end{tcolorbox}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
+\section{FSK, Continuous Phase and OFDM}
+\subsection{Coherent and non-coherent binary FSK}
+\begin{tcolorbox}[defbox,title={Orthogonal binary FSK}]
+Binary frequency shift keying (BFSK) transmits one of two equal-energy tones per bit. In orthogonal BFSK the tone bursts are chosen so their inner product over the bit is zero.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item A tone selector, or an appropriately driven VCO, chooses $f_0$ or $f_1$. A coherent receiver generates the two corresponding basis waveforms. Choose frequencies and phases that satisfy the orthogonality integral. For zero-phase cosine bursts starting at $t=0$, a difference that is a multiple of $1/(2T_b)$ can suffice if the sum term also integrates to zero.
+\item Project the received waveform onto both tones. The message points are $(\sqrt{E_b},0)$ and $(0,\sqrt{E_b})$. Equal priors and energies give a larger-correlator decision.
+\item For the first tone, the difference of projections has mean $\sqrt{E_b}$ and variance $N_0$. Thus $P_b=Q(\sqrt{E_b/N_0})$, 3 dB behind coherent BPSK at the same $P_b$.
+\item With unknown phase, compare the squared magnitudes of the two I/Q projections. Choose complex-orthogonal tone subspaces, typically with spacing an integer multiple of $1/T_b$. For the standard orthogonal AWGN model, $P_b=\tfrac12e^{-E_b/(2N_0)}$.
+\end{enumerate}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Write the correct-branch energy.} After phase rotation, $Z=(\sqrt{E_b}+n_I)^2+n_Q^2$, where the independent noises have variance $N_0/2$.
+\item \textbf{Condition on $Z$.} The noise-only tone wins with probability $e^{-Z/N_0}$.
+\item \textbf{Average the conditional error.} Complete the square in the two Gaussian integrals. This gives $\mathbb E[e^{-Z/N_0}]=\tfrac12 e^{-E_b/(2N_0)}$.
+\end{enumerate}
+
+\textbf{BFSK spectrum.} In a random-phase, independently gated model, each rectangular tone is selected half the time, and each RF copy carries half its branch power. With unit-energy pulse spectrum $|P(f)|^2=T_b\operatorname{sinc}^2(fT_b)$,
+\[
+ S_{\rm BFSK}(f)=\frac{E_b}{4T_b}
+   \sum_{i=0}^{1}\bigl[|P(f-f_i)|^2+|P(f+f_i)|^2\bigr].
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Lobe locations.} The PSD lobes are centered at $\pm f_0,\pm f_1$. The sum need not vanish at an individual lobe's zero.
+\item \textbf{Effect of phase.} Phase-reset coherent bursts can add discrete lines if the mean waveform is nonzero. Continuous-phase FSK has a different PSD because adjacent symbols share phase memory.
+\item \textbf{Compare at 6 dB.} Coherent orthogonal BFSK gives $Q(1.995)\approx0.0230$. The phase-insensitive version gives about $0.0683$.
+\end{itemize}
+
+For equiprobable coherent phase-reset bursts, an explicit spectrum follows by writing each burst as $s_{\rm av}(t)+a_n s_{\rm diff}(t)$, with $a_n=\pm1$ independent and
+\[
+ s_{\rm av}(t)=\tfrac12(s_1(t)+s_0(t)),\qquad
+ s_{\rm diff}(t)=\tfrac12(s_1(t)-s_0(t)).
+\]
+Let $S_{\rm av}$ and $S_{\rm diff}$ denote the Fourier transforms of these finite bursts. The random term gives $|S_{\rm diff}(f)|^2/T_b$. The repeated mean burst has Fourier series coefficients $S_{\rm av}(k/T_b)/T_b$, so the full time-averaged PSD is
+\[
+ S_x(f)=\frac{|S_{\rm diff}(f)|^2}{T_b}
+       +\sum_{k=-\infty}^{\infty}
+          \left|\frac{S_{\rm av}(k/T_b)}{T_b}\right|^2\delta(f-k/T_b).
+\]
+For zero-phase tones, each burst transform is proportional to $P(f-f_i)+P(f+f_i)$. The coherent difference must be formed before taking the squared magnitude.
+
+\subsection{BFSK tone spacing and receiver realization}
+For cosine references beginning at phase zero over one bit, the unnormalized overlap is
+\[
+\begin{aligned}
+ \int_0^{T_b}\cos(2\pi f_0t)\cos(2\pi f_1t)\,dt
+ &=\frac{\sin(2\pi(f_1-f_0)T_b)}{4\pi(f_1-f_0)}\\
+ &\quad+\frac{\sin(2\pi(f_1+f_0)T_b)}{4\pi(f_1+f_0)} .
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Known phase.} Choose distinct tones to zero both terms in the cosine overlap integral.
+\item \textbf{Unknown phase.} Require orthogonality between the whole tone subspaces. Complex baseband exponentials spaced by an integer multiple of $1/T_b$ meet the integral condition.
+\item \textbf{Nonzero overlap.} Real normalized overlap $\rho$ gives squared distance $2E_b(1-\rho)$ for coherent equal-energy signals. The binary error is $Q(\sqrt{E_b(1-\rho)/N_0})$, with the orthogonal result recovered at $\rho=0$.
+\end{itemize}
+\begin{tcolorbox}[tikzbox,title={Binary FSK receiver branches}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.85cm,align=center,minimum height=0.96cm,font=\small}]
+\node[b] (a) at (0,0.82) {Project at $f_0$};
+\node[b] (b) at (0,-0.82) {Project at $f_1$};
+\node[b] (c) at (4.2,0.82) {Form statistic $z_0$};
+\node[b] (d) at (4.2,-0.82) {Form statistic $z_1$};
+\node[b] (e) at (8.4,0) {Select greater\\statistic};
+\draw[->] (-2.3,0) node[left] {$r(t)$} |- (a);
+\draw[->] (-2.3,0) |- (b);
+\draw[->] (a)--(c); \draw[->] (b)--(d);
+\draw[->] (c.east)--++(0.48,0)|-(e.west);
+\draw[->] (d.east)--++(0.48,0)|-(e.west);
+\end{tikzpicture}
+\par
+\small Coherent: signed projection. Non-coherent: sum of squared I and Q projections per tone.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: test two frequency choices for orthogonality}]
+Use $T_b=100$ microseconds and $f_0=100$ kHz.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Check coherent spacing at $105$ kHz.} $2(f_1-f_0)T_b=1$ and $2(f_1+f_0)T_b=41$. Both sine terms vanish for the real zero-phase references.
+\item \textbf{Check complex spacing.} $(f_1-f_0)T_b=1/2$ is not an integer, so the complex tone inner product is nonzero.
+\item \textbf{Find a suitable alternative.} Increasing $f_1$ to $110$ kHz gives one relative turn per bit and complex orthogonality in the ideal baseband model.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{MSK and GMSK}
+\begin{tcolorbox}[defbox,title={Minimum shift keying}]
+Minimum shift keying (MSK) is continuous-phase binary FSK with modulation index $h=1/2$. Its tones are separated by $1/(2T_b)$, the minimum spacing for orthogonality of the two real coherent branches over a bit with suitable carrier reference.
+\end{tcolorbox}
+
+Use $f_{1,0}=f_c\pm1/(4T_b)$. During bit $n$, with $a_n=\pm1$, the envelope phase is
+\[
+ \theta(t)=\theta_n+a_n\frac{\pi}{2T_b}(t-nT_b),\qquad
+ \theta_{n+1}=\theta_n+a_n\pi/2.
+\]
+\begin{itemize}[leftmargin=*]
+\item \textbf{Constellation trajectory.} Starting at phase zero, the boundary phase can reach $0,\pi/2,\pi,3\pi/2$ across different times. Between boundaries the vector moves continuously on the unit circle. A phase state and input determine a trajectory, so a static four-point slicer does not capture MSK memory.
+\item \textbf{Half-sine representation.} An equivalent I/Q representation uses staggered streams with half-sinusoidal pulses of length $2T_b$, offset by $T_b$. Their squared contributions sum to a constant. A coherent quadrature implementation filters with the appropriate half-sine pulses, samples at the staggered instants and decodes the branch signs with the matching bit mapping.
+\item \textbf{Performance \& Spectrum.} For ideal coherent detection of the antipodal half-sine branch data in AWGN, $P_b=Q(\sqrt{2E_b/N_0})$ (matching BPSK/QPSK). Because MSK phase is continuous, its RF PSD decays rapidly as $1/f^4$ outside the main lobe (null-to-null RF bandwidth $1.5 R_b$, compared to $R_b$ for QPSK and $2R_b$ for BPSK), yielding superior adjacent-channel rejection.
+\item \textbf{Gaussian MSK (GMSK).} A Gaussian low-pass prefilter smooths the binary frequency command before continuous-phase modulation. The product $BT_b$ uses the prefilter's 3 dB bandwidth $B$. Smaller $BT_b$ suppresses sidelobes further and increases pulse overlap and memory. Sequence detection can exploit the known memory. A standard application is GSM ($BT_b=0.3$).
+\end{itemize}
+\begin{tcolorbox}[tikzbox,title={MSK phase states and continuous transitions from the positive I axis}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.28cm,y=1.28cm]
+\draw[->,gray] (-1.45,0)--(1.53,0) node[right] {$I$};
+\draw[->,gray] (0,-1.45)--(0,1.47) node[above] {$Q$};
+\draw[gray,densely dotted] (0,0) circle (1);
+\draw[->,myteal,very thick] (1,0) arc[start angle=0,end angle=86,radius=1];
+\draw[->,myred,very thick] (1,0) arc[start angle=0,end angle=-86,radius=1];
+\foreach \a in {0,90,180,270}{\fill (\a:1) circle (1.5pt);}
+\node[anchor=west,font=\small] at (2.03,0.64) {Positive bit: phase advances by $\pi/2$.};
+\node[anchor=west,font=\small] at (2.03,-0.64) {Negative bit: phase retards by $\pi/2$.};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{MSK phase trajectory and half-sine branch shape}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Example sequence.} Start at $\theta_0=0$. Input signs $+,+,-,+$ give successive boundary phases $0,\pi/2,\pi,\pi/2,\pi$.
+\item \textbf{Phase memory.} Each change is $\pm\pi/2$, while the absolute phase is cumulative.
+\item \textbf{Axes at boundaries.} Even boundaries lie on the real axis and odd boundaries lie on the imaginary axis for this initial phase.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: construct the two quadrature pulses from phase}]
+Suppose the signal starts on the positive real axis and moves toward the positive imaginary axis over the first bit. With $u=t/T_b\in[0,1]$,
+\[
+ e^{j\pi u/2}=\cos(\pi u/2)+j\sin(\pi u/2).
+\]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{First bit.} I falls from $1$ to $0$ and Q rises from $0$ to $1$.
+\item \textbf{Second bit.} Q falls back to $0$ on either path toward the real axis. The two halves give a Q pulse $\sin(\pi t/(2T_b))$ over $0\le t\le2T_b$, centered one bit after the starting I peak.
+\item \textbf{Generalize.} Include the possible branch signs to obtain the staggered half-sine model. The identity $\cos^2 v+\sin^2 v=1$ enforces constant envelope.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{MSK branch separation.} Pulses in one branch are spaced by $2T_b$ and have disjoint support. The two staggered branches project independently in AWGN under the orthogonal carrier model.
+\item \textbf{MSK noise and decision.} The energy-normalized branch output has mean $\pm\sqrt{E_b}$ and noise variance $N_0/2$. Use the antipodal error formula for the matching branch labels.
+\item \textbf{GMSK receiver.} Overlapping Gaussian-smoothed frequency commands change the phase memory. The independent half-sine calculation therefore does not directly give GMSK BER.
+\end{itemize}
+
+\subsection{OFDM and its constellation}
+\begin{tcolorbox}[defbox,title={Orthogonal frequency division multiplexing}]
+Orthogonal frequency division multiplexing (OFDM) sends many low-rate symbols on parallel subcarriers spaced by $\Delta f=1/T_u$, where $T_u$ is the useful symbol time. Each subcarrier can use a PSK or quadrature amplitude modulation (QAM) constellation.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item Map bits to complex points $X_k$. Load active subcarriers and pilots. Compute an inverse discrete Fourier transform (IDFT) to form time samples.
+\item Prepend a cyclic prefix by copying the last samples of the useful block. Its duration must cover the channel delay span for the standard circular-convolution model, with proper synchronization. The prefix reduces payload efficiency.
+\item At reception discard the prefix, FFT the useful samples, estimate the channel and equalize each tone before symbol decisions. Carrier frequency offset or excessive delay can break orthogonality.
+\end{enumerate}
+With $\Delta f=1/T_u$,
+\[
+ \frac1{T_u}\int_0^{T_u}e^{j2\pi(k-\ell)t/T_u}\,dt=\delta_{k\ell}.
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Orthogonality.} Adjacent spectra overlap, but FFT projections separate the subcarriers under the stated conditions.
+\item \textbf{Constellation.} Plot equalized subcarrier symbols. For active QPSK subcarriers, the ideal points are the four QPSK points.
+\item \textbf{Transmitter constraint.} Adding many tones can produce a high peak-to-average power ratio (PAPR) and drive the transmitter into clipping.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={OFDM Transmitter, Cyclic Prefix and FFT Receiver Chain}]
+\centering
+\begin{tikzpicture}[>=Stealth,sblock/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.15cm,align=center,minimum height=0.96cm,font=\small}]
+  % Tx Row
+  \node[sblock] (s1) at (0,0) {S/P \& QAM\\Mapper};
+  \node[sblock] (idft) at (3.1,0) {$N$-point\\IFFT};
+  \node[sblock] (cp) at (6.2,0) {Add Cyclic\\Prefix};
+  \node[sblock,draw=myred,fill=hdrred] (ch) at (9.3,0) {Multipath\\Channel};
+  % Rx Row
+  \node[sblock] (rm) at (9.3,-1.72) {Remove CP\\\& S/P};
+  \node[sblock] (fft) at (6.2,-1.72) {$N$-point\\FFT};
+  \node[sblock] (eq) at (3.1,-1.72) {1-Tap Freq.\\Equalizer};
+  \node[sblock,text width=2.35cm] (dem) at (0,-1.72) {Constellation\\Demapper};
+  \draw[->] (s1)--(idft); \draw[->] (idft)--(cp); \draw[->] (cp)--(ch);
+  \draw[->] (ch)--(rm); \draw[->] (rm)--(fft); \draw[->] (fft)--(eq); \draw[->] (eq)--(dem);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: OFDM spacing and guard interval}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the useful interval.} With $\Delta f=15$ kHz, $T_u=1/\Delta f=66.67$ microseconds.
+\item \textbf{Check the prefix.} A $4.7$ microsecond prefix covers $3.8$ microseconds of excess delay under ideal synchronization.
+\item \textbf{Calculate overhead.} The useful fraction is $66.67/(66.67+4.7)\approx93.4\%$ before pilot and inactive-tone overhead.
+\item \textbf{Check the operating limit.} If timing is outside the protected interval or the delay exceeds the prefix, one-tap equalization alone cannot remove all interference.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Discrete OFDM signal model and prefix derivation}
+For $N$ tones use the IDFT convention
+\[
+ x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{j2\pi kn/N}.
+\]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Form the prefix.} Send $x[N-N_{\rm cp}],\ldots,x[N-1]$ before the useful block.
+\item \textbf{Cover the channel memory.} For $h[\ell]$ supported on $0\le\ell<L$, $N_{\rm cp}\ge L-1$ is sufficient. The first useful sample can then use prefix values for its delayed paths.
+\item \textbf{Write the useful output.} Every output sample takes inputs from the same periodic extension:
+\end{enumerate}
+\[
+ y[n]=\sum_{\ell=0}^{L-1}h[\ell]\,x[(n-\ell)\bmod N]+w[n].
+\]
+In the DFT, changing the summation index from $n$ to $(n-\ell)\bmod N$ produces a factor $e^{-j2\pi k\ell/N}$. Summing over $\ell$ yields $Y[k]=H[k]X[k]+W[k]$. For a deep fade, simply dividing by $H[k]$ can enhance noise.
+\begin{tcolorbox}[examplebox,title={Worked problem: two-tap channel with one-sample cyclic prefix}]
+Use four tones with $X[1]=4$ and all other tones zero. The useful time samples are $1,j,-1,-j$ and the prefix is $-j$. Let $h[0]=1$, $h[1]=1/2$. The first useful sample is $1-j/2$ because the delayed value is the prefix. For tone $1$,
+\[
+ H[1]=1+\tfrac12e^{-j\pi/2}=1-j/2,\qquad
+ Y[1]=4(1-j/2)=4-2j .
+\]
+With no noise, dividing by $H[1]$ restores $X[1]=4$. The other tones remain zero in this ideal model. Without the prefix the first delayed value might belong to the previous block, breaking the simple DFT multiplication.
+\end{tcolorbox}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<7\baselineskip\newpage\fi
+\section{Modulation Quality and Vector Signal Analysis}
+\begin{tcolorbox}[defbox,title={EVM, RCE and Vector Signal Analyzer (VSA)}]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Error vector magnitude (EVM).} The RMS symbol error vector length relative to a stated reference amplitude.
+\item \textbf{Relative constellation error (RCE).} The mean-square error relative to the mean reference power, commonly expressed in decibels.
+\item \textbf{Vector signal analyzer (VSA).} Downconverts RF, captures coherent I/Q samples, synchronizes carrier and timing, and demodulates to measure the constellation, EVM, RCE and eye impairments.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Conceptual Block Diagram of a Vector Signal Analyzer (VSA)}]
+\centering
+\begin{tikzpicture}[>=Stealth,sblock/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.0cm,align=center,minimum height=0.85cm,font=\scriptsize}]
+  \node[sblock] (rf) at (0,0) {RF Front-End\\\& Downconverter};
+  \node[sblock] (adc) at (2.8,0) {High-Speed\\ADC};
+  \node[sblock] (iq) at (5.6,0) {Digital I/Q\\Demodulator};
+  \node[sblock] (sync) at (8.4,0) {Carrier / Timing\\Recovery};
+  \node[sblock,draw=mypurple,fill=hdrpurple] (disp) at (11.2,0) {EVM, RCE,\\Constellation \& Eye};
+  \draw[->] (-1.6,0) node[left,font=\scriptsize] {RF In} -- (rf);
+  \foreach \a/\b in {rf/adc,adc/iq,iq/sync,sync/disp}{\draw[->] (\a)--(\b);}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Calculation and Interpretation of Modulation Errors}
+For ideal points $s_k$ and aligned measured points $r_k$, define $e_k=r_k-s_k$. With the RMS ideal constellation as reference,
+\[
+\begin{aligned}
+ \mathrm{EVM}_{\rm rms}&=\sqrt{\frac{\sum_k|e_k|^2}{\sum_k|s_k|^2}},\\
+ \mathrm{EVM}_{\%}&=100\,\mathrm{EVM}_{\rm rms},\\
+ \mathrm{RCE}_{\rm dB}&=10\log_{10}\frac{\sum_k|e_k|^2}{\sum_k|s_k|^2}
+              =20\log_{10}(\mathrm{EVM}_{\rm rms}).
+\end{aligned}
+\]
+\begin{itemize}[leftmargin=*]
+\item A VSA downconverts the capture into I/Q samples, estimates timing and carrier parameters, forms reference symbols and compares measured points with them. Report the permitted impairments removed, normalization and measurement interval.
+\item \textbf{Constellation.} Noise spreads clusters. A phase offset rotates them. Gain error changes their radius, while I/Q imbalance distorts the geometry. Measure over time or subcarrier index to locate patterns.
+\item \textbf{Eye pattern.} Use I and Q eyes for timing margin, level separation and ISI. The constellation measures complex errors at decision times. A small EVM alone does not specify an exact BER without an impairment model.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: RMS EVM and RCE}]
+The reference energy is unity per symbol. The error magnitudes are $0.04,0.02,0.06,0.02$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Sum squared errors.} The total is $0.006$.
+\item \textbf{Find RMS EVM.} $\sqrt{0.006/4}=0.03873=3.87\%$.
+\item \textbf{Convert to RCE.} $10\log_{10}(0.0015)\approx-28.24$ dB. For the amplitude form $20\log_{10}$, use the ratio $0.03873$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Reading the error vector and diagnosing the transmitter}
+\begin{tcolorbox}[tikzbox,title={Reference, measured sample and error vector}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.25cm,y=1.05cm,font=\small]
+\draw[->] (-0.2,0)--(4.4,0) node[right] {$I$};
+\draw[->] (0,-0.2)--(0,3.25) node[above] {$Q$};
+\draw[->,myteal,thick] (0,0)--(3.15,1.38);
+\draw[->,gray,thick] (0,0)--(2.62,2.27);
+\draw[->,myred,very thick] (3.15,1.38)--(2.62,2.27);
+\node[right] at (3.16,1.37) {$s_k$ ideal};
+\node[above] at (2.59,2.3) {$r_k$ measured};
+\node[right,myred] at (3.11,1.93) {$e_k=r_k-s_k$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Gain or static phase.} If a positive real gain $a$ and phase $\theta$ are left uncorrected, $r_k=ae^{j\theta}s_k$. With RMS reference normalization, $\mathrm{EVM}=|ae^{j\theta}-1|$. Pure gain error is $|a-1|$, while pure phase error is $2|\sin(\theta/2)|$.
+\item \textbf{Frequency offset.} Over a burst an uncorrected frequency offset makes phase advance over successive symbols. The constellation can appear smeared, and error versus time helps separate it from a fixed phase rotation.
+\item \textbf{Compression or clipping.} Error often grows on high-amplitude samples. Compare EVM to signal amplitude or transmitter power and inspect the spectrum for regrowth. Noise alone does not produce a consistent inward radial bias across the outer symbols.
+\item \textbf{OFDM.} Compare EVM across subcarriers and across symbol time. Errors concentrated in one frequency region can indicate a local fade or interference. Widespread errors can arise from noise, timing, phase or nonlinear distortion. Use additional measurements to distinguish causes.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: convert a residual phase error to EVM}]
+For $4^\circ$ uncorrected phase offset and unity gain, the RMS error ratio is $2\sin 2^\circ\approx0.0698$. Thus EVM is approximately $6.98\%$ and RCE is about $-23.1$ dB. If the measurement procedure removes the constant phase offset before comparison, this rotation does not contribute to the reported residual.
+\end{tcolorbox}
+
+
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 4}\\[3pt]
+  {\small\color{mydark} Digital Modulation Techniques $|$ EC503}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{4pt}
+
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{B{4.8cm}Y}
+Symbol Rate \& Energy & $R_s = \frac{R_b}{\log_2 M}$, \quad $E_s = E_b \log_2 M$ \\[3pt]
+Coherent BPSK / QPSK BER & $P_b = Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right) = \tfrac{1}{2}\operatorname{erfc}\!\left(\sqrt{\frac{E_b}{N_0}}\right)$ \\[3pt]
+M-ary PSK Distance \& SER & $d_{\min} = 2\sqrt{E_s}\sin\!\left(\frac{\pi}{M}\right)$, \quad $P_s \approx 2Q\!\left(\sqrt{\frac{2E_s}{N_0}}\sin\frac{\pi}{M}\right)$ \\[3pt]
+Orthogonal BFSK BER & Coherent: $Q\!\left(\sqrt{\frac{E_b}{N_0}}\right)$; \quad Non-coherent: $\tfrac{1}{2}e^{-E_b/(2N_0)}$ \\[3pt]
+DBPSK Error Probability & $P_b = \tfrac{1}{2}e^{-E_b/N_0}$ \\[3pt]
+OFDM Orthogonality & $\Delta f = \frac{1}{T_u}$, \quad $N_{\mathrm{cp}} \ge L - 1$ \\[3pt]
+EVM and RCE & $\mathrm{EVM}_{\mathrm{rms}} = \sqrt{\frac{\sum |e_k|^2}{\sum |s_k|^2}}$, \quad $\mathrm{RCE}_{\mathrm{dB}} = 20\log_{10}(\mathrm{EVM}_{\mathrm{rms}})$
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=2.5pt, topsep=0pt]
+  \item \textbf{Coherent Detection:} Demodulation employing a local carrier reference synchronized in both frequency and phase.
+  \item \textbf{BPSK:} Binary phase modulation using antipodal waveforms separated by $180^\circ$ ($\pm\sqrt{E_b}\phi(t)$).
+  \item \textbf{QPSK / OQPSK:} Four-phase quadrature modulation carrying 2 bits/symbol; OQPSK offsets the Q branch by $T_b$ to prevent $180^\circ$ transitions.
+  \item \textbf{Minimum Shift Keying (MSK):} Continuous-phase FSK with modulation index $h=0.5$ ($\Delta f = 1/2T_b$) and constant envelope.
+  \item \textbf{GMSK:} MSK preceded by a Gaussian low-pass filter to strongly suppress out-of-band spectral sidelobes (used in GSM).
+  \item \textbf{OFDM:} Multicarrier modulation transmitting parallel symbols over closely spaced orthogonal subcarriers ($\Delta f=1/T_u$) with a cyclic prefix.
+  \item \textbf{Error Vector Magnitude (EVM):} RMS magnitude of symbol constellation error vectors normalized to the ideal RMS reference amplitude.
+  \item \textbf{Vector Signal Analyzer (VSA):} Receiver instrument capturing and demodulating wideband I/Q vectors to measure EVM, RCE, and constellation distortion.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,colback=white,title={Master Comparison of Digital Modulation Schemes (AWGN) \& Performance Metrics}]
+\par\vspace{2pt}
+\begingroup
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\extrarowheight}{2.1pt}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\noindent\begin{tabularx}{\linewidth}{|B{2.25cm}|>{\centering\arraybackslash}m{1.65cm}|>{\centering\arraybackslash}m{1.35cm}|>{\centering\arraybackslash}m{3.45cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Scheme}} & \multicolumn{1}{c|}{\textbf{Null BW}} & \multicolumn{1}{c|}{\textbf{Spec. Eff.}} & \multicolumn{1}{c|}{\textbf{Error / Metric Formula}} & \multicolumn{1}{c|}{\textbf{Key Properties \& Applications}} \\ \hline
+Coherent ASK & $2R_b$ & $0.5$ & $Q(\sqrt{E_b/N_0})$ & Simple envelope/threshold detection; $3\,\mathrm{dB}$ worse than BPSK. \\ \hline
+Coherent BPSK & $2R_b$ & $0.5$ & $Q(\sqrt{2E_b/N_0})$ & Best binary BER; requires carrier phase recovery. \\ \hline
+QPSK / OQPSK & $R_b$ & $1.0$ & $P_b = Q(\sqrt{2E_b/N_0})$ & Double spectral efficiency; OQPSK caps phase jump at $90^\circ$. \\ \hline
+$M$-ary PSK & $\frac{2R_b}{\log_2 M}$ & $\frac{\log_2 M}{2}$ & $P_s \approx 2Q\!\left(\sqrt{\frac{2E_s}{N_0}}\sin\frac{\pi}{M}\right)$ & Constant envelope; higher $M$ requires higher SNR. \\ \hline
+Coh. BFSK & $\approx 3R_b$ & $<0.5$ & $Q(\sqrt{E_b/N_0})$ & Orthogonal tones ($\Delta f = k/2T_b$); $3\,\mathrm{dB}$ penalty vs BPSK. \\ \hline
+Non-Coh. BFSK & $\approx 4R_b$ & $<0.4$ & $\tfrac{1}{2}e^{-E_b/(2N_0)}$ & No carrier recovery needed; dual I/Q energy branches. \\ \hline
+MSK / GMSK & $1.5 R_b$ & $0.67$ & $Q(\sqrt{2E_b/N_0})$ (MSK) & Continuous phase ($1/f^4$ roll-off); GMSK in GSM ($BT_b=0.3$). \\ \hline
+OFDM (CP) & $(1+\alpha)R_s$ & High & $\Delta f = 1/T_u,\ N_{\mathrm{cp}}\ge L-1$ & Orthogonal FFT subcarriers; 1-tap equalizer (4G/5G/Wi-Fi). \\ \hline
+VSA (EVM/RCE) & Wideband & Diag. & $\mathrm{RCE}_{\mathrm{dB}}=20\log_{10}\mathrm{EVM}$ & Separates AWGN, phase offset, I/Q imbalance, PA clipping. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=2.5pt]
+\item \Q{Why does coherent BPSK outperform coherent ASK and coherent BFSK by $3\,\mathrm{dB}$?}
+BPSK uses antipodal signals with $d_{\min}=2\sqrt{E_b}$, whereas equal-energy orthogonal BFSK and equal-average-power OOK have $d_{\min}=\sqrt{2E_b}$, a factor of $\sqrt{2}$ ($3\,\mathrm{dB}$) loss.
+\item \Q{Can an envelope detector demodulate BPSK?}
+No. Both BPSK symbols share identical instantaneous envelope amplitude and differ only by carrier phase inversion.
+\item \Q{Why do QPSK and BPSK achieve identical bit error probabilities for the same $E_b/N_0$?}
+Gray-coded QPSK assigns two orthogonal I and Q channels, each carrying $E_b = E_s/2$ independently with identical antipodal BER $Q(\sqrt{2E_b/N_0})$.
+\item \Q{What advantage does Offset QPSK (OQPSK) provide over conventional QPSK?}
+Delaying Q by one bit limits carrier phase transitions to $\pm 90^\circ$ (eliminating $180^\circ$ zero-crossings), minimizing amplitude droop after nonlinear amplification.
+\item \Q{Why does M-PSK error probability degrade as $M$ increases for fixed $E_b$?}
+Packing more points around a fixed energy circle decreases adjacent angular separation $d_{\min}=2\sqrt{E_s}\sin(\pi/M)$.
+\item \Q{What is the minimum frequency spacing for orthogonal coherent vs non-coherent BFSK?}
+Coherent zero-phase BFSK requires $\Delta f = m/(2T_b)$ ($m \ge 1$), whereas non-coherent BFSK requires integer spacing $\Delta f = m/T_b$.
+\item \Q{Compare MSK against conventional QPSK in phase continuity and spectral decay.}
+MSK enforces continuous phase trajectories across bit boundaries ($h=0.5$), making its PSD decay as $1/f^4$ instead of $1/f^2$ in rectangular QPSK.
+\item \Q{How does the cyclic prefix protect OFDM against multipath Intersymbol Interference?}
+Copying the tail of the block makes linear channel convolution act like circular convolution, turning multipath into scalar one-tap FFT multiplications ($Y[k]=H[k]X[k]$).
+\item \Q{If a transmitter measures $\mathrm{RCE} = -20\,\mathrm{dB}$, what is the percentage EVM?}
+Since $\mathrm{RCE}_{\mathrm{dB}} = 20\log_{10}(\mathrm{EVM}_{\mathrm{rms}})$, $-20\,\mathrm{dB}$ corresponds to $\mathrm{EVM}_{\mathrm{rms}}=0.1$, or $10\%$.
+\item \Q{What transmitter impairments can a Vector Signal Analyzer distinguish on a constellation plot?}
+AWGN causes circular scatter clouds, phase offset causes rigid cluster rotation, amplifier compression pulls outer symbols inward, and I/Q mismatch shears the grid.
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\end{document}
