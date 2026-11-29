@@ -423,7 +423,19 @@ const AcademicCatalog = (function () {
             { number: 4, name: 'Wavelets and Filter Banks', file: 'EC504_Module4_Notes.pdf' }
           ]
         },
-        { code: 'PE-EC505A', name: 'Nano Electronics', category: 'Professional Elective', status: 'pending' },
+        {
+          code: 'PE-EC505A',
+          name: 'Nano Electronics',
+          folder: '5th SEM/05. Nano Electronics',
+          combinedPdf: 'PE-EC505A_Nano_Electronics.pdf',
+          category: 'Professional Elective',
+          modules: [
+            { number: 1, name: 'Quantum Foundations and Energy Bands', file: 'PE-EC505A_Module1_Notes.pdf' },
+            { number: 2, name: 'CMOS Scaling and Nanoscale Integration', file: 'PE-EC505A_Module2_Notes.pdf' },
+            { number: 3, name: 'Resonant Tunnelling and Single-Electron Devices', file: 'PE-EC505A_Module3_Notes.pdf' },
+            { number: 4, name: 'Carbon Nanotubes, 2D Materials and Atomistic Simulation', file: 'PE-EC505A_Module4_Notes.pdf' }
+          ]
+        },
         { code: 'PE-EC505B', name: 'Speech and Audio Processing', category: 'Professional Elective', status: 'pending' },
         { code: 'PE-EC505C', name: 'Power Electronics', category: 'Professional Elective', status: 'pending' },
         { code: 'PE-EC505D', name: 'Scientific Computing', category: 'Professional Elective', status: 'pending' },
