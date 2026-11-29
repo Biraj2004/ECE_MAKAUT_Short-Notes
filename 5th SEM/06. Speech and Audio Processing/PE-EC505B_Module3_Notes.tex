@@ -1,0 +1,426 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{PE-EC505B}\;\color{mydark}--- Speech and Audio Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 3 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={PE-EC505B --- Module 3 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} PE-EC505B --- Speech and Audio Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 3 Exam Notes: Linear Prediction and Levinson--Durbin Recursion}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Linear Prediction and Levinson--Durbin Recursion}
+\begin{tcolorbox}[defbox,title={Predictor and residual}]
+Linear prediction estimates the current sample as a weighted sum of earlier samples. The residual is the difference between the sample and its prediction. This module uses the sign convention $A(z)=1-\sum_{k=1}^{p}a_kz^{-k}$.
+\end{tcolorbox}
+
+\begin{align*}
+ \hat s[n]&=\sum_{k=1}^{p}a_k s[n-k],&
+ e[n]&=s[n]-\hat s[n],\\
+ E_p&=\operatorname{E}\{e^2[n]\},&
+ G_p&=\frac{r[0]}{E_p},\qquad G_{p,\mathrm{dB}}=10\log_{10}G_p .
+\end{align*}
+In a finite record the same ratio uses residual and signal energies over matched intervals (or autocorrelation estimates); too high an order fits noise or pitch harmonics.
+\begin{tcolorbox}[tikzbox,unbreakable,title={LP analysis and synthesis}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Speech $s[n]$};
+\node[n,right=7mm of x0] (x1) {Inverse filter\\$A(z)$};
+\node[n,right=7mm of x1] (x2) {Residual\\$e[n]$};
+\node[n,right=7mm of x2] (x3) {Synthesis\\$1/A(z)$};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\par\vspace{2pt}\small Exact reconstruction assumes unchanged coefficients and matched states; codecs transmit a quantized residual or excitation model.
+\end{tcolorbox}
+
+\subsection{Normal equations by the orthogonality principle}
+Write $\mathbf{x}[n]=[s[n-1],\ldots,s[n-p]]^{\mathsf T}$. Minimizing $E_p=r[0]-2\mathbf a^{\mathsf T}\mathbf r+\mathbf a^{\mathsf T}\mathbf R\mathbf a$ with respect to $\mathbf a$ yields:
+\begin{align*}
+ \frac{\partial E_p}{\partial\mathbf a}
+   &=-2\mathbf r+2\mathbf R\mathbf a=0
+   \quad\Longrightarrow\quad \mathbf R\mathbf a=\mathbf r .
+\end{align*}
+Within a stationary frame, $R_{ij}=r[|i-j|]$ (symmetric Toeplitz) and $r_i=r[i]$ for $1\le i,j\le p$. At the optimum, $E_p=r[0]-\mathbf a^{\mathsf T}\mathbf r$ and $\operatorname{E}\{e[n]s[n-j]\}=0$ (orthogonality principle).
+\begin{tcolorbox}[examplebox,title={Worked problem: solve the first-order predictor}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Solve.} If $r[0]=4$ and $r[1]=3$, the normal equation is $4a_1=3$, yielding $a_1=0.75$.
+\item \textbf{Compute residual power.} $E_1=4-(0.75)(3)=1.75$.
+\item \textbf{Report the gain.} $10\log_{10}(4/1.75)\approx3.59$ dB. The synthesis filter $1/(1-0.75z^{-1})$ has one stable pole.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: predict and reconstruct three samples}]
+Use $a_1=0.5$, $s[0]=2$, and $s[1]=1.5$, $s[2]=0.25$, $s[3]=-0.375$:
+{\renewcommand{\arraystretch}{1.05}\[
+\begin{array}{c|r|r|r}
+ n & s[n] & \hat{s}[n] & e[n] \\ \hline
+ 1 & 1.5 & 1.0 & 0.5\\
+ 2 & 0.25 & 0.75 & -0.5\\
+ 3 & -0.375 & 0.125 & -0.5
+\end{array}
+\]}
+With matching state $\tilde s[0]=2$, $\tilde s[n]=e[n]+0.5\tilde s[n-1]$ recovers $s[n]$; starting at $\tilde s[0]=0$ creates an error decaying by $0.5^n$.
+\end{tcolorbox}
+
+\subsection{Linear prediction of nonstationary speech}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Frame estimates.} Apply a window per frame ($10$--$30$ ms) because speech is locally stationary; re-estimate faster during transitions.
+\item \textbf{Autocorrelation method.} Window and zero-extend outside $0\le n<N$; symmetric Toeplitz $\mathbf R$ guarantees $|k_m|<1$ (stable $1/A(z)$) and $O(p^2)$ Levinson--Durbin solution.
+\item \textbf{Covariance method.} Minimize error over $[p,N-1]$ using observed $s[0]\dots s[p-1]$ without zero-padding; symmetric positive-semidefinite but non-Toeplitz ($O(p^3)$ Cholesky), stability not guaranteed.
+\item \textbf{Transitions and regularization.} Add a small diagonal floor to $r[0]$ during silence or near-singular frames; interpolate stable representations (LSF/LAR) across frames.
+\item \textbf{Order selection.} Too few poles miss formants; too many fit pitch harmonics/noise. At $8$ kHz, $p=8\text{–}12$ (typically $10$) captures 3--4 formants plus spectral tilt.
+\end{itemize}
+
+\textbf{Comparison of Autocorrelation vs. Covariance LP Methods:}
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{3.1cm}|Y|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Feature}} & \multicolumn{1}{c|}{\textbf{Autocorrelation Method}} & \multicolumn{1}{c|}{\textbf{Covariance Method}} \\ \hline
+Windowing & Hamming window required; zero-padded edges & No windowing required; uses past $p$ true samples \\ \hline
+Normal Matrix & Symmetric Toeplitz ($R_{ij}=r[|i-j|]$) & Symmetric non-Toeplitz covariance matrix \\ \hline
+Solver & Fast Levinson--Durbin ($O(p^2)$) & Cholesky decomposition ($O(p^3)$) \\ \hline
+Filter Stability & Always guaranteed ($|k_m|<1$) & Not automatically guaranteed (must check poles) \\ \hline
+\end{tabularx}
+\endgroup
+
+\section{Levinson--Durbin Recursion and Lattice Realization}
+\begin{tcolorbox}[defbox,title={Reflection coefficient}]
+At order $m$, the reflection coefficient $k_m$ is the new last predictor coefficient. It controls the update of mirrored earlier coefficients and measures the residual improvement at that order.
+\end{tcolorbox}
+
+Start with $E_0=r[0]>0$. At step $m=1,\ldots,p$ use
+\begin{align*}
+ k_m&=\frac{r[m]-\sum_{i=1}^{m-1}a_i^{(m-1)}r[m-i]}{E_{m-1}},\\
+ a_m^{(m)}&=k_m,\\
+ a_i^{(m)}&=a_i^{(m-1)}-k_m a_{m-i}^{(m-1)}
+                   \quad(1\le i<m),\\
+ E_m&=(1-k_m^2)E_{m-1}.
+\end{align*}
+Using old order-$m-1$ vectors throughout cancels earlier normal equations cleanly, requiring only $O(m)$ updates per stage and $O(p^2)$ total operations.
+\begin{tcolorbox}[examplebox,title={Worked problem: complete a second-order recursion by hand}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{First order.} For $r=[1,0.6,0.3]$, $k_1=0.6$ and $E_1=1-0.36=0.64$.
+\item \textbf{Second reflection.} $k_2=(0.3-0.6^2)/0.64=-0.09375$.
+\item \textbf{Update vector.} $a_1^{(2)}=0.6-(-0.09375)(0.6)=0.65625$, $a_2^{(2)}=-0.09375$.
+\item \textbf{Check gain.} $E_2=0.64(1-0.09375^2)=0.634375$, $G_{2,\rm dB}\approx1.98$ dB ($|k_m|<1$).
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Stability.} Positive-definite $\mathbf R$ guarantees $E_m>0$ and $|k_m|<1$, ensuring a stable causal $1/A(z)$.
+\item \textbf{Independent check.} Verify $0<E_p\le r[0]$; negative $E_m$ signals an arithmetic or sign error. (With $A(z)=1+\sum b_k z^{-k}$, note $b_k=-a_k$.)
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={One-stage all-zero lattice analysis cell ($f_m[n]=f_{m-1}[n]-k_m b_{m-1}[n-1]$)}]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node (fm1) at (0,0.9) {$f_{m-1}[n]$};
+\node (bm1) at (0,-0.75) {$b_{m-1}[n-1]$};
+\node[draw=myteal,fill=hdrteal,circle,minimum size=0.48cm] (sum1) at (3.6,0.9) {$+$};
+\node[draw=myteal,fill=hdrteal,circle,minimum size=0.48cm] (sum2) at (3.6,-0.75) {$+$};
+\node[draw=mgframe,fill=mygray,rounded corners] (del) at (1.5,-0.75) {$z^{-1}$};
+\draw[->] (fm1) -- (sum1);
+\draw[->] (bm1) -- (del);
+\draw[->] (del) -- (sum2);
+\draw[->] (2.2,0.9) -- node[pos=0.35,right,font=\scriptsize] {$-k_m$} (sum2.north west);
+\draw[->] (2.2,-0.75) -- node[pos=0.35,left,font=\scriptsize] {$-k_m$} (sum1.south west);
+\fill (2.2,0.9) circle (1.4pt); \fill (2.2,-0.75) circle (1.4pt);
+\draw[->] (sum1) -- ++(1.4,0) node[right] {$f_m[n]$ (Forward error)};
+\draw[->] (sum2) -- ++(1.4,0) node[right] {$b_m[n]$ (Backward error)};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\section{Short-Term, Long-Term and Moving-Average Models}
+\par\vspace{4pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{4.1cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Predictive Model}} & \multicolumn{1}{c|}{\textbf{Structure and Use}} \\ \hline
+Short-term predictor & $p=8\text{–}12$ adjacent speech lags model the vocal-tract envelope; leaves pitch-periodic residual. \\ \hline
+Long-term predictor (LTP) & $1\text{–}3$ taps near pitch lag $L$ ($40\text{–}120$ samples) predict residual periodicity between cycles. \\ \hline
+Moving-average (MA) model & Finite weighted sum of current/past innovations; represents spectral zeros with finite ACF length. \\ \hline
+ARMA model & Combines poles from signal feedback and zeros from innovation weights for resonances \& notches. \\ \hline
+\end{tabularx}
+\endgroup
+
+For short-term residual $r_s[n]$, $\hat r_s[n]=\beta r_s[n-L]$ minimizes $\sum_n(r_s[n]-\beta r_s[n-L])^2$ when:
+\[
+ \beta=\frac{\sum_n r_s[n]r_s[n-L]}{\sum_n r_s^2[n-L]} .
+\]
+Closed-loop coding uses reconstructed history (Module 6), whereas open-loop scores candidate lags on unquantized residual:
+\begin{tcolorbox}[examplebox,title={Worked problem: fit and compare two long-term candidates}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Fit gains.} With residual energy $10$: lag $L_1$ (corr $6$, delayed energy $8$) gives $\beta_1=0.75$; lag $L_2$ ($5$, $5$) gives $\beta_2=1$.
+\item \textbf{Score errors.} $E_{L_1}=10-6^2/8=5.5$, while $E_{L_2}=10-5^2/5=5$ ($L_2$ wins open-loop).
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Moving-average prediction versus moving-average smoothing}
+An MA$(q)$ innovation model $s[n]=e[n]+\sum_{i=1}^{q}b_i e[n-i]$ predicts $\hat s[n]=\sum_{i=1}^{q}b_i\hat e[n-i]$ by causally recovering $\hat e[n]=s[n]-\hat s[n]$ (stable inverse requires invertibility; ACF vanishes for $|k|>q$). In contrast, causal MA smoothing averages strictly past observed samples $s[n-k]$ directly.
+\begin{tcolorbox}[examplebox,title={Worked problem: calculate an MA(1) prediction and spectrum}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Predict.} For $s[n]=e[n]+0.5e[n-1]$ and $e[n-1]=2$, $\hat s[n]=1$; observing $s[n]=1.4$ gives $\hat e[n]=0.4$.
+\item \textbf{Spectrum \& ACF.} With $\sigma_e^2=1$: $S_s(e^{j\omega})=|1+0.5e^{-j\omega}|^2=1.25+\cos\omega$, $r[0]=1.25$, $r[\pm1]=0.5$ ($r[k]=0$ for $|k|>1$).
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 3}\\[3pt]
+  {\small\color{mydark} Linear Prediction and Levinson--Durbin Recursion $|$ PE-EC505B}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+LP residual \& gain & $e[n]=s[n]-\sum_{k=1}^p a_k s[n-k]$, $G_p=r[0]/E_p$ \\[2pt]
+Normal equations & $\mathbf R\mathbf a=\mathbf r$, $R_{ij}=r[|i-j|]$, $E_p=r[0]-\mathbf a^{\mathsf T}\mathbf r$ \\[2pt]
+Levinson--Durbin step & $k_m=(r[m]-\sum_{i=1}^{m-1}a_i^{(m-1)}r[m-i])/E_{m-1}$ \\[2pt]
+Residual power update & $E_m=E_{m-1}(1-k_m^2)$ ($|k_m|<1 \implies$ stable $1/A(z)$) \\[2pt]
+Long-term pitch gain & $\beta=\sum r_s[n]r_s[n-L]/\sum r_s^2[n-L]$ \\[2pt]
+MA($q$) model & $s[n]=e[n]+\sum_{i=1}^q b_i e[n-i]$ ($r[k]=0$ for $|k|>q$) \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Linear Prediction (LP):} Estimating sample $s[n]$ as a weighted linear combination of $p$ past samples.
+\item \textbf{Orthogonality Principle:} Optimal MSE requires prediction error $e[n]$ to be orthogonal to every regressor $s[n-j]$.
+\item \textbf{Toeplitz Matrix:} Square matrix whose entries are identical along each diagonal ($R_{ij}=r[|i-j|]$).
+\item \textbf{Reflection Coefficient ($k_m$):} Lattice PARCOR parameter updating LP order from $m-1$ to $m$.
+\item \textbf{Prediction Gain ($G_p$):} Ratio of input signal energy $r[0]$ to prediction residual energy $E_p$.
+\item \textbf{Short-Term vs. Long-Term LP:} Modeling adjacent vocal-tract formants ($p\approx 10$) vs. pitch-lag residual cycles.
+\item \textbf{Covariance Method:} Unwindowed LP formulation using true sample history without guaranteeing Toeplitz stability.
+\item \textbf{MA Innovation Model:} All-zero FIR predictor filtering white innovations to represent spectral notches.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{Why is LP analysis applied over short $10\text{–}30$ ms frames?}
+Vocal-tract shape varies continuously; short frames keep the all-pole filter approximately stationary.
+\item \Q{State the orthogonality principle in linear prediction.}
+Minimum MSE occurs when $\operatorname{E}\{e[n]s[n-j]\}=0$ for $j=1,\ldots,p$, yielding $\mathbf R\mathbf a=\mathbf r$.
+\item \Q{Why does the autocorrelation method always produce a Toeplitz matrix and stable filter?}
+Zero-padding outside the window makes $R_{ij}$ depend only on $|i-j|$, ensuring $E_m>0$ and $|k_m|<1$.
+\item \Q{How much computation does Levinson--Durbin recursion save over Gaussian elimination?}
+It exploits Toeplitz symmetry to cut solver complexity from $O(p^3)$ down to $O(p^2)$.
+\item \Q{Why must the old order-$(m-1)$ coefficients be preserved during a Levinson--Durbin step?}
+Updating $a_i^{(m)}=a_i^{(m-1)}-k_m a_{m-i}^{(m-1)}$ pairs each coefficient with its mirrored old value.
+\item \Q{Compare the autocorrelation and covariance LP methods near frame boundaries.}
+Autocorrelation tapers edges with zero padding (always stable); covariance uses true boundary samples (sharper formants, $O(p^3)$, stability not automatic).
+\item \Q{What does a long-term predictor (LTP) capture that short-term LP leaves behind?}
+Long-term LP predicts periodic pitch pulses across lag $L_0$, removing residual harmonic structure.
+\item \Q{Does optimal short-term LP always produce strictly white residuals on voiced speech?}
+No; pitch periodicity remains in $e[n]$ unless removed by a long-term pitch predictor.
+\item \Q{What is the fundamental structural difference between AR and MA prediction?}
+AR predicts from past observed outputs $s[n-k]$ (all-pole); MA predicts from past innovations $e[n-i]$ (all-zero).
+\item \Q{What is typical LP order $p$ for $8$ kHz narrowband speech, and why not make $p$ huge?}
+$p=8\text{–}12$ (typically $10$); excessive order fits individual pitch lines or noise and increases bit rate/sensitivity.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of Linear Prediction Methods}]
+\par\vspace{4pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Method / Model}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Exam Takeaway}} \\ \hline
+Autocorrelation LP & Windowed, Toeplitz, $O(p^2)$ Levinson--Durbin; guaranteed $|k_m|<1$ filter stability. \\ \hline
+Covariance LP & Unwindowed interval, non-Toeplitz ($O(p^3)$); sharper edge modeling, check pole stability. \\ \hline
+Short-Term vs. LTP & Short-term ($10$ taps) tracks formants; LTP ($1\text{–}3$ taps at $L_0$) removes pitch periodicity. \\ \hline
+Lattice Realization & Cascade of stages parameterized by reflection coefficients $k_m$; links directly to quantization. \\ \hline
+AR vs. MA / ARMA & AR models spectral peaks ($1/A(z)$); MA models spectral notches ($B(z)$) via innovations. \\ \hline
+\end{tabularx}
+\endgroup
+\end{tcolorbox}
+\end{document}

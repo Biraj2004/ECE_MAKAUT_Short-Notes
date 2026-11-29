@@ -1,0 +1,426 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{PE-EC505B}\;\color{mydark}--- Speech and Audio Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 1 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={PE-EC505B --- Module 1 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} PE-EC505B --- Speech and Audio Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 1 Exam Notes: Speech Production, Hearing and Coding}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Speech Production, Hearing and Coding}
+\begin{tcolorbox}[defbox,title={Speech production and the source--filter model}]
+Speech is a time-varying acoustic signal created by airflow, an excitation source, and the resonances of the vocal tract. In a short interval, a source waveform can be passed through an approximately fixed filter to explain much of the observed sound.
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Airflow, excitation, shaping and radiation}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8.5mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Air from\\lungs};
+\node[n,right=7mm of x0] (x1) {Glottal or\\turbulent source};
+\node[n,right=7mm of x1] (x2) {Vocal tract\\resonances};
+\node[n,right=7mm of x2] (x3) {Lip or nasal\\radiation};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\par\smallskip\small Ongoing articulation changes the tract filter from frame to frame.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Air supply.} The lungs provide pressure and outward airflow. The larynx can turn steady airflow into repeated glottal pulses.
+\item \textbf{Articulation.} The tongue, jaw, lips and soft palate shape the oral and nasal passages. Constrictions can also create turbulence.
+\item \textbf{Voiced sounds.} Vocal-fold vibration produces quasi-periodic glottal pulses ($F_0 \approx 80\text{–}180$ Hz male, $160\text{–}350$ Hz female). Vowels show strong harmonics under clear formant envelopes.
+\item \textbf{Unvoiced sounds.} Turbulence at a vocal-tract constriction produces noise-like excitation (e.g., /s/, /sh/) with flatter, higher-frequency spectra and no pitch periodicity; plosives (/p/, /t/, /k/) add brief stop-release bursts.
+\item \textbf{Radiation.} Lip and nostril radiation introduces approximately $+6$ dB/octave high-frequency boost ($H_{\rm rad}(z)\approx 1-z^{-1}$), shaping the output speech spectrum.
+\end{itemize}
+
+\subsection{Pitch, harmonics and formants}
+\begin{tcolorbox}[defbox,title={Pitch and formants}]
+Pitch is the perceived repetition rate of a sound. For periodic voiced speech it is closely related to the fundamental frequency $F_0$. Formants are bands of strong response associated with vocal-tract resonances.
+\end{tcolorbox}
+
+For one short frame, one model is
+\[
+S(z)=U(z)H_{\rm tract}(z)H_{\rm rad}(z),\qquad
+F_0=\frac{1}{T_0}=\frac{f_s}{L_0}.
+\]
+Here $U$ is excitation, $H_{\rm tract}$ models the tract, $H_{\rm rad}$ models radiation, and $L_0$ is the pitch period in samples. A finite-frame frequency spectrum shows harmonics under a smooth envelope. A change in vocal-fold repetition changes harmonic spacing. An articulation change can move the peaks of the envelope.
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{3.65cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Property}} & \multicolumn{1}{c|}{\textbf{What to Look For}} \\ \hline
+Pitch period ($T_0, L_0$) & Repeated waveform cycles in time or a nonzero-lag correlation peak. \\ \hline
+Fundamental ($F_0$) & Harmonic spacing in voiced speech, in Hz ($f_s/L_0$). \\ \hline
+Formant frequency & Peak in spectral envelope; can fall between two harmonic lines. \\ \hline
+Formant bandwidth & Width of a resonance; greater damping broadens the peak. \\ \hline
+Nasal / fricative effects & Antiresonances or distributed excitation can require pole--zero models. \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: separate pitch from a vowel resonance}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Measure pitch.} At $f_s=8000$ Hz the repeat lag is $L_0=64$ samples. Thus $T_0=64/8000=8$ ms and $F_0=125$ Hz.
+\item \textbf{Locate harmonics.} Harmonics at $625$ and $750$ Hz are the fifth and sixth, respectively.
+\item \textbf{Interpret the envelope.} A smooth peak near $700$ Hz can be a formant even though no harmonic is exactly at $700$ Hz.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Human Auditory System}
+\begin{tcolorbox}[tikzbox,unbreakable,title={From sound pressure to neural activity}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Outer ear\\and eardrum};
+\node[n,right=7mm of x0] (x1) {Middle-ear\\ossicles};
+\node[n,right=7mm of x1] (x2) {Cochlea and\\hair cells};
+\node[n,right=7mm of x2] (x3) {Auditory\\nerve};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\par\vspace{2pt}\small The cochlea provides frequency-selective mechanical analysis before neural coding.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Outer ear.} The pinna and canal collect sound and influence direction cues. The pressure wave drives the tympanic membrane.
+\item \textbf{Middle ear.} The malleus, incus and stapes transfer vibration to the cochlear fluid through the oval window. The mechanical coupling helps transfer energy across the air-to-fluid boundary.
+\item \textbf{Inner ear.} A traveling wave peaks at different places along the basilar membrane (high frequencies near the oval-window base, low frequencies near the apex), where inner/outer hair cells transduce vibration to neural spikes.
+\item \textbf{Critical bands (Bark scale).} The cochlea acts like a bank of ~24 overlapping bandpass filters (critical bandwidth $\sim 100$ Hz below $500$ Hz and $\approx 0.2f$ above $500$ Hz), approximated by $z_{\rm Bark} \approx 13\arctan(0.76 f_{\rm kHz}) + 3.5\arctan((f_{\rm kHz}/7.5)^2)$.
+\item \textbf{Masking.} A strong masker raises the hearing threshold for weaker adjacent components (simultaneous spectral masking and temporal forward/backward masking); perceptual weighting $W(z)$ hides quantization noise under speech formants.
+\end{itemize}
+
+\subsection{Short-time speech and quality measurements}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Frame and subframe.} Frames of about $10$--$30$ ms are common analysis choices. Coefficients represent the frame envelope. Shorter subframes let excitation and gain change faster.
+\item \textbf{Sound quality.} Ask listeners to rate naturalness and artifacts, or use a validated perceptual predictor under controlled conditions. Mean opinion score (MOS) averages subjective ratings under a stated protocol.
+\item \textbf{Intelligibility.} Measure whether words or sentences can be understood. Clear words may still sound synthetic.
+\item \textbf{Objective error.} A reconstruction SNR compares signal and error energy. A small timing mismatch can reduce waveform SNR even if the listening difference is mild. Use alignment, equal level and stated test conditions.
+\end{itemize}
+
+\[
+  \mathrm{SNR}=10\log_{10}
+  \frac{\sum_n s^2[n]}{\sum_n(s[n]-\tilde s[n])^2}\quad\text{dB}.
+\]
+\begin{tcolorbox}[examplebox,title={Worked problem: turn measured error power into SNR}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Compute the ratio.} If signal energy is $12$ and reconstruction error energy is $0.12$, their ratio is $100$.
+\item \textbf{Convert to decibels.} $\mathrm{SNR}=10\log_{10}(100)=20$ dB.
+\item \textbf{Interpret.} This is a waveform error score for the measured segment. A listening or intelligibility test answers a different question.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Speech Coders and Design Requirements}
+\begin{tcolorbox}[tikzbox,unbreakable,title={Generic communication path}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Input samples\\and framing};
+\node[n,right=7mm of x0] (x1) {Analysis and\\quantization};
+\node[n,right=7mm of x1] (x2) {Bits and\\transport};
+\node[n,right=7mm of x2] (x3) {Decoding and\\synthesis};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\par\vspace{2pt}\small The receiver obtains quantizer indices and reconstructs samples using its shared state and reconstruction rules.
+\end{tcolorbox}
+
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{2.6cm}|>{\centering\arraybackslash}m{2.4cm}|>{\centering\arraybackslash}m{2.1cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Coder Class}} & \multicolumn{1}{c|}{\textbf{Typical Bit Rate}} & \multicolumn{1}{c|}{\textbf{Quality / Delay}} & \multicolumn{1}{c|}{\textbf{Coding Target \& Trade-Off}} \\ \hline
+Waveform & $16\text{–}64$ kbps & High MOS, $<2$ ms delay & Encodes sample waveform (PCM, ADPCM); robust to music/noise. \\ \hline
+Parametric & $1.2\text{–}4.8$ kbps & Intelligible, synthetic & Sends LP filter + pitch/voicing (LPC-10); very low bit rate. \\ \hline
+Hybrid (AbS) & $4.8\text{–}16$ kbps & Toll quality, $5\text{–}25$ ms & Speech model + closed-loop excitation search (CELP, G.728/G.729). \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Rate.} For fixed-size frames, divide payload bits by frame duration. Include protocol headers, protection and retransmission overhead when computing transported rate.
+\item \textbf{Delay.} Count sample collection and look-ahead for the algorithm. Also allow for computation, packet accumulation, buffers, transport, and playout policy in a system budget. Avoid double counting the same buffering time.
+\item \textbf{Robustness.} Test talkers, background noise, clipping, bit errors, packet loss and bursts. Prediction or adaptive states can spread the effect of a lost frame. Concealment and resynchronization reduce disruption.
+\item \textbf{Complexity.} Consider operations, memory, power and worst-case processing time. A frame must be processed by its playback deadline.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: budget a frame, payload and network overhead}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Count samples.} At $8$ kHz a $20$ ms frame holds $160$ samples. One channel of $16$-bit PCM is $128$ kbit/s.
+\item \textbf{Compute coded rate.} $160$ coded bits per $20$ ms give $8$ kbit/s. A $40$-byte header per frame adds $320/0.020=16$ kbit/s, giving $24$ kbit/s before lower-layer overhead.
+\item \textbf{Estimate delay.} A $20$ ms initial block and $5$ ms look-ahead give $25$ ms of algorithmic buffering in this example. Processing and network delay are budgeted separately.
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\subsection{Choosing and testing a codec for a two-way link}
+\begin{tcolorbox}[examplebox,title={Worked case: rate, delay and burst-loss trade-offs}]
+A two-way system allows $30$ ms of one-way delay, with $13$ ms already used by transport and playout. A proposed coder uses $10$ ms frames, $5$ ms look-ahead and $1$ ms processing time.
+\begin{enumerate}[leftmargin=*,itemsep=0.5pt,topsep=1pt,parsep=0pt]
+\item \textbf{Check the budget.} $13+10+5+1=29$ ms, leaving $1$ ms margin if packets ship immediately per frame.
+\item \textbf{Test aggregation.} Holding a finished frame adds up to $10$ ms wait ($39$ ms worst case); single-frame packets cost more headers but meet the budget.
+\item \textbf{Check robustness.} Two lost packets drop $20$ ms of speech; compare concealment on vowels, transitions and silence for clicks on recovery.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=0.5pt,topsep=1pt,parsep=0pt]
+\item \textbf{Use matched tests.} Compare at the same transmitted rate, sample rate and listening level. Test clean speech, noisy speech and packet loss separately with several talkers.
+\item \textbf{Report distinct failures.} Note muffled consonants, unstable pitch and discontinuities separately. Include processing time if real-time playback is required.
+\end{itemize}
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 1}\\[3pt]
+  {\small\color{mydark} Speech Production, Hearing and Coding $|$ PE-EC505B}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+Pitch period \& frequency & $T_0=L_0/f_s$, $F_0=f_s/L_0$ \\[2pt]
+Source--filter speech & $S(z)=U(z)H_{\rm tract}(z)H_{\rm rad}(z)$ \\[2pt]
+Bark critical-band scale & $z_{\rm Bark}\approx 13\arctan(0.76f_{\rm kHz})+3.5\arctan((f_{\rm kHz}/7.5)^2)$ \\[2pt]
+Frame samples & $N=f_s T_{\rm frame}$ ($160$ samples at $8$ kHz, $20$ ms) \\[2pt]
+Bit rate & $R=B_{\rm frame}/T_{\rm frame}$ bps \\[2pt]
+Segmental / waveform SNR & $\mathrm{SNR}=10\log_{10}(E_s/E_e)$ dB \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Source--Filter Model:} Speech representation separating glottal/noise excitation from vocal-tract resonances.
+\item \textbf{Formants ($F_1,F_2,F_3$):} Spectral envelope peaks corresponding to vocal-tract resonant modes.
+\item \textbf{Voiced vs. Unvoiced:} Quasi-periodic vocal-fold vibration vs. turbulent noise-like constriction airflow.
+\item \textbf{Cochlea:} Spiraled inner-ear organ converting basilar-membrane traveling waves into neural spikes.
+\item \textbf{Auditory Masking:} Elevation of hearing threshold for weak sounds near a strong simultaneous/prior masker.
+\item \textbf{MOS (Mean Opinion Score):} Subjective speech quality scale averaging listener ratings from $1$ (bad) to $5$ (excellent).
+\item \textbf{Hybrid Codec:} Analysis-by-synthesis coder matching speech production parameters to perceptual waveform error.
+\item \textbf{Algorithmic Delay:} Minimum buffering latency (frame size plus encoder look-ahead) before encoding begins.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{What distinguishes voiced from unvoiced speech production?}
+Voiced speech uses quasi-periodic vocal-fold pulses ($F_0 \approx 80\text{–}350$ Hz); unvoiced speech uses turbulent noise at a constriction.
+\item \Q{How do formants differ from pitch harmonics?}
+Formants are vocal-tract spectral envelope peaks; harmonics are discrete multiples $kF_0$ generated by glottal repetition.
+\item \Q{How does the basilar membrane perform frequency analysis?}
+High frequencies resonate near the stiff base, while low frequencies travel and peak near the flexible apex.
+\item \Q{Why do speech codecs apply perceptual weighting via auditory masking?}
+Masking hides quantization noise underneath high-energy formant peaks where human hearing is less sensitive.
+\item \Q{Why is speech analyzed over $10\text{–}30$ ms short frames?}
+Articulators move slowly enough that vocal-tract shape stays approximately stationary within $10\text{–}30$ ms windows.
+\item \Q{Compare waveform, parametric, and hybrid speech coders.}
+Waveform coders match samples ($16\text{–}64$ kbps); parametric vocoders send tract/pitch parameters ($<4.8$ kbps); hybrid coders (CELP) combine both ($4.8\text{–}16$ kbps).
+\item \Q{Why test speech intelligibility and MOS separately from waveform SNR?}
+Waveform SNR penalizes slight phase shifts even when listeners hear natural, intelligible speech.
+\item \Q{What components make up total codec algorithmic delay?}
+Frame collection duration ($T_{\rm frame}$) plus any future look-ahead samples needed before processing.
+\item \Q{What is the purpose of packet loss concealment (PLC)?}
+PLC extrapolates pitch/LPC parameters to synthesize lost frames smoothly without clicks or state divergence.
+\item \Q{What key system trade-offs govern codec selection for VoIP/cellular links?}
+Perceptual quality (MOS), bit rate, algorithmic/packetization delay, packet-loss robustness, and MIPS complexity.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of Speech Production and Codec Classes}]
+\par\vspace{4pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Topic / Class}} & \multicolumn{1}{c|}{\textbf{Key Principle \& Exam Takeaway}} \\ \hline
+Source--Filter Model & $S(z)=U(z)H_{\rm tract}(z)H_{\rm rad}(z)$; tract poles set formants, source sets $F_0$ or noise. \\ \hline
+Auditory Masking & Basilar critical bands (Bark scale) allow hiding quantization noise beneath strong formants. \\ \hline
+Waveform Coders & PCM/ADPCM preserve waveform directly; high quality \& robust to non-speech at higher rates. \\ \hline
+Parametric Vocoders & LPC-10 transmits pitch, gain, \& poles; ultra-low bit rate ($2.4$ kbps) but synthetic sound. \\ \hline
+Hybrid AbS (CELP) & Optimizes excitation through local synthesis against masked error; achieves toll quality at $8\text{–}16$ kbps. \\ \hline
+\end{tabularx}
+\endgroup
+\end{tcolorbox}
+\end{document}

@@ -1,0 +1,431 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{PE-EC505B}\;\color{mydark}--- Speech and Audio Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 6 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={PE-EC505B --- Module 6 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} PE-EC505B --- Speech and Audio Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 6 Exam Notes: CELP and ITU-T Speech Coding Standards}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{CELP and ITU-T Speech Coding Standards}
+\begin{tcolorbox}[defbox,title={CELP and analysis-by-synthesis}]
+Code-excited linear prediction (CELP) models the vocal tract with a short-term LP filter and specifies excitation using codebook indices and gains. Analysis-by-synthesis (AbS) tries candidate excitations through a local copy of the decoder and picks the one giving the lowest weighted synthesis error.
+\end{tcolorbox}
+
+Use a subframe excitation of the form
+\[
+ u[n]=g_pv_L[n]+g_c c_i[n],
+ \qquad
+ \tilde s[n]=u[n]+\sum_{k=1}^p \tilde a_k\tilde s[n-k].
+\]
+Here $v_L$ is obtained from reconstructed excitation history at a pitch delay $L$, and $c_i$ is a fixed-codebook innovation. A candidate response must include the same synthesis model, initial state and quantized spectral parameters that the decoder will use. Introductory CELP examples may use just a stored innovation codebook and a separate long-term synthesis filter.
+\begin{tcolorbox}[tikzbox,unbreakable,title={CELP Analysis-by-Synthesis (AbS) closed-loop encoder architecture}]
+\centering
+\begin{tikzpicture}[x=0.69cm,y=1cm,font=\small,
+  codebook/.style={block,text width=1.9cm,minimum height=1cm},
+  filter/.style={block,text width=1.65cm,minimum height=0.95cm}]
+\node[codebook] (acb) at (0,1.0) {Adaptive codebook\\$v_L[n]$};
+\node[codebook] (fcb) at (0,-1.0) {Fixed codebook\\$c_i[n]$};
+\node[sumjunc] (sumu) at (2.42,0) {$+$};
+\node[filter] (lpf) at (5.28,0) {LP synthesis\\$1/\tilde A(z)$};
+\node[sumjunc] (sume) at (8.05,0) {$\Sigma$};
+\node[filter,text width=1.85cm,draw=mypurple,fill=hdrpurple] (wt) at (11.48,0) {Weighting\\$W(z)$};
+\node[redblock,text width=3.35cm,minimum height=1cm] (search) at (5.6,-2.15)
+  {Minimise $\|e_w\|^2$\\Select $(L,g_p,i,g_c)$};
+
+\draw[arrow] (acb.east) -| node[pos=0.2,above,font=\scriptsize] {$g_p$} (sumu.north);
+\draw[arrow] (fcb.east) -| node[pos=0.2,below,font=\scriptsize] {$g_c$} (sumu.south);
+\draw[arrow] (sumu.east) -- node[above,font=\scriptsize] {$u[n]$} (lpf.west);
+\draw[arrow] (lpf.east) -- node[above,font=\scriptsize] {$\tilde s[n]$}
+  node[near end,below,font=\scriptsize] {$-$} (sume.west);
+\draw[arrow] (8.05,1.25) node[above] {Input $s[n]$} --
+  node[near end,right,font=\scriptsize] {$+$} (sume.north);
+\draw[arrow] (sume.east) -- node[above,font=\scriptsize] {$e[n]$} (wt.west);
+\draw[redarrow] (wt.south) |- node[pos=0.23,right,font=\scriptsize] {$e_w[n]$} (search.east);
+
+\coordinate (return) at (-2.02,-2.15);
+\draw[myred,thick] (search.west) -- (return);
+\draw[redarrow] (return) |- (acb.west);
+\draw[redarrow] (return |- fcb.west) -- (fcb.west);
+\fill[myred] (return |- fcb.west) circle (1.15pt);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Decoder reconstruction}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8.5mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Unpack\\parameters};
+\node[n,right=7mm of x0] (x1) {Recreate pitch\\and innovation};
+\node[n,right=7mm of x1] (x2) {Excitation\\to LP filter};
+\node[n,right=7mm of x2] (x3) {Postprocess\\and output};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\par\smallskip\small Keep the decoder's synthesis and excitation histories available for the next subframe.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Spectral stage.} Estimate LPC over a frame and transmit or regenerate a stable quantized representation. Interpolate parameters for subframes if specified.
+\item \textbf{Pitch stage.} Use an open-loop lag estimate to narrow the closed-loop adaptive codebook search. Use the decoder's known past excitation to build candidates.
+\item \textbf{Innovation stage.} After subtracting the chosen pitch contribution, choose the fixed codebook entry and gain. Encoder may refine choices jointly or quantize gains jointly if the format requires it.
+\item \textbf{State update.} Reconstruct the winning subframe locally using transmitted indices and gains. Advance the histories once, with the winning excitation.
+\end{enumerate}
+
+\section{Weighted Codebook Search and Filter Memory}
+A standard example of perceptual weighting is
+\[
+ W(z)=\frac{A(z/\gamma_1)}{A(z/\gamma_2)},\qquad
+ 0<\gamma_2<\gamma_1\le 1.
+\]
+Exact weighting definitions differ among codecs. Work with the weighted original target and the weighted synthesis response. The weighting filter shapes the error criterion so error is distributed in a way motivated by auditory masking. It need not be present in the decoder output path.
+\subsection{State-save method}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Save.} Record the synthesis and weighting-filter states at the start of the subframe, with any associated memory logically shared across candidates.
+\item \textbf{Simulate.} For each candidate and gain, initialize from those same saved states and run the candidate over the identical interval.
+\item \textbf{Evaluate.} Compute $\sum_n [W(s-\tilde s_i)]^2[n]$. Restore the saved context when trying the next candidate.
+\item \textbf{Commit the winner.} Re-run or retain the winning end state. Store the reconstructed excitation and filter history for the next subframe.
+\end{enumerate}
+
+\subsection{Zero-input and zero-state method}
+For fixed coefficients and initial state, linearity gives each weighted candidate output as
+\[
+  \mathbf y_i=\mathbf z_0+g\mathbf h_i,\qquad
+  \mathbf h_i=\mathbf H\mathbf c_i.
+\]
+$\mathbf z_0$ is the zero-input response of the weighted synthesis path to its existing state. $\mathbf H$ is its zero-state convolution matrix over the subframe. Use the same initial-state bookkeeping if weighting the target in a separate path. Compute $\mathbf x=\mathbf s_w-\mathbf z_0$ once. For each candidate,
+\begin{align*}
+  D_i(g)&=\|\mathbf x-g\mathbf h_i\|^2
+       =\|\mathbf x\|^2-2g\,\mathbf x^{\mathsf T}\mathbf h_i
+                     +g^2\|\mathbf h_i\|^2,\\
+  g_i^*&=\frac{\mathbf x^{\mathsf T}\mathbf h_i}{\|\mathbf h_i\|^2},&
+  D_i(g_i^*)&=\|\mathbf x\|^2-
+           \frac{(\mathbf x^{\mathsf T}\mathbf h_i)^2}{\|\mathbf h_i\|^2}.
+\end{align*}
+Skip an all-zero response or test its zero gain. The squared score assumes unrestricted signed gain. With nonnegative, bounded or quantized gains, evaluate under the actual constraints. The two search methods are equivalent for identical linear model, candidate responses and states. Subtraction of the common response saves repeated state computation.
+\begin{tcolorbox}[examplebox,title={Worked problem: select a codevector after removing initial-state response}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Form the target.} Let the weighted speech be $(2.4,0.8)$ and zero-input response $(0.4,-0.2)$. Then $\mathbf x=(2,1)$ and its energy is $5$.
+\item \textbf{Test candidate 1.} Weighted response $\mathbf h_1=(1,0)$ gives $g_1=2$ and $D_1=5-4=1$.
+\item \textbf{Test candidate 2.} $\mathbf h_2=(1,1)$ gives $g_2=3/2$ and $D_2=5-9/2=0.5$. Candidate 2 wins before gain quantization.
+\item \textbf{Check the bitstream decision.} If permitted gains change the ranking, choose by the resulting quantized distortions.
+\end{enumerate}
+\end{tcolorbox}
+
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{4.15cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Search Method}} & \multicolumn{1}{c|}{\textbf{How Filter State Is Handled}} \\ \hline
+State-save search & Repeats complete candidate synthesis and restores identical states for every trial. \\ \hline
+Zero-input subtraction & Computes old-state output $\mathbf{z}_0$ once and filters candidate inputs from zero state. \\ \hline
+Final reconstruction & Updates persistent state only with the transmitted winning choice. \\ \hline
+\end{tabularx}
+\endgroup
+
+\section{Adaptive Codebook, LD-CELP and Algebraic CELP}
+\subsection{Adaptive codebook and closed-loop pitch selection}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Form each candidate.} Copy reconstructed excitation delayed by trial lag $L$ to capture periodicity. Some codecs permit a fractional delay using interpolation. When the delay is shorter than the subframe, use the specified repetition or recursion.
+\item \textbf{Filter before scoring.} Convolve each candidate with the weighted synthesis impulse response. Evaluate the resulting response against the current state-subtracted target.
+\item \textbf{Choose lag and gain.} Use correlation and response energy as in AbS, but respect gain and lag constraints. This closed-loop choice minimizes the weighted synthesized error for its candidates, so it can differ from an open-loop autocorrelation pitch peak.
+\item \textbf{Innovation and memory.} Remove the selected pitch contribution before the fixed-codebook search. Store the final reconstructed excitation, including both contributions, as history.
+\end{enumerate}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: compare two adaptive lags and remove the winner}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Evaluate lag 41.} For target energy $12$, correlation $6$ and response energy $5$, optimal unconstrained gain is $1.2$ and energy reduction is $7.2$.
+\item \textbf{Evaluate lag 43.} Correlation $7$ and energy $9$ give gain $7/9$ and reduction $49/9\approx5.44$.
+\item \textbf{Update the target.} Choose lag $41$ with ideal gain. Use the chosen quantized gain to subtract its weighted response before searching innovation. A practical gain cap can change the comparison.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Low-delay CELP (LD-CELP).} Backward adaptation estimates prediction and gain from previously reconstructed speech and excitation, reducing transmitted side information. Very short vectors and no future look-ahead reduce signal buffering. Both sides must use compatible state updates.
+\item \textbf{Algebraic CELP (ACELP).} The fixed innovation is a sparse sequence of signed pulses with position constraints. Encode signs and positions rather than storing an arbitrary vector for each index.
+\item \textbf{Efficient algebraic search.} Precompute target correlations $\mathbf d=\mathbf H^{\mathsf T}\mathbf x$ and response correlations $\boldsymbol\Phi=\mathbf H^{\mathsf T}\mathbf H$. Evaluate a codevector using $(\mathbf c^{\mathsf T}\mathbf d)^2/(\mathbf c^{\mathsf T}\boldsymbol\Phi\mathbf c)$ under the unrestricted gain model. Pulse structure makes sums sparse.
+\item \textbf{Conjugate-structure ACELP.} A specific structured search and bit representation used by the baseline G.729 coder. Its permitted pulses, gains and quantizers are defined by the standard.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: score a sparse algebraic innovation}]
+Suppose $\mathbf H$ is the identity over a simplified four-sample subframe and the target is $\mathbf x=(1,-2,0,1)$. Compare $\mathbf c_1=(1,-1,0,0)$ with $\mathbf c_2=(0,-1,0,1)$. Each has energy $2$ and correlation $3$, so both give the ideal gain $1.5$ and distortion $6-9/2=1.5$. With correlation and energy tied, a fixed deterministic index rule can choose either candidate. In real ACELP, the synthesis filter changes the energy of each pulse pattern and introduces cross-products between pulses.
+\end{tcolorbox}
+
+\section{ITU-T G.726, G.728 and G.729 Standards}
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{2.1cm}|>{\centering\arraybackslash}m{2.1cm}|>{\centering\arraybackslash}m{2.4cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Standard}} & \multicolumn{1}{c|}{\textbf{Bit Rate}} & \multicolumn{1}{c|}{\textbf{Frame / Delay}} & \multicolumn{1}{c|}{\textbf{Coding Architecture \& Key Features}} \\ \hline
+G.711 (Ref.) & $64$ kbps & Sample ($0.125$ ms) & Logarithmic companded PCM ($\mu$-law / A-law at $8$ kHz); toll-quality baseline. \\ \hline
+G.726 & $16,24,32,40$ kbps & Sample ($0.125$ ms) & Samplewise ADPCM with backward-adaptive 15-level quantizer \& 2-pole/6-zero predictor. \\ \hline
+G.728 & $16$ kbps & $5$ samp. ($0.625$ ms) & Backward-adaptive LD-CELP (order-50 LPC, zero look-ahead, $<2$ ms total delay). \\ \hline
+G.729 & $8$ kbps & $10$ ms + $5$ ms LA & CS-ACELP ($80$ bits/frame, two $5$-ms subframes, LSF VQ + conjugate algebraic codebook). \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: calculate standard payload and interpret delay}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Compare $10$ ms of speech.} G.726 at $32$ kbit/s uses $320$ bits in $10$ ms. G.728 uses $16$ vectors of $10$ bits, or $160$ bits. The base G.729 frame uses $80$ bits.
+\item \textbf{Account for buffering.} Baseline G.729 processes $10$ ms of speech and uses $5$ ms of look-ahead ($15$ ms algorithmic delay). G.728 operates on $0.625$-ms vectors with no look-ahead, achieving ultra-low algorithmic latency.
+\item \textbf{Distinguish annexes.} State the base recommendation before citing rate or framing (e.g., G.729A reduces complexity; G.729B adds VAD/DTX/CNG).
+\end{enumerate}
+\end{tcolorbox}
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 6}\\[3pt]
+  {\small\color{mydark} CELP and ITU-T Speech Coding Standards $|$ PE-EC505B}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+CELP excitation & $u[n]=g_p v_L[n]+g_c c_i[n]$ \\[2pt]
+Perceptual weighting & $W(z)=A(z/\gamma_1)/A(z/\gamma_2)$, $0<\gamma_2<\gamma_1\le 1$ \\[2pt]
+Zero-input subtraction & $\mathbf{x}=\mathbf{s}_w-\mathbf{z}_0$, candidate response $\mathbf{h}_i=\mathbf{H}\mathbf{c}_i$ \\[2pt]
+Optimal gain & $g_i^*=\mathbf{x}^{\mathsf T}\mathbf{h}_i/\|\mathbf{h}_i\|^2$ \\[2pt]
+Codebook search score & Maximize $(\mathbf{x}^{\mathsf T}\mathbf{h}_i)^2/\|\mathbf{h}_i\|^2$ \\[2pt]
+ACELP fast metric & $\mathbf{d}=\mathbf{H}^{\mathsf T}\mathbf{x}$, $\boldsymbol\Phi=\mathbf{H}^{\mathsf T}\mathbf{H}$, score $(\mathbf{c}^{\mathsf T}\mathbf{d})^2/(\mathbf{c}^{\mathsf T}\boldsymbol\Phi\mathbf{c})$ \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{CELP:} Hybrid speech coder combining LP synthesis with adaptive and fixed excitation codebooks.
+\item \textbf{Analysis-by-Synthesis (AbS):} Closed-loop encoder scoring decoder reconstructions against perceptually weighted speech.
+\item \textbf{Perceptual Weighting $W(z)$:} Filter attenuating formant peaks so quantization noise hides beneath vocal resonances.
+\item \textbf{State-Save vs. Zero-State:} Two mathematically equivalent AbS search methods for handling filter memory.
+\item \textbf{Adaptive Codebook:} Closed-loop pitch predictor extracting candidate delays $L$ from past excitation history.
+\item \textbf{LD-CELP (G.728):} Backward-adaptive CELP using tiny 5-sample vectors for $<2$ ms coding delay at $16$ kbps.
+\item \textbf{ACELP (G.729):} Algebraic CELP using sparse signed-pulse fixed innovation vectors requiring zero ROM tables.
+\item \textbf{ADPCM (G.726):} Backward-adaptive differential waveform coder operating at $16, 24, 32,$ and $40$ kbps.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{Why does CELP run a local synthesis loop inside the encoder?}
+Analysis-by-synthesis scores candidate excitations by comparing exact decoder-reconstructed speech against perceptually weighted target speech.
+\item \Q{What does the perceptual weighting filter $W(z)=A(z/\gamma_1)/A(z/\gamma_2)$ accomplish?}
+It shapes quantization noise into high-energy formant regions where auditory masking suppresses audibility.
+\item \Q{How do the state-save and zero-input/zero-state codebook search methods differ?}
+State-save copies and restores filter memory for every vector trial; zero-state subtracts memory $\mathbf{z}_0$ once and convolves candidates with $\mathbf{H}$ from zero state.
+\item \Q{Why does closed-loop adaptive codebook search outperform open-loop pitch estimation?}
+It selects pitch delay $L$ and gain $g_p$ to minimize perceptually weighted synthesis error using actual quantized decoder memory.
+\item \Q{What happens if an adaptive codebook trial lag $L$ is shorter than the subframe length?}
+The past excitation segment is repeated periodically until the full subframe vector is populated.
+\item \Q{How does LD-CELP (G.728) achieve ultra-low algorithmic delay at $16$ kbps?}
+It eliminates look-ahead, uses short $5$-sample vectors ($0.625$ ms), and adapts order-50 LPC backward from reconstructed speech.
+\item \Q{How does ACELP eliminate large fixed-codebook storage and speed up search?}
+It uses algebraic sparse $\pm 1$ pulse tracks and precomputes $\mathbf{d}=\mathbf{H}^{\mathsf T}\mathbf{x}$ and $\boldsymbol\Phi=\mathbf{H}^{\mathsf T}\mathbf{H}$ for fast inner products.
+\item \Q{Compare ITU-T G.726, G.728, and G.729 bit rates and coding paradigms.}
+G.726 uses samplewise ADPCM ($16\text{–}40$ kbps); G.728 uses LD-CELP ($16$ kbps); G.729 uses CS-ACELP ($8$ kbps).
+\item \Q{Calculate the frame bit allocation and algorithmic delay of baseline ITU-T G.729.}
+$8$ kbps over $10$ ms frames yields $80$ bits/frame (two $5$-ms subframes); $10$ ms frame + $5$ ms look-ahead $= 15$ ms delay.
+\item \Q{Why must both encoder and decoder initialize and update filter memories identically?}
+Any memory mismatch (e.g., after packet loss) causes synthesis error propagation until states re-converge.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of CELP Methods and ITU-T Codecs}]
+\par\vspace{4pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Method / Standard}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Exam Takeaway}} \\ \hline
+AbS Loop + $W(z)$ & Minimizes weighted error $\|W(s-\tilde s)\|^2$ locally; hides noise beneath formants. \\ \hline
+Zero-Input / Zero-State & Subtracts $\mathbf{z}_0$ once; fast orthogonal projection $g^*=\mathbf{x}^{\mathsf T}\mathbf{h}/\|\mathbf{h}\|^2$. \\ \hline
+G.726 (ADPCM) & Sample-by-sample differential coding ($16\text{–}40$ kbps); near-zero algorithmic delay. \\ \hline
+G.728 (LD-CELP) & Backward-adaptive 50-pole LP; $16$ kbps toll quality at $0.625$ ms vector delay. \\ \hline
+G.729 (CS-ACELP) & $8$ kbps ($80$ bits / $10$ ms + $5$ ms LA); LSF VQ, adaptive + algebraic codebooks. \\ \hline
+\end{tabularx}
+\endgroup
+\end{tcolorbox}
+\end{document}

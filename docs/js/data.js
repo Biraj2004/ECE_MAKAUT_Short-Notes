@@ -436,7 +436,21 @@ const AcademicCatalog = (function () {
             { number: 4, name: 'Carbon Nanotubes, 2D Materials and Atomistic Simulation', file: 'PE-EC505A_Module4_Notes.pdf' }
           ]
         },
-        { code: 'PE-EC505B', name: 'Speech and Audio Processing', category: 'Professional Elective', status: 'pending' },
+        {
+          code: 'PE-EC505B',
+          name: 'Speech and Audio Processing',
+          folder: '5th SEM/06. Speech and Audio Processing',
+          combinedPdf: 'PE-EC505B_Speech_and_Audio_Processing.pdf',
+          category: 'Professional Elective',
+          modules: [
+            { number: 1, name: 'Speech Production, Hearing and Coding', file: 'PE-EC505B_Module1_Notes.pdf' },
+            { number: 2, name: 'Speech Signals, Pitch and Spectral Analysis', file: 'PE-EC505B_Module2_Notes.pdf' },
+            { number: 3, name: 'Linear Prediction and Levinson–Durbin Recursion', file: 'PE-EC505B_Module3_Notes.pdf' },
+            { number: 4, name: 'Scalar and Vector Speech Quantization', file: 'PE-EC505B_Module4_Notes.pdf' },
+            { number: 5, name: 'LPC Parameter Quantization and Speech Coding', file: 'PE-EC505B_Module5_Notes.pdf' },
+            { number: 6, name: 'CELP and ITU-T Speech Coding Standards', file: 'PE-EC505B_Module6_Notes.pdf' }
+          ]
+        },
         { code: 'PE-EC505C', name: 'Power Electronics', category: 'Professional Elective', status: 'pending' },
         { code: 'PE-EC505D', name: 'Scientific Computing', category: 'Professional Elective', status: 'pending' },
         { code: 'OE-EC506A', name: 'Soft Skill and Interpersonal Communication', category: 'Open Elective', status: 'pending' },

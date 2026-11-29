@@ -1,0 +1,433 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{PE-EC505B}\;\color{mydark}--- Speech and Audio Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 5 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={PE-EC505B --- Module 5 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} PE-EC505B --- Speech and Audio Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 5 Exam Notes: LPC Parameter Quantization and Speech Coding}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{LPC Parameter Quantization and Speech Coding}
+\begin{tcolorbox}[defbox,title={Linear predictive coding (LPC)}]
+LPC represents speech over a frame by a synthesis filter fitted with linear prediction and a model or coded version of the driving excitation. Parameter quantization sends a finite description of the filter and excitation information.
+\end{tcolorbox}
+
+\subsection{Compare spectra before and after quantization}
+Keep gain treatment consistent. With $S(\omega)$ and $\tilde S(\omega)$ the reference and reconstructed AR power spectra, define log spectral distortion over a specified band $[\omega_1,\omega_2]$ by
+\[
+ D_{\rm SD}=\left[
+ \frac{1}{\omega_2-\omega_1}\!
+ \int_{\omega_1}^{\omega_2}
+ \big(10\log_{10}S(\omega)-10\log_{10}\tilde S(\omega)\big)^2
+ \,d\omega\right]^{1/2}.
+\]
+It is an RMS distance in dB. The standard \textbf{transparent LPC quantization benchmark} targets mean $D_{\rm SD} < 1$ dB, with $<2\%$ outlier frames in $2\text{–}4$ dB and $0\%$ above $4$ dB. Evaluate both spectra on the same frequency grid.
+\begin{tcolorbox}[examplebox,title={Worked problem: calculate spectral distance and a predictor-domain cost}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Average squared dB errors.} Four equal-frequency sample differences of $[2,-2,4,0]$ dB give $(4+4+16+0)/4=6$.
+\item \textbf{Take the root.} $D_{\rm SD}=\sqrt6\approx2.45$ dB for this grid.
+\item \textbf{Compare domains.} A small Euclidean change in predictor coefficients can still shift a narrow pole peak and give large spectral distortion.
+\end{enumerate}
+\end{tcolorbox}
+
+An alternative cost compares the mean-square inverse-filter residual. If $\mathbf a$ is the optimum predictor and $\tilde{\mathbf a}=\mathbf a+\boldsymbol\delta$, the normal equations cancel the linear term:
+\[
+ E(\tilde{\mathbf a})-E(\mathbf a)=
+             \boldsymbol\delta^{\mathsf T}\mathbf R\boldsymbol\delta .
+\]
+The Itakura--Saito spectral divergence is another asymmetric measure. In a common convention its integrand for ratio $x=S/\tilde S$ is $x-\ln x-1$, which is nonnegative and zero at $x=1$. Name the chosen measure and normalization in comparisons.
+\subsection{Reflection coefficients and log area ratios}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Direct coefficients.} Individual rounding is simple but can move synthesis poles beyond the unit circle. Squared coefficient error can be poorly related to audible distortion.
+\item \textbf{Reflection coefficients.} The lattice description uses $|k_m|<1$ for stable synthesis. Quantize to levels strictly within this range and reconstruct $A(z)$ with the step-up recursion.
+\item \textbf{Log area ratio (LAR).} With one orientation convention, $g_m=\ln[(1+k_m)/(1-k_m)]$ and $k_m=\tanh(g_m/2)$. Reversing the local reflection orientation flips the sign. LAR makes strong reflections occupy a wider scale. Finite decoded log ratios map back inside $(-1,1)$.
+\item \textbf{Step-down conversion.} In the sign convention of Module 3, take $k_m=a_m^{(m)}$. Recover $a_i^{(m-1)}=[a_i^{(m)}+k_m a_{m-i}^{(m)}]/(1-k_m^2)$, for $1\le i<m$. Iterate to order one.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: quantize a reflection coefficient in the LAR domain}]
+For $k=0.6$, the log area ratio is $g=\ln(1.6/0.4)=\ln4\approx1.3863$.
+Quantize to $g_q=1.25$. The inverse mapping gives
+\[
+k_q=\tanh(1.25/2)\approx0.5546.
+\]
+The decoded reflection magnitude stays below one. To judge quality, reconstruct the whole predictor and compare its spectrum rather than using this scalar error alone.
+\end{tcolorbox}
+
+\subsection{Bit allocation under a frame budget}
+For a high-rate scalar model $D_i\approx C_i2^{-2b_i}$, $C_i$ can include source variance and perceptual sensitivity. Optimize $\sum_i D_i$ at fixed $\sum_i b_i$. For active parameters the derivative magnitude $2\ln2\,D_i$ is equal across allocated parameters. With integer bits, compare each extra bit's reduction in distortion while enforcing minimum floors and stability bounds.
+
+\textbf{Comparison of LPC Parameter Representations for Quantization:}
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{3.1cm}|>{\centering\arraybackslash}m{2.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Representation}} & \multicolumn{1}{c|}{\textbf{Stability Test}} & \multicolumn{1}{c|}{\textbf{Interpolation \& Quantization Behavior}} \\ \hline
+Direct LPC ($a_k$) & Root check ($|z_i|<1$) & High pole sensitivity; unstable when quantized or interpolated directly. \\ \hline
+Reflection ($k_m$) & $|k_m|<1$ & Simple scalar check; uneven sensitivity near $|k_m|\to 1$. \\ \hline
+Log Area Ratio ($g_m$) & Any finite $g_m \in \mathbb{R}$ & Compands extreme $|k_m|\approx 1$ uniformly; guarantees stable $|k_m|<1$ on inverse. \\ \hline
+LSF / LSP ($\omega_i$) & $0<\omega_1<\dots<\omega_p<\pi$ & Best spectral locality \& linear frame interpolation; standard in CELP ($\sim 18\text{–}34$ bits). \\ \hline
+\end{tabularx}
+\endgroup
+\begin{tcolorbox}[examplebox,title={Worked problem: allocate bits by distortion reduction}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Set the budget.} For $C_1=16$, $C_2=1$ and four bits, assume at least one per coefficient.
+\item \textbf{Compare feasible totals.} $(b_1,b_2)=(1,3)$ gives $4+1/64$, $(2,2)$ gives $1+1/16$, and $(3,1)$ gives $1/4+1/4=0.5$.
+\item \textbf{Select.} $(3,1)$ wins this model. Check actual log spectral distortion and outlier frames after converting back to LPC.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Line Spectral Frequencies and Conversion}
+\begin{tcolorbox}[defbox,title={Line spectral frequencies (LSFs)}]
+LSFs are ordered frequencies associated with unit-circle roots of the symmetric and antisymmetric polynomials formed from the LPC analysis polynomial. Line spectral pairs refer to the associated roots or their frequency representation.
+\end{tcolorbox}
+
+For a stable order-$p$ polynomial $A(z)$ with leading coefficient one, use
+\begin{align*}
+ P(z)&=A(z)+z^{-(p+1)}A(z^{-1}),\\
+ Q(z)&=A(z)-z^{-(p+1)}A(z^{-1}).
+\end{align*}
+The nontrivial unit-circle roots of $P$ and $Q$ interlace. For even $p$, $P$ contains the known root at $z=-1$ and $Q$ at $z=1$. For odd $p$, $Q$ has both endpoints and $P$ has neither. Drop the known endpoint roots when extracting the $p$ distinct positive angles in $(0,\pi)$. Frequencies in hertz are $f_i=f_s\omega_i/(2\pi)$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Forward conversion.} Build $P,Q$, remove the known endpoint factors, then locate alternating roots in $0<\omega<\pi$. Polynomial factorization or bracketed root search on real unit-circle forms can be used.
+\item \textbf{Quantize angles.} Use scalar frequency or difference quantizers, or (in practical systems) split or multistage VQ. Weight sensitive frequencies and enforce a minimum gap.
+\item \textbf{Inverse conversion.} For each angle, put the factor $1-2\cos(\omega_i)z^{-1}+z^{-2}$ into its assigned $P$ or $Q$ family. Restore the endpoint factors and compute $A=(P+Q)/2$.
+\item \textbf{Stability check.} For the standard association, preserve the strict ordering, interlacing and endpoints. Verify the reconstructed synthesis is stable and the model remains spectrally plausible.
+\end{enumerate}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: convert a second-order filter and reconstruct it}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Build the pair.} Start with $A(z)=1-0.3z^{-1}+0.5z^{-2}$. Then $P=(1+z^{-1})(1-0.8z^{-1}+z^{-2})$ and $Q=(1-z^{-1})(1+0.2z^{-1}+z^{-2})$.
+\item \textbf{Find the angles.} $\omega_1=\arccos(0.4)\approx1.1593$, $\omega_2=\arccos(-0.1)\approx1.6710$ rad/sample. At $8$ kHz they are about $1476$ and $2128$ Hz.
+\item \textbf{Reverse.} Take the mean of the expanded polynomials. Terms at delay three cancel and the coefficients at delays one and two are $-0.3$ and $0.5$. The complex pole radii of $1/A$ are $\sqrt{0.5}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={LSF order, endpoint roots and an example guard interval}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=2.8cm,font=\small]
+\draw[->] (-0.12,0)--(3.57,0) node[right] {$\omega$};
+\draw (0,-0.04)--(0,0.04) node[above=2pt] {$Q$ endpoint};
+\draw (3.14,-0.04)--(3.14,0.04) node[above=2pt] {$P$ endpoint};
+\node[below=2pt] at (0,0) {$0$};
+\node[below=2pt] at (3.14,0) {$\pi$};
+\fill[myteal] (1.159,0) circle (2.3pt) node[above=3pt] {$P$ root};
+\fill[myred] (1.671,0) circle (2.3pt) node[above=3pt] {$Q$ root};
+\node[below=2pt] at (1.159,0) {$\omega_1$};
+\node[below=2pt] at (1.671,0) {$\omega_2$};
+\end{tikzpicture}
+\par\vspace{2pt}\small In the second-order example only the interior angles are coded. Preserve a positive minimum separation when quantizing.
+\end{tcolorbox}
+
+\section{LPC Encoder, Decoder and Voicing}
+\begin{tcolorbox}[tikzbox,unbreakable,title={Encoder: analysis and parameter transmission}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Buffer and\\window};
+\node[n,right=7mm of x0] (x1) {Estimate\\LPC spectrum};
+\node[n,right=7mm of x1] (x2) {Pitch, gain\\and voicing};
+\node[n,right=7mm of x2] (x3) {Quantize and\\pack indices};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Decoder: excitation and synthesis}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Unpack\\indices};
+\node[n,right=7mm of x0] (x1) {Generate\\excitation};
+\node[n,right=7mm of x1] (x2) {Filter with\\$1/\tilde A(z)$};
+\node[n,right=7mm of x2] (x3) {Postfilter\\and output};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=0.5pt,topsep=0.5pt,parsep=0pt]
+\item \textbf{Encoder spectrum.} Frame and window speech, estimate the tract filter, quantize a stable representation and compute residual gain (paired pre-/de-emphasis optional).
+\item \textbf{Voicing variables.} Screen silence energy, detect nonzero ACF pitch peaks, and use zero-crossing rate or reflection tilt with hysteresis across transitions.
+\item \textbf{Decoder excitation.} Simple vocoders drive $1/\tilde A(z)$ with pitch-spaced impulses (voiced) or noise (unvoiced), carrying or resetting filter state consistently.
+\item \textbf{Gain matching.} Amplitude-$G$ pulses spaced by $T$ samples have average power $G^2/T$, while unit-variance noise scaled by $G$ has power $G^2$.
+\item \textbf{Model limitations.} All-pole filters miss nasal zeros; fixed frames blur plosive transients; binary pulse/noise switching creates buzziness (solved by CELP/mixed excitation).
+\end{itemize}
+
+\textbf{Acoustic Features Used for Speech Voicing Detection:}
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{3.6cm}|>{\centering\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{2.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Feature}} & \multicolumn{1}{c|}{\textbf{Voiced Speech}} & \multicolumn{1}{c|}{\textbf{Unvoiced Speech}} & \multicolumn{1}{c|}{\textbf{Decision Role}} \\ \hline
+Short-time energy & High & Moderate / Low & Separates speech from background silence floor. \\ \hline
+Zero-crossing rate (ZCR) & Low & High & High-frequency noise turbulence raises ZCR sharply. \\ \hline
+Normalized ACF peak & High ($>0.4$) & Low & Strong pitch-lag periodicity confirms vocal-fold vibration. \\ \hline
+1st reflection coeff. ($k_1$) & Positive (near $+1$) & Negative / Small & Indicates low-frequency tilt in voiced vowels. \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: make and interpret a simple voicing decision}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{Screen energy.} Reject frames below the chosen noise floor before calculating normalized pitch features.
+\item \textbf{Use periodicity.} If a frame with enough energy has a strong peak at lag $80$ at $8$ kHz, clear harmonic structure and low zero-crossing rate, label it voiced and use $F_0=100$ Hz.
+\item \textbf{Scale pulses.} If normalized desired excitation power is $0.01$, a pulse every $80$ samples needs $G=\sqrt{80\cdot0.01}\approx0.894$. A weak or ambiguous peak calls for mixed or noise excitation.
+\end{enumerate}
+\end{tcolorbox}
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 5}\\[3pt]
+  {\small\color{mydark} LPC Parameter Quantization and Speech Coding $|$ PE-EC505B}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+Log spectral distortion & $D_{\rm SD}=\sqrt{\frac{1}{\omega_2-\omega_1}\int_{\omega_1}^{\omega_2}(10\log_{10}S-10\log_{10}\tilde S)^2\,d\omega}$ ($<1$ dB target) \\[2pt]
+Residual sensitivity & $E(\tilde{\mathbf{a}})-E(\mathbf{a})=\boldsymbol\delta^{\mathsf T}\mathbf R\boldsymbol\delta$ \\[2pt]
+Log area ratio (LAR) & $g_m=\ln[(1+k_m)/(1-k_m)]$, $k_m=\tanh(g_m/2)$ \\[2pt]
+LSF polynomials & $P(z)=A(z)+z^{-(p+1)}A(z^{-1})$, $Q(z)=A(z)-z^{-(p+1)}A(z^{-1})$ \\[2pt]
+LSF reconstruction & $A(z)=\frac12[P(z)+Q(z)]$ after restoring $\pm 1$ endpoint roots \\[2pt]
+Voiced pulse power & $G^2/T$ (amplitude $G$, period $T$ samples) \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Log Spectral Distortion ($D_{\rm SD}$):} RMS log-spectrum difference in dB measuring LPC quantization transparency.
+\item \textbf{Itakura--Saito Divergence:} Asymmetric spectral distortion $S/\tilde S-\ln(S/\tilde S)-1$ weighting peaks heavily.
+\item \textbf{Reflection Coefficients ($k_m$):} Bounded lattice parameters ($|k_m|<1$) guaranteeing stable LPC synthesis.
+\item \textbf{Log Area Ratio (LAR):} Unbounded $\ln[(1+k_m)/(1-k_m)]$ domain expanding sensitivity near $|k_m|=1$.
+\item \textbf{LSF / LSP:} Strictly interlaced unit-circle root angles $\omega_i\in(0,\pi)$ of $P(z)$ and $Q(z)$.
+\item \textbf{LPC Vocoder:} Low-rate parametric coder sending tract filter, gain, pitch period, and voicing flag.
+\item \textbf{Voicing Detection:} Classifying frames as voiced (periodic pulses) or unvoiced (white noise) using energy/ZCR/ACF.
+\item \textbf{Transparent Quantization:} LPC coding achieving mean $D_{\rm SD}<1$ dB with $<2\%$ outliers in $2\text{–}4$ dB.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{Why should direct LPC predictor coefficients $a_k$ not be scalar-quantized directly?}
+Small quantization errors in $a_k$ can shift narrow formant poles outside the unit circle, making $1/A(z)$ unstable.
+\item \Q{What defines "transparent" LPC quantization in speech coding?}
+Mean log spectral distortion $D_{\rm SD}<1$ dB, fewer than $2\%$ frames in $2\text{–}4$ dB, and zero frames above $4$ dB.
+\item \Q{Why transform reflection coefficients $k_m$ into Log Area Ratios ($g_m$) before quantization?}
+Spectral sensitivity spikes as $|k_m|\to 1$; LAR expands the scale nonlinearly and always decodes back inside $(-1,1)$.
+\item \Q{How are Line Spectral Frequencies (LSFs) computed from $A(z)$?}
+Form symmetric $P(z)$ and antisymmetric $Q(z)$, drop trivial roots at $\pm 1$, and extract alternating unit-circle angles $\omega_1<\dots<\omega_p$.
+\item \Q{Why are LSFs ideal for both quantization and frame-to-frame interpolation?}
+Strict ordering ($0<\omega_1<\dots<\omega_p<\pi$) guarantees stability trivially and supports smooth linear interpolation across frames.
+\item \Q{How is $A(z)$ reconstructed at the decoder from received LSFs?}
+Multiply quadratic factors $(1-2\cos\omega_i z^{-1}+z^{-2})$ into $P(z),Q(z)$, restore $\pm 1$ factors, and take $A=(P+Q)/2$.
+\item \Q{What rule governs optimal high-rate scalar bit allocation across parameters?}
+Allocate bits so every active parameter achieves equal marginal MSE distortion reduction before integer rounding.
+\item \Q{Which acoustic features distinguish voiced from unvoiced speech in an LPC encoder?}
+Voiced frames show high energy, low ZCR, strong normalized pitch ACF peak, and positive $k_1$; unvoiced shows high ZCR and flat ACF.
+\item \Q{What excites an LPC vocoder synthesizer during voiced vs. unvoiced frames?}
+Scaled periodic impulse train separated by pitch lag $L_0$ for voiced speech; white noise scaled by gain $G$ for unvoiced.
+\item \Q{List major limitations of the basic LPC-10 vocoder model.}
+Buzziness from binary voiced/unvoiced switching, inability of all-pole $1/A(z)$ to capture nasal zeros, and fixed-frame smearing.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of LPC Quantization and Coding}]
+\par\vspace{4pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Representation / Stage}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Exam Takeaway}} \\ \hline
+Reflection ($k_m$) & $|k_m|<1$ ensures stability via step-up recursion; sensitive near $|k_m|\approx 1$. \\ \hline
+Log Area Ratio ($g_m$) & $\ln[(1+k_m)/(1-k_m)]$ flattens sensitivity; every quantized $g_m$ guarantees $|k_m|<1$. \\ \hline
+Line Spectral Freq. ($\omega_i$) & Interlacing $P,Q$ roots in $(0,\pi)$; localized spectral effect \& linear interpolation. \\ \hline
+Bit Allocation & High-rate MSE rule equalizes marginal distortion drop across scalar parameters. \\ \hline
+LPC Vocoder Model & Binary pulse/noise excitation cuts rate to $\sim 2.4$ kbps at the cost of buzzy artifacts. \\ \hline
+\end{tabularx}
+\endgroup
+\end{tcolorbox}
+\end{document}

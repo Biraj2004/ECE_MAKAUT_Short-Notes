@@ -1,0 +1,433 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{PE-EC505B}\;\color{mydark}--- Speech and Audio Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 2 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={PE-EC505B --- Module 2 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} PE-EC505B --- Speech and Audio Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 2 Exam Notes: Speech Signals, Pitch and Spectral Analysis}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Speech Signals, Pitch and Spectral Analysis}
+\begin{tcolorbox}[defbox,title={Short-time analysis}]
+Short-time analysis measures a feature over a finite window so changes over the utterance remain visible. If $x[n]=w[n]s[n]$ over $0\le n<N$, the feature depends on both the speech and the chosen window.
+\end{tcolorbox}
+
+\begin{align*}
+ E_w&=\sum_{n=0}^{N-1}x^2[n],&
+ R[k]&=\sum_{n=k}^{N-1}x[n]x[n-k]\quad(0\le k<N).
+\end{align*}
+Extend $R$ to negative lags by $R[-k]=R[k]$ for real sequences. Dividing by $N$ gives a common biased sample estimate with zero-extended samples. Dividing by $N-k$ compensates for the changing overlap under the wide-sense stationary model, but long lags then have high variance and the resulting sequence need not generate a positive semidefinite prediction matrix. A tapered window changes the lag weighting. Remove DC if the model assumes zero mean.
+\begin{tcolorbox}[examplebox,title={Worked problem: estimate frame autocorrelation}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Use one frame.} Take $x=[1,2,1,-1]$. Then $R[0]=1+4+1+1=7$.
+\item \textbf{Evaluate positive lags.} $R[1]=2+2-1=3$ and $R[2]=1-2=-1$. For $k=2$, the biased estimate is $-1/4$ and the overlap-normalized estimate is $-1/2$.
+\item \textbf{Check symmetry.} For real speech samples, the negative-lag values equal their positive-lag counterparts.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Pitch period and reliability}
+\begin{tcolorbox}[tikzbox,unbreakable,title={Selecting a nonzero-lag pitch peak}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=0.105cm,y=1.95cm,font=\small]
+\fill[hdrteal] (20,-0.2) rectangle (100,1.03);
+\draw[->] (0,0)--(109,0) node[right] {lag $k$};
+\draw[->] (0,-0.24)--(0,1.24) node[above] {$\rho[k]$};
+\draw[myteal,thick] (0,1)
+ .. controls (6,0.8) and (10,-0.1) .. (19,-0.12)
+ .. controls (29,-0.16) and (32,0.81) .. (40,0.81)
+ .. controls (49,0.81) and (51,-0.14) .. (60,-0.14)
+ .. controls (68,-0.14) and (71,0.63) .. (80,0.63)
+ .. controls (88,0.63) and (93,-0.11) .. (100,-0.11);
+\draw[dashed,mydark] (40,0)--(40,0.81) (80,0)--(80,0.63);
+\node[above] at (40,0.81) {trial period};
+\node[above] at (80,0.63) {second repeat};
+\node[below=5pt] at (40,0) {$L_0$};
+\node[below=5pt] at (80,0) {$2L_0$};
+\end{tikzpicture}
+\par\smallskip\small The shading shows where lags are tested. The lag-zero peak measures self-match and is excluded.
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,unbreakable,title={Autocorrelation pitch estimator}]
+\centering
+\begin{tikzpicture}[>=Stealth, n/.style={draw=myteal,fill=hdrteal,rounded corners=3pt,minimum height=8.5mm,text width=28mm,align=center,font=\small}]
+\node[n] (x0) {Windowed\\frame};
+\node[n,right=7mm of x0] (x1) {Search allowed\\lag interval};
+\node[n,right=7mm of x1] (x2) {Rank peaks\\and test voicing};
+\node[n,right=7mm of x2] (x3) {Convert lag\\to hertz};
+\draw[arrow] (x0) -- (x1);
+\draw[arrow] (x1) -- (x2);
+\draw[arrow] (x2) -- (x3);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Choose the lag range.} For a pitch range $F_{\min}$ to $F_{\max}$, scan from $\lceil f_s/F_{\max}\rceil$ to $\lfloor f_s/F_{\min}\rfloor$. Exclude lag zero. Use a frame long enough to contain several periods at the low end.
+\item \textbf{Normalize overlap.} One option is $\rho[k]=R[k]/\sqrt{E_a(k)E_b(k)}$, where the two energies sum squared samples over the same matched overlap. Ignore or guard zero-energy segments. Some implementations instead use $R[k]/R[0]$ plus lag weighting.
+\item \textbf{Select plausible peaks.} Repeat structure often gives peaks at the true period and its multiples. Use harmonic consistency, prior-frame pitch, and correlation confidence to limit octave errors.
+\item \textbf{Alternative time/frequency estimators.} Average Magnitude Difference Function $\mathrm{AMDF}[k]=\frac{1}{N}\sum_{n=0}^{N-1}|x[n]-x[n-k]|$ locates pitch as a sharp minimum (no multiplies). Real cepstrum $c[n]=\operatorname{IDFT}\{\log|X[k]|\}$ separates vocal-tract envelope (low quefrency) from pitch spikes (high quefrency $n=L_0$). Zero-crossing rate $\mathrm{ZCR}=\frac{1}{2N}\sum_n|\operatorname{sgn}(x[n])-\operatorname{sgn}(x[n-1])|$ screens unvoiced fricatives.
+\item \textbf{Refine and gate.} Interpolate a sharp, isolated peak only when reliable. Use short-time energy, periodicity and voicing decisions to suppress spurious pitch in silence or noise.
+\end{itemize}
+
+\textbf{Comparison of Pitch-Period Estimation Methods:}
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{2.8cm}|>{\centering\arraybackslash}m{2.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Method}} & \multicolumn{1}{c|}{\textbf{Target Signature}} & \multicolumn{1}{c|}{\textbf{Strengths \& Practical Trade-Offs}} \\ \hline
+Autocorrelation & Peak at lag $L_0$ & Robust to noise; prone to octave errors ($2L_0$) \& formant bias. \\ \hline
+AMDF & Minimum at lag $L_0$ & Multiplication-free (add/subtract only); fast fixed-point DSP execution. \\ \hline
+Real Cepstrum & Spike at quefrency $L_0$ & Cleanly decouples pitch source from formant envelope; higher FFT cost. \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: choose a pitch lag with an octave ambiguity}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Compute bounds.} At $8$ kHz and $80$--$400$ Hz, the candidate lags are $20$ through $100$ samples.
+\item \textbf{Compare candidates.} Peaks at $40$ and $80$ can describe one fundamental period and its double. If both peaks are strong and adjacent frames support the shorter repeat, prefer $40$ samples.
+\item \textbf{Compute and report confidence.} $F_0=8000/40=200$ Hz. The competing candidate would give $100$ Hz. Check voicing and inspect harmonics if confidence is low.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Speech Filters and Convolution}
+\begin{tcolorbox}[defbox,title={All-zero and all-pole models}]
+An all-zero filter has a polynomial transfer function in $z^{-1}$ and a finite impulse response. An all-pole filter has a constant numerator and a polynomial denominator. A stable causal all-pole model represents damped resonances well.
+\end{tcolorbox}
+
+\begin{align*}
+ H(z)&=\frac{B(z)}{A(z)},\qquad B(z)=\sum_{m=0}^{q}b_m z^{-m},\qquad
+ A(z)=1-\sum_{k=1}^{p}a_k z^{-k},\\
+ y[n]&=\sum_m b_m x[n-m]+\sum_k a_k y[n-k],\\
+ y[n]&=(x*h)[n]=\sum_m x[m]h[n-m].
+\end{align*}
+The convolution formula describes the zero-state response of a linear time-invariant system. A nonzero initial state adds a zero-input response. Use $A(z)$ for inverse filtering and $1/A(z)$ for synthesis. A pole near the unit circle can produce strong spectral emphasis. Zeros can model cancellations, including some nasal antiresonances.
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{3.7cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Filter Type}} & \multicolumn{1}{c|}{\textbf{Speech Use and Consequence}} \\ \hline
+All-zero FIR & Pre-emphasis, inverse filtering or numerator shaping. Example $1-\alpha z^{-1}$ boosts high frequencies relative to low ones for $0<\alpha<1$. \\ \hline
+All-pole IIR & Compact tract or AR description. Pole locations determine resonance and stability. \\ \hline
+Pole--zero & Represents resonances together with nasal antiresonance notches. \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: convolve and undo a two-tap filter}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Convolve.} With $x=[1,2,1]$ and $h=[1,-0.5]$, evaluate $y[n]=x[n]-0.5x[n-1]$ to get $[1,1.5,0,-0.5]$.
+\item \textbf{Check length.} The full linear convolution has $3+2-1=4$ samples.
+\item \textbf{Invert recursively.} Starting from zero, $\tilde x[n]=y[n]+0.5\tilde x[n-1]$ gives back $1,2,1,0$. The inverse pole at $0.5$ is stable.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Power Spectral Density and Estimation}
+\begin{tcolorbox}[defbox,title={Power spectral density (PSD)}]
+The PSD describes mean-square power distributed over frequency. A finite deterministic frame supplies an estimate of a local spectrum. Its periodogram can fluctuate strongly even when it has many frequency bins.
+\end{tcolorbox}
+
+For wide-sense stationary real $s[n]$,
+\[
+ S_s(e^{j\omega})=\sum_{k=-\infty}^{\infty}r_s[k]e^{-j\omega k},
+ \qquad r_s[0]=\frac{1}{2\pi}\int_{-\pi}^{\pi}S_s(e^{j\omega})\,d\omega.
+\]
+With $X_w[k]=\sum_{n=0}^{N-1}w[n]s[n]e^{-j2\pi kn/K}$ and $K\ge N$, a two-sided periodogram in units of signal squared per Hz is
+\[
+ \hat S[k]=\frac{|X_w[k]|^2}{f_s\sum_n w^2[n]},\qquad \Delta f=f_s/K.
+\]
+For real data a one-sided PSD doubles the positive-frequency interior bins, leaving DC and the Nyquist bin (if present) alone.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Windowing.} A longer observation improves the ability to separate nearby stationary components, but may mix changing sounds. A taper reduces distant leakage at the cost of a wider main lobe.
+\item \textbf{Zero padding.} A larger FFT grid samples the same windowed transform more finely. It does not narrow the window main lobe.
+\item \textbf{Variance.} Average periodograms from segments to reduce variability. Shorter segments limit physical resolution. Overlap does not make all spectra independent.
+\item \textbf{Correlation route.} The Fourier transform of the biased finite-record autocorrelation gives the periodogram under the same scaling and zero padding. Truncating or tapering an estimated correlation trades resolution for smoothness.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: check periodogram scaling by Parseval}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Transform four samples.} For $s=[1,0,-1,0]$, a rectangular window and $K=N=4$, the DFT is $[0,2,0,2]$.
+\item \textbf{Scale per Hz.} With $f_s=8$ Hz, the two nonzero two-sided bins are $4/(8\cdot4)=0.125$ each. The bin width is $2$ Hz.
+\item \textbf{Recover signal power.} $2(0.125)(2)=0.5$, which matches $\sum_n s^2[n]/4$. The one-sided spectrum instead has one interior bin of height $0.25$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Autoregressive spectral model}
+For white innovation $e[n]$ of variance $\sigma_e^2$,
+\[
+s[n]=\sum_{k=1}^{p}a_k s[n-k]+e[n],
+\qquad S_{\rm AR}(e^{j\omega})=\frac{\sigma_e^2}{|A(e^{j\omega})|^2}.
+\]
+Scale by $1/f_s$ for two-sided density per Hz. Estimate the autocorrelation and solve the normal equations to obtain $a_k$ and the residual variance. Module 3 derives that solution.
+\par\vspace{6pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|B{3.7cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Estimator}} & \multicolumn{1}{c|}{\textbf{Strength and Model Limitation}} \\ \hline
+Periodogram & Shows visible harmonic lines and notches, with resolution and variance controlled by observation and averaging. \\ \hline
+AR spectrum & Smooth resonant envelope, ideal for formants. Overly high order fits harmonics/noise; all-pole modeling lacks spectral zeros. \\ \hline
+\end{tabularx}
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: predict the spectral shape of an AR(1) and check white-noise PSD}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item \textbf{AR(1) poles:} Let $a_1=0.8$, $\sigma_e^2=1$, so $|A(e^{j\omega})|^2=1.64-1.6\cos\omega$. Thus $S(0)=1/0.2^2=25$ and $S(\pi)=1/1.8^2\approx0.309$ (a $19.1$ dB low-frequency tilt).
+\item \textbf{White-noise PSD units:} White noise of variance $0.04$ has $r[k]=0.04\,\delta[k]$ and flat normalized PSD $0.04$. At $f_s=8000$ Hz, two-sided density is $0.04/8000=5\times10^{-6}\text{ Hz}^{-1}$ (integrates back to $0.04$).
+\end{enumerate}
+\end{tcolorbox}
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 2}\\[3pt]
+  {\small\color{mydark} Speech Signals, Pitch and Spectral Analysis $|$ PE-EC505B}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+Frame energy \& ACF & $E_w=\sum x^2[n]$, $R[k]=\sum_{n=k}^{N-1}x[n]x[n-k]$ \\[2pt]
+Pitch period & $L_0=\arg\max$ (or $\arg\min$ AMDF) for nonzero lag, $F_0=f_s/L_0$ \\[2pt]
+ZCR & $\mathrm{ZCR}=\frac{1}{2N}\sum_n|\operatorname{sgn}(x[n])-\operatorname{sgn}(x[n-1])|$ \\[2pt]
+LTI convolution & $y[n]=(x*h)[n]=\sum_m x[m]h[n-m]$ \\[2pt]
+Periodogram per Hz & $\hat S[k]=|X_w[k]|^2/(f_s\sum_n w^2[n])$ \\[2pt]
+AR($p$) PSD & $S_{\rm AR}(e^{j\omega})=\sigma_e^2/|1-\sum_{k=1}^p a_k e^{-j\omega k}|^2$ \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Short-Time Analysis:} Windowed frame processing capturing slow temporal variations in speech.
+\item \textbf{Biased vs. Unbiased ACF:} Division by $N$ (ensures positive-semidefinite Toeplitz) vs. $N-k$ (high tail variance).
+\item \textbf{AMDF:} Multiplication-free pitch detector summing absolute sample differences across lag $k$.
+\item \textbf{Real Cepstrum:} Inverse DFT of log magnitude spectrum separating slow formant envelope from pitch spike.
+\item \textbf{All-Pole vs. All-Zero:} IIR vocal-tract synthesis filter $1/A(z)$ vs. FIR inverse/pre-emphasis filter $A(z)$.
+\item \textbf{Periodogram:} Magnitude-squared windowed DFT scaled to preserve signal power per Parseval.
+\item \textbf{Spectral Leakage:} Energy spreading into sidelobes caused by finite window truncation.
+\item \textbf{Octave Error:} Pitch detection error locking onto $2L_0$ ($F_0/2$) or $L_0/2$ ($2F_0$) instead of $L_0$.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{Why must lag zero be excluded when searching autocorrelation for pitch period $L_0$?}
+$R[0]$ equals total frame energy and peaks trivially for every frame; pitch corresponds to $R[L_0]$ at nonzero lag.
+\item \Q{How do autocorrelation, AMDF, and cepstrum differ in pitch detection?}
+Autocorrelation peaks at $L_0$; AMDF minimizes $|x[n]-x[n-k]|$ without multiplies; cepstrum isolates pitch spike from formants.
+\item \Q{What causes octave errors, and how are they suppressed?}
+Periodicity repeats at multiples $2L_0, 3L_0$; harmonic checks, frame tracking, and normalization reduce octave jumps.
+\item \Q{Why is biased autocorrelation ($/N$) preferred over unbiased ($/(N-k)$) in LP analysis?}
+Biased ACF guarantees a positive-semidefinite Toeplitz matrix, ensuring stable all-pole LP filters.
+\item \Q{Why apply pre-emphasis ($1-\alpha z^{-1}$) before speech spectral analysis?}
+It boosts high frequencies by $+6$ dB/octave, flattening glottal roll-off so higher formants stand out clearly.
+\item \Q{How do you ensure DFT multiplication implements linear rather than circular convolution?}
+Zero-pad both sequences of lengths $L, M$ to FFT length $K \ge L + M - 1$.
+\item \Q{What causes spectral leakage, and does zero-padding narrow main-lobe resolution?}
+Finite window truncation spreads energy; zero-padding only interpolates bins without improving physical resolution.
+\item \Q{Why is the AR spectrum preferred over a raw periodogram for formant tracking?}
+All-pole AR captures smooth spectral peaks cleanly, whereas a raw periodogram has jagged harmonic lines and high variance.
+\item \Q{Why cannot pure all-pole AR filters represent nasal sounds accurately?}
+Nasal coupling introduces spectral antiresonances (zeros) that require pole--zero ARMA models.
+\item \Q{How does ZCR help distinguish voiced from unvoiced frames?}
+Unvoiced fricatives concentrate energy at high frequencies, giving high ZCR compared with low-frequency voiced vowels.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of Speech Analysis and Spectral Tools}]
+\par\vspace{4pt}\noindent
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Method / Filter}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Exam Takeaway}} \\ \hline
+Biased ACF vs. AMDF & ACF peaks at $L_0$ (guaranteed PSD matrix); AMDF nulls at $L_0$ without multiplies. \\ \hline
+Real Cepstrum & $\mathrm{IDFT}(\log|X|)$ deconvolves excitation peak at quefrency $L_0$ from formant envelope. \\ \hline
+All-Zero vs. All-Pole & All-zero FIR ($1-\alpha z^{-1}$) pre-emphasizes; all-pole IIR ($1/A(z)$) models tract formants. \\ \hline
+Periodogram / Welch & Non-parametric DFT PSD; Welch averages segments to reduce noisy variance. \\ \hline
+AR($p$) Modeling & Parametric all-pole envelope $\sigma_e^2/|A(e^{j\omega})|^2$ tracking resonant peaks cleanly. \\ \hline
+\end{tabularx}
+\endgroup
+\end{tcolorbox}
+\end{document}
