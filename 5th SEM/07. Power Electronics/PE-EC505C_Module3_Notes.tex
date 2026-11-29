@@ -1,0 +1,498 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{PE-EC505C}\;\color{mydark}--- Power Electronics}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 3 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={PE-EC505C --- Module 3 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} PE-EC505C --- Power Electronics}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 3 Exam Notes: DC Choppers and Quadrant Operation}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{DC Choppers and Quadrant Operation}
+\begin{tcolorbox}[defbox,title={DC chopper}]
+A chopper is a switched DC-to-DC converter. It controls average voltage or current using timed conduction intervals. For the quadrant convention here, $v_o$ is positive at the load reference terminal and $i_o$ enters it. Positive $v_oi_o$ means load absorption.
+\end{tcolorbox}
+
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{2.8cm}|>{\centering\arraybackslash}m{2.1cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Chopper Type}} & \multicolumn{1}{c|}{\textbf{Quadrants}} & \multicolumn{1}{c|}{\textbf{Operating Signs, Paths and Switch Realization}} \\ \hline
+Type A (Step-down) & I ($+v_o,+i_o$) & Single switch feeds load ON; freewheeling diode conducts OFF (motoring). \\ \hline
+Type B (Step-up) & II ($+v_o,-i_o$) & Lower switch charges inductor from back-EMF load ON; upper diode regenerates to source OFF. \\ \hline
+Type C (Two-quad.) & I, II ($+v_o,\pm i_o$) & Half-bridge leg ($S_1,D_1,S_2,D_2$) with interlock; permits motoring and regenerative braking. \\ \hline
+Type D (Two-quad.) & I, IV ($\pm v_o,+i_o$) & Two diagonal switches ($S_1,S_4$) feed $+v_o$; two return diodes ($D_2,D_3$) clamp $-V_s$ for $+i_o$. \\ \hline
+Type E (Four-quad.) & I, II, III, IV & Full H-bridge ($S_1\text{–}S_4, D_1\text{–}D_4$) gives bidirectional $v_o$ and $i_o$ into a receptive supply. \\ \hline
+\end{tabularx}\par
+\endgroup
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Chopper type mapped to load voltage and current}]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=0.85cm,font=\small,>=Stealth]
+\fill[hdrteal] (-2.6,0) rectangle (2.6,1.7);
+\fill[hdrpurple] (-2.6,-1.7) rectangle (2.6,0);
+\draw[arrow] (-2.8,0)--(2.85,0) node[right]{$i_o$};
+\draw[arrow] (0,-1.82)--(0,1.97) node[above]{$v_o$};
+\node[align=center] at (1.3,0.83) {I\\Type A};
+\node[align=center] at (-1.3,0.83) {II\\Type B};
+\node at (-1.3,-0.83) {III};
+\node at (1.3,-0.83) {IV};
+\end{tikzpicture}
+\par\smallskip\small Type C covers I and II. Type D covers I and IV. Type E covers all four.
+\end{tcolorbox}
+
+\subsection{Time-ratio control and current-limit control}
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt,parsep=1pt]
+\item \textbf{Time-ratio control (TRC).} Set $D=T_{\rm on}/T_s$. In fixed-frequency PWM, vary $T_{\rm on}$ at constant $T_s$. In variable-frequency control vary $T_s$ with a chosen on-time or off-time law.
+\item \textbf{Current-limit control (CLC).} Command ON at the lower threshold $I_{\rm lo}$ and OFF at $I_{\rm hi}$. Current rises and falls between the limits. Hysteresis avoids continuous switching at one point.
+\item \textbf{Design trade-off.} Fixed frequency simplifies filter and EMI planning. Hysteresis directly limits the current band in the ideal model but its frequency varies with input, load and delays. Verify that the selected ON and OFF states have the required slope signs.
+\end{itemize}
+
+\section{Detailed Type A Chopper Analysis}
+\begin{tcolorbox}[tikzbox,unbreakable,title={Type A buck chopper feeding an RLE load}]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  pics/source/.style={code={
+    \draw (0,-0.7)--(0,-0.33) (0,0.33)--(0,0.7) (0,0) circle (0.33);
+    \node[font=\scriptsize,inner sep=0pt] at (0,0.14) {$+$};
+    \node[font=\scriptsize,inner sep=0pt] at (0,-0.14) {$-$};
+  }},
+  pics/coil/.style={code={
+    \draw (-0.6,0)--(-0.42,0) arc (180:0:0.14) arc (180:0:0.14)
+      arc (180:0:0.14)--(0.6,0);
+  }},
+  pics/diode/.style={code={
+    \draw (-0.53,0)--(-0.19,0) (0.19,0)--(0.53,0) (0.19,-0.21)--(0.19,0.21);
+    \draw[fill=hdrteal] (-0.19,-0.18)--(-0.19,0.18)--(0.19,0)--cycle;
+  }},
+  pics/switch/.style={code={
+    \draw (0,-0.53)--(0,-0.23) (0,0.23)--(0,0.53) (0,-0.23)--(0.23,0.16);
+    \fill (0,-0.23) circle (1.1pt) (0,0.23) circle (1.1pt);
+  }},
+  pics/resistor/.style={code={
+    \draw (0,-0.56)--(0,-0.33)--(0.13,-0.25)--(-0.13,-0.15)
+       --(0.13,-0.05)--(-0.13,0.05)--(0.13,0.15)--(-0.13,0.25)
+       --(0,0.33)--(0,0.56);
+  }},
+  pics/capacitor/.style={code={
+    \draw (0,-0.54)--(0,-0.075) (0,0.075)--(0,0.54);
+    \draw (-0.22,-0.075)--(0.22,-0.075) (-0.22,0.075)--(0.22,0.075);
+  }}]
+\pic at (0,1.4) {source};
+\pic[rotate=-90] at (1.05,2.8) {switch};
+\pic[rotate=90] at (2.2,1.4) {diode};
+\pic at (3.48,2.8) {coil};
+\pic[rotate=90] at (5.08,2.8) {resistor};
+\pic at (6.2,1.4) {source};
+\draw (0,2.1)--(0,2.8)--(0.52,2.8) (1.58,2.8)--(2.88,2.8)
+   (4.08,2.8)--(4.52,2.8) (5.64,2.8)--(6.2,2.8)--(6.2,2.1);
+\draw (6.2,0.7)--(6.2,0)--(0,0)--(0,0.7)
+ (2.2,2.8)--(2.2,1.93) (2.2,0.87)--(2.2,0);
+\fill (2.2,2.8) circle (1.35pt) (2.2,0) circle (1.35pt);
+\node[left] at (-0.39,1.4) {$V_s$};
+\node[above] at (1.05,2.87) {$S$};
+\node[right] at (2.45,1.4) {$D_f$};
+\node[above] at (3.48,3) {$L$};
+\node[above] at (5.08,3) {$R$};
+\node[right] at (6.58,1.4) {$E$};
+\draw[arrow] (4.3,3.54)--(5.52,3.54) node[above] {$i_o$};
+\end{tikzpicture}
+\par\smallskip\small The output voltage $v_o$ is the switch node relative to the return. The diode continues positive load current when the switch opens.
+\end{tcolorbox}
+
+For continuous conduction and ideal devices, $v_o=V_s$ for $DT_s$ and $v_o=0$ for $(1-D)T_s$. Therefore
+\begin{align*}
+ V_o&=D V_s,& V_{o,\rm rms}&=V_s\sqrt D,& RI_{\rm avg}+E&=DV_s,\\
+ L\frac{di}{dt}&=V_s-E-Ri \quad\text{(ON)},&
+ L\frac{di}{dt}&=-E-Ri \quad\text{(OFF)}.
+\end{align*}
+Let $\tau=L/R$, $A=e^{-DT_s/\tau}$, $B=e^{-(1-D)T_s/\tau}$, $I_+=(V_s-E)/R$ and $I_-=-E/R$. Periodicity of the two exponential segments gives
+\begin{align*}
+ I_{\max}&=AI_{\min}+(1-A)I_+,\\
+ I_{\min}&=BI_{\max}+(1-B)I_-,\\
+ I_{\min}&=\frac{B(1-A)I_++(1-B)I_-}{1-AB}.
+\end{align*}
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Check CCM.} A negative result for $I_{\min}$ invalidates CCM.
+\item \textbf{Discontinuous interval.} In discontinuous conduction the diode turns off at zero and there is an added zero-current interval. A real $RLE$ load then maintains its open-circuit back EMF.
+\item \textbf{Small-ripple estimate.} During CCM with small ripple, approximate $Ri+E$ by $V_o$:
+\end{itemize}
+\[
+ \Delta i_{\rm pp}\approx\frac{(V_s-V_o)DT_s}{L}
+                     =\frac{V_sD(1-D)}{L f_s}.
+\]
+In a regulated LC buck this is the ideal steady CCM ripple. With load current $I_o$, its CCM boundary is $I_o=\Delta i_{\rm pp}/2$ for triangular ripple.
+\begin{tcolorbox}[examplebox,title={Worked problem: calculate Type A current extrema}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt,parsep=1pt]
+\item \textbf{Compute the average.} For $V_s=80$ V, $D=0.6$, $R=4\,\Omega$, $E=24$ V, $L=8$ mH and $f_s=1$ kHz, $V_o=48$ V and $I_{\rm avg}=6$ A.
+\item \textbf{Use the two intervals.} $\tau=2$ ms, $A=e^{-0.3}$ and $B=e^{-0.2}$. With $I_+=14$ A and $I_-=-6$ A, $I_{\min}\approx4.79$ A and $I_{\max}\approx7.17$ A.
+\item \textbf{Compare ripple.} The small-ripple formula gives $2.4$ A peak to peak. Both current extrema are positive, supporting the CCM assumption.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: predict hysteretic switching frequency}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt,parsep=1pt]
+\item \textbf{Set local slopes.} For an ideal $48$ V buck feeding a nearly constant $12$ V load at the switch filter output, and $L=150\,\mu$H, slopes are $36/L$ ON and $-12/L$ OFF.
+\item \textbf{Cross one band.} With $I_{\rm hi}-I_{\rm lo}=1$ A, $T_{\rm on}=4.17\,\mu$s and $T_{\rm off}=12.5\,\mu$s.
+\item \textbf{Calculate frequency.} $f_s\approx60$ kHz. The ideal duration ratio gives $D=0.25$. Delay and changing output voltage alter the actual crossings.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Step-Up Chopper and Multi-Phase Operation}
+\begin{tcolorbox}[tikzbox,unbreakable,title={Ideal boost circuit and energy paths}]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  pics/source/.style={code={
+    \draw (0,-0.7)--(0,-0.33) (0,0.33)--(0,0.7) (0,0) circle (0.33);
+    \node[font=\scriptsize,inner sep=0pt] at (0,0.14) {$+$};
+    \node[font=\scriptsize,inner sep=0pt] at (0,-0.14) {$-$};
+  }},
+  pics/coil/.style={code={
+    \draw (-0.6,0)--(-0.42,0) arc (180:0:0.14) arc (180:0:0.14)
+      arc (180:0:0.14)--(0.6,0);
+  }},
+  pics/diode/.style={code={
+    \draw (-0.53,0)--(-0.19,0) (0.19,0)--(0.53,0) (0.19,-0.21)--(0.19,0.21);
+    \draw[fill=hdrteal] (-0.19,-0.18)--(-0.19,0.18)--(0.19,0)--cycle;
+  }},
+  pics/switch/.style={code={
+    \draw (0,-0.53)--(0,-0.23) (0,0.23)--(0,0.53) (0,-0.23)--(0.23,0.16);
+    \fill (0,-0.23) circle (1.1pt) (0,0.23) circle (1.1pt);
+  }},
+  pics/resistor/.style={code={
+    \draw (0,-0.56)--(0,-0.33)--(0.13,-0.25)--(-0.13,-0.15)
+       --(0.13,-0.05)--(-0.13,0.05)--(0.13,0.15)--(-0.13,0.25)
+       --(0,0.33)--(0,0.56);
+  }},
+  pics/capacitor/.style={code={
+    \draw (0,-0.54)--(0,-0.075) (0,0.075)--(0,0.54);
+    \draw (-0.22,-0.075)--(0.22,-0.075) (-0.22,0.075)--(0.22,0.075);
+  }}]
+\pic at (0,1.35) {source};
+\pic at (1.32,2.7) {coil};
+\pic at (2.65,1.1) {switch};
+\pic at (3.84,2.7) {diode};
+\pic at (5.02,1.35) {capacitor};
+\pic at (6.3,1.35) {resistor};
+\draw (0,2.05)--(0,2.7)--(0.72,2.7) (1.92,2.7)--(3.31,2.7) (4.37,2.7)--(6.3,2.7);
+\draw (0,0.65)--(0,0)--(6.3,0) (2.65,2.7)--(2.65,1.63) (2.65,0.57)--(2.65,0);
+\draw (5.02,2.7)--(5.02,1.89) (5.02,0.81)--(5.02,0)
+ (6.3,2.7)--(6.3,1.91) (6.3,0.79)--(6.3,0);
+\foreach \x in {2.65,5.02}{\fill (\x,2.7) circle (1.35pt) (\x,0) circle (1.35pt);}
+\node[left] at (-0.39,1.35) {$V_{\rm in}$};
+\node[above] at (1.32,2.9) {$L$};
+\node[left] at (2.48,1.1) {$S$};
+\node[above] at (3.84,2.95) {$D_b$};
+\node[right] at (5.29,1.35) {$C_o$};
+\node[right] at (6.47,1.35) {$R$};
+\end{tikzpicture}
+\par\smallskip\small ON charges the inductor and the output capacitor supplies the load. OFF routes inductor and source energy through the diode.
+\end{tcolorbox}
+
+With CCM, the inductor has $V_{\rm in}$ across it when ON and $V_{\rm in}-V_o$ when OFF. Volt-second balance gives
+\begin{align*}
+ 0&=D V_{\rm in}+(1-D)(V_{\rm in}-V_o),\\
+ V_o&=\frac{V_{\rm in}}{1-D},\qquad
+ I_o=(1-D)I_{L,\rm avg}.
+\end{align*}
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Average current.} The current relation follows from capacitor-charge balance.
+\item \textbf{Blocking stress.} Switch and diode blocking stress ideally reaches $V_o$ in their respective blocking intervals.
+\item \textbf{Ripple and droop.} Inductor ripple is $\Delta i_L=V_{\rm in}D/(Lf_s)$. Neglecting capacitor ESR, output droop during ON is approximately $I_oD/(C_of_s)$.
+\item \textbf{Practical gain limit.} Limits on current, duty, recovery and loss prevent the ideal gain from diverging in a practical converter.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: size an ideal boost stage at an operating point}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt,parsep=1pt]
+\item \textbf{Set the duty ratio.} Boost $24$ V to $60$ V with $D=1-24/60=0.6$.
+\item \textbf{Estimate ripple.} With $L=150\,\mu$H and $f_s=80$ kHz, $\Delta i_L=1.2$ A peak to peak. At $I_o=1.6$ A, $I_{L,\rm avg}=4$ A and $I_{L,\rm pk}\approx4.6$ A.
+\item \textbf{Estimate droop.} For $C_o=100\,\mu$F, ideal capacitor droop is $0.12$ V. Include ESR, transients and switch/diode overshoot in selection.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Interleaved parallel choppers}
+\begin{tcolorbox}[defbox,title={Multiphase chopper}]
+Several converter phases drive a common output with staggered switching clocks. With $N$ identical phases, ideal spacing is $360^\circ/N$ and mean current per phase is $I_o/N$. Ripple cancellation depends on duty ratio and matching.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Phase timing.} For two identical buck phases with $180^\circ$ staggering and $D<1/2$, there is one phase ON at a time.
+\item \textbf{Current slopes.} When one phase is ON, the sum-current slope is $(V_s-2V_o)/L$. Both are OFF between pulses, giving $-2V_o/L$.
+\end{itemize}
+Thus
+\[
+ \Delta i_{\rm sum,pp}=\frac{V_sD(1-2D)}{Lf_s},\qquad 0<D\le\tfrac12 .
+\]
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Overlapping ON intervals.} For $D\ge1/2$, the overlap interval with both ON lasts $(D-\tfrac12)T_s$ per half-period, with slope $2(V_s-V_o)/L$.
+\item \textbf{Ripple amplitude.} This gives $\Delta i_{\rm sum,pp}=V_s(1-D)(2D-1)/(Lf_s)$.
+\item \textbf{Ripple frequency.} The ripple repeats at $2f_s$ under ideal matching.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: compare interleaved and per-phase ripple}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt,parsep=1pt]
+\item \textbf{Find phase ripple.} At $48$ V to $12$ V, $D=0.25$. With $L=100\,\mu$H and $f_s=100$ kHz, each phase has $0.90$ A peak-to-peak ripple.
+\item \textbf{Find summed ripple.} $48(0.25)(0.5)/(100\,\mu\mathrm H\cdot100\,\mathrm{kHz})=0.60$ A at $200$ kHz.
+\item \textbf{Interpret.} The average load current is shared. Ripple cancellation reduces capacitor stress, but mismatch and light-load phase shedding change the ideal result.
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\newpage
+\begin{center}
+{\large\bfseries\color{myred} Quick Revision --- Module 3}\\[3pt]
+{\small\color{mydark} DC Choppers and Quadrant Operation $|$ PE-EC505C}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{B{4.8cm}Y}
+Duty ratio & $D = T_{\rm on}/T_s = f_s T_{\rm on}$ \\[2pt]
+Type A (Buck) CCM output & $V_o = D V_s$, \; $V_{o,\rm rms} = V_s\sqrt{D}$, \; $R I_{\rm avg} + E = D V_s$ \\[2pt]
+Type A ripple \& extrema & $\Delta i_{\rm pp} \approx \frac{V_s D(1-D)}{L f_s}$; \; $I_{\min} = \frac{B(1-A)I_+ + (1-B)I_-}{1-AB}$ \\[2pt]
+Step-up (Boost) CCM & $\frac{V_o}{V_{\rm in}} = \frac{1}{1-D}$, \; $I_o = (1-D)I_{L,\rm avg}$, \; $\Delta i_L = \frac{V_{\rm in} D}{L f_s}$ \\[2pt]
+Hysteretic CLC frequency & $f_s = \frac{1}{\Delta I/|m_{\rm on}| + \Delta I/|m_{\rm off}|}$ for band $\Delta I = I_{\rm hi}-I_{\rm lo}$ \\[2pt]
+2-phase interleaved ripple & $\Delta i_{\rm sum,pp} = \frac{V_s D(1-2D)}{L f_s}$ ($D\le 0.5$) at $2 f_s$ \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{DC Chopper:} High-efficiency switched DC-to-DC converter regulating average voltage or current.
+\item \textbf{TRC (Time-Ratio Control):} Varying duty ratio $D$ via constant-$T_s$ PWM or variable-frequency control.
+\item \textbf{CLC (Current-Limit Control):} Bang-bang hysteresis switching between fixed current bounds $I_{\rm lo}$ and $I_{\rm hi}$.
+\item \textbf{Step-Up (Boost) Chopper:} Stores magnetic energy during switch ON and delivers $V_o > V_{\rm in}$ during OFF.
+\item \textbf{Multiphase Chopper:} Parallel converter legs driven $360^\circ/N$ out of phase to share current and cancel ripple.
+\item \textbf{Type E Chopper:} Four-switch H-bridge supporting all four quadrants ($+v_o/-v_o$, $+i_o/-i_o$).
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=*,itemsep=2pt,topsep=2pt,parsep=0pt]
+\item \Q{Which quadrant does a Type B chopper operate in?} Quadrant II ($v_o \ge 0$, $i_o \le 0$), returning power from an active load/motor back to the source.
+\item \Q{Which chopper allows positive current with both $+v_o$ and $-v_o$?} Type D (Quadrants I and IV) using two switches and two return diodes.
+\item \Q{Which chopper gives full four-quadrant drive control?} Type E, implemented with a four-switch H-bridge.
+\item \Q{What is the average output voltage of a Type A chopper in CCM?} $V_o = D V_s$ for ideal switches, independent of load resistance.
+\item \Q{How do you detect discontinuous conduction (DCM) from the CCM equation?} Computing $I_{\min} < 0$ indicates current reaches zero during OFF, violating CCM.
+\item \Q{When does the freewheeling diode conduct in a Type A chopper?} Whenever the main switch is OFF while positive inductor current flows.
+\item \Q{Why can a step-up chopper produce $V_o > V_{\rm in}$?} During switch OFF, stored inductor voltage adds in series with $V_{\rm in}$ forward-biasing $D_b$.
+\item \Q{Why does hysteretic (CLC) switching frequency change with operating point?} Current rise/fall slopes $(V_s-V_o)/L$ and $-V_o/L$ change with duty and load.
+\item \Q{What phase shift is used in an $N$-phase interleaved chopper?} $360^\circ/N$, doubling (or multiplying by $N$) the effective ripple frequency.
+\item \Q{What happens to regenerative energy if the DC source is an uncontrolled diode bridge?} DC link voltage rises dangerously unless a braking resistor or receptive supply absorbs energy.
+\item \Q{Why does $N$-phase interleaving reduce input/output capacitor stress?} Staggered phase currents partially cancel ripple amplitude while multiplying effective ripple frequency to $N f_s$.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Comparison of Chopper Control Strategies:}
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.5cm}|>{\centering\arraybackslash}m{2.8cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Control Method}} & \multicolumn{1}{c|}{\textbf{Frequency Behavior}} & \multicolumn{1}{c|}{\textbf{Characteristics and Filter Impact}} \\ \hline
+TRC (Constant-$f_s$ PWM) & Fixed $f_s$, variable $T_{\rm on}$ & Simple EMI/LC filter design; requires an external current-limit loop for overload protection. \\ \hline
+TRC (Variable-$f_s$) & Varies $T_s$ at fixed $T_{\rm on}$ or $T_{\rm off}$ & Wide switching-frequency swing complicates output filtering at light or heavy load. \\ \hline
+CLC (Hysteretic) & Variable $f_s$ set by $\Delta I$ band & Inherent cycle-by-cycle current limiting and fast transient response; variable ripple spectrum. \\ \hline
+\end{tabularx}\par
+\endgroup
+
+\begin{tcolorbox}[tikzbox,title={Summary Comparison: Chopper Quadrant Classification}]
+\par\vspace{2pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\linewidth}{|B{3.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Chopper Type}} & \multicolumn{1}{c|}{\textbf{Key Exam Takeaway}} \\ \hline
+Type A / Type B & Single-quadrant step-down motoring (I) vs. step-up regenerative braking (II). \\ \hline
+Type C / Type D & Two-quadrant choppers: I+II ($\pm i_o, +v_o$) vs. I+IV ($+i_o, \pm v_o$). \\ \hline
+Type E & Full H-bridge covering Quadrants I--IV (forward/reverse motoring and braking). \\ \hline
+TRC / CLC & Time-ratio (fixed/variable $f_s$ duty) vs. hysteretic current-band regulation. \\ \hline
+\end{tabularx}\par
+\endgroup
+\end{tcolorbox}
+\end{document}

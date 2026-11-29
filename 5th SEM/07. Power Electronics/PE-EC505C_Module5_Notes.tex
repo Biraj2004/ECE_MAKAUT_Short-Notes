@@ -1,0 +1,516 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{PE-EC505C}\;\color{mydark}--- Power Electronics}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 5 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={PE-EC505C --- Module 5 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} PE-EC505C --- Power Electronics}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 5 Exam Notes: Switching Power Supplies and Resonant Converters}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Switching Power Supplies and Resonant Converters}
+\begin{tcolorbox}[defbox,title={Switched-mode power supply (SMPS)}]
+An SMPS regulates energy transfer by switching devices and storing energy in inductors and capacitors. Transformers can provide galvanic isolation and voltage scaling. The control loop adjusts switching to hold the desired output as input and load change.
+\end{tcolorbox}
+
+\subsection{Flyback converter: energy storage and delivery}
+\begin{tcolorbox}[defbox,title={Flyback transformer}]
+The flyback magnetic component is a coupled inductor, usually gapped to store energy. The primary carries current while the switch is ON. When the switch opens, the winding polarities reverse and the secondary rectifier transfers stored energy to the output.
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Flyback primary and rectified secondary}]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,y=0.81cm,
+  pics/source/.style={code={
+    \draw (0,-0.7)--(0,-0.33) (0,0.33)--(0,0.7) (0,0) circle (0.33);
+    \node[font=\scriptsize,inner sep=0pt] at (0,0.14) {$+$};
+    \node[font=\scriptsize,inner sep=0pt] at (0,-0.14) {$-$};
+  }},
+  pics/coil/.style={code={
+    \draw (-0.6,0)--(-0.42,0) arc (180:0:0.14) arc (180:0:0.14)
+      arc (180:0:0.14)--(0.6,0);
+  }},
+  pics/diode/.style={code={
+    \draw (-0.53,0)--(-0.19,0) (0.19,0)--(0.53,0) (0.19,-0.21)--(0.19,0.21);
+    \draw[fill=hdrteal] (-0.19,-0.18)--(-0.19,0.18)--(0.19,0)--cycle;
+  }},
+  pics/switch/.style={code={
+    \draw (0,-0.53)--(0,-0.23) (0,0.23)--(0,0.53) (0,-0.23)--(0.23,0.16);
+    \fill (0,-0.23) circle (1.1pt) (0,0.23) circle (1.1pt);
+  }},
+  pics/resistor/.style={code={
+    \draw (0,-0.56)--(0,-0.33)--(0.13,-0.25)--(-0.13,-0.15)
+       --(0.13,-0.05)--(-0.13,0.05)--(0.13,0.15)--(-0.13,0.25)
+       --(0,0.33)--(0,0.56);
+  }},
+  pics/capacitor/.style={code={
+    \draw (0,-0.54)--(0,-0.075) (0,0.075)--(0,0.54);
+    \draw (-0.22,-0.075)--(0.22,-0.075) (-0.22,0.075)--(0.22,0.075);
+  }}]
+\pic at (0,1.4) {source};
+\pic[rotate=-90] at (2.23,2.52) {coil};
+\pic[rotate=90] at (3.75,2.52) {coil};
+\pic at (2.23,0.78) {switch};
+\pic at (4.95,3.35) {diode};
+\pic at (6.05,1.5) {capacitor};
+\pic at (7.38,1.5) {resistor};
+\draw (0,2.1)--(0,3.35)--(2.23,3.35)--(2.23,3.12)
+ (2.23,1.92)--(2.23,1.31) (2.23,0.25)--(2.23,0)--(0,0)--(0,0.7);
+\draw (3.75,3.12)--(3.75,3.35)--(4.42,3.35) (5.48,3.35)--(7.38,3.35);
+\draw (3.75,1.92)--(3.75,0)--(7.38,0);
+\draw (6.05,3.35)--(6.05,2.04) (6.05,0.96)--(6.05,0)
+ (7.38,3.35)--(7.38,2.06) (7.38,0.94)--(7.38,0);
+\draw[thick,gray] (2.9,1.89)--(2.9,3.14) (3.07,1.89)--(3.07,3.14);
+\fill (2.05,3.1) circle (1.35pt) (3.93,1.94) circle (1.35pt)
+ (6.05,3.35) circle (1.35pt) (6.05,0) circle (1.35pt);
+\node[left] at (-0.42,1.4) {$V_{\rm in}$};
+\node[left] at (1.94,2.52) {$N_p$};
+\node[right] at (4.05,2.52) {$N_s$};
+\node[left] at (2.07,0.77) {$S$};
+\node[above] at (4.95,3.57) {$D_s$};
+\node[right] at (6.33,1.5) {$C_o$};
+\node[right] at (7.53,1.5) {$R$};
+\end{tikzpicture}
+\par\smallskip\small Dots are at opposite ends relative to the two top rails. The secondary diode blocks while the primary switch is ON.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Define the quantities.} Let $n=N_s/N_p$, $L_m$ be the primary-referred magnetizing inductance, and $D$ the primary switch duty ratio.
+\item \textbf{Write the interval voltages.} In continuous conduction (CCM), the primary-referred inductor voltage is $V_{\rm in}$ during ON and $-V_o/n$ during OFF.
+\end{itemize}
+Volt-second balance gives
+\begin{align*}
+ DV_{\rm in}-(1-D)V_o/n&=0,\\
+ V_o&=nV_{\rm in}\frac{D}{1-D},\qquad
+ \Delta i_m=\frac{V_{\rm in}D}{L_m f_s}.
+\end{align*}
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Switch blocking.} The ideal OFF-state switch voltage is $V_{\rm in}+V_o/n$. Leakage energy and ringing add spike stress.
+\item \textbf{Diode blocking.} The secondary diode ideally blocks about $V_o+nV_{\rm in}$ during ON.
+\item \textbf{Selection checks.} Include worst-case input, turn-off clamp, output variation and recovery when selecting ratings.
+\end{itemize}
+\subsection{Discontinuous flyback and regulation}
+In discontinuous conduction (DCM), $i_m$ starts each cycle at zero and fully resets before the next cycle. Define $D_2$ as the portion of the cycle during which the secondary delivers energy. Then
+\begin{align*}
+ I_{\rm pk}&=\frac{V_{\rm in}D}{L_m f_s},&
+ D_2&=\frac{nV_{\rm in}D}{V_o},\\
+ P_o&=\tfrac12 L_m I_{\rm pk}^2 f_s,&
+ V_o&=V_{\rm in}D\sqrt{\frac{R}{2L_mf_s}}
+                 \quad\text{(ideal resistive DCM load)}.
+\end{align*}
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Check the mode.} Check $D+D_2<1$. Operation at the boundary has $D+D_2=1$.
+\item \textbf{Use the DCM formula.} The DCM formula uses complete energy delivery with ideal components and does not replace the CCM conversion ratio.
+\item \textbf{Regulation and filtering.} Real control adjusts duty and sometimes frequency. The output capacitor supplies the load during the primary ON interval, so capacitor RMS current, ESR and ripple matter.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: design an ideal CCM flyback operating point}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Find duty.} For $V_{\rm in}=48$ V, $V_o=12$ V and $n=0.5$, $D=V_o/(V_o+nV_{\rm in})=1/3$.
+\item \textbf{Check switch and diode nominal blocking.} The switch sees $48+12/0.5=72$ V before spikes. The diode reverse magnitude is about $12+0.5(48)=36$ V.
+\item \textbf{Check ripple and CCM.} $L_m=200\,\mu$H at $80$ kHz gives $\Delta i_m=1$ A. At $I_o=2$ A, the ideal average over the magnetizing-current waveform is $nI_o/(1-D)=1.5$ A; minimum is $1$ A.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Forward Converter and Core Reset}
+\begin{tcolorbox}[defbox,title={Forward converter}]
+A forward converter transfers load energy through the transformer while its primary switch is ON. A secondary output inductor carries current through a freewheel diode during OFF. The transformer must reset its flux each cycle.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{ON interval.} The secondary rectifier conducts and applies approximately $nV_{\rm in}$ to the output filter input. The inductor gains energy if $nV_{\rm in}>V_o$.
+\item \textbf{OFF interval.} The forward rectifier blocks. The output inductor freewheels and the transformer magnetizing current is reset through a tertiary winding, two-switch reset path or clamp.
+\item \textbf{Tertiary reset.} For reset ratio $n_r=N_r/N_p$ and reset diode clamped to the input, the primary reverse voltage is $-V_{\rm in}/n_r$. Reset takes $n_rDT_s$ for ideal volt-second balance. Thus $D(1+n_r)\le1$ and switch blocking can reach $V_{\rm in}(1+1/n_r)$.
+\end{itemize}
+
+\[
+ D(nV_{\rm in}-V_o)+(1-D)(-V_o)=0,\qquad V_o=nD V_{\rm in}
+ \quad\text{(ideal CCM output inductor)}.
+\]
+Core flux swing during primary ON is approximately $\Delta B=V_{\rm in}DT_s/(N_p A_e)$, where $A_e$ is effective core area. A reset winding serves magnetizing energy and flux balance. The output inductor serves load-current continuity.
+\begin{tcolorbox}[examplebox,title={Worked problem: choose forward duty and verify reset}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Find duty.} Find $D$ for $V_{\rm in}=60$ V, $n=0.6$ and a $12$ V output. $D=12/(0.6\cdot60)=1/3$.
+\item \textbf{Allow reset.} For $n_r=1$, ideal reset occupies another one-third of the period. The theoretical duty limit is one-half and the switch blocks about $120$ V before overshoot.
+\item \textbf{Check output ripple.} With $L_o=80\,\mu$H at $100$ kHz, $\Delta i_o\approx(36-12)(1/3)/(80\,\mu\mathrm H\cdot100\,\mathrm{kHz})=1$ A.
+\end{enumerate}
+\end{tcolorbox}
+
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Feature}} & \multicolumn{1}{c|}{\textbf{Flyback Compared with Forward Converter}} \\ \hline
+Power transfer & Flyback delivers energy during OFF; forward delivers power through transformer during ON. \\ \hline
+Main energy storage & Flyback stores energy in a gapped coupled inductor; forward smooths load current via $L_o$. \\ \hline
+Core reset & Flyback secondary naturally resets core; forward requires an explicit reset winding, RCD clamp, or two-switch path. \\ \hline
+Ideal CCM gain & Flyback $nD/(1-D)$ (isolating buck-boost); forward $nD$ (isolating buck). \\ \hline
+\end{tabularx}\par
+\endgroup
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Forward secondary: rectifier and freewheel paths}]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node[block,text width=2.15cm] (sec) at (0,0) {Transformer\\secondary};
+\node[block,text width=1.65cm] (on) at (2.65,0.8) {Forward\\rectifier};
+\node[block,text width=1.85cm,fill=hdrpurple,draw=mypurple] (off) at (2.65,-0.85) {Freewheel\\diode};
+\node[block,text width=1.6cm] (l) at (5.5,0) {Output\\inductor};
+\node[block,text width=1.35cm] (r) at (8.2,0) {$C_o$ and\\load};
+\draw[arrow] (sec.east) |- (on.west);
+\draw[arrow] (on.east) -| ([xshift=-5mm]l.west) -- (l.west);
+\draw[arrow] (off.east) -| ([xshift=-5mm]l.west);
+\draw[arrow] (l.east)--(r.west);
+\draw[arrow] (0.6,-0.85) node[left,font=\scriptsize] {Return} -- (off.west);
+\node[above,font=\scriptsize] at (2.65,1.32) {Switch ON};
+\node[below,font=\scriptsize] at (2.65,-1.36) {Switch OFF};
+\end{tikzpicture}
+\par\smallskip\small The paths join at the filter input. Transformer reset is on the primary side and is separate from secondary freewheeling.
+\end{tcolorbox}
+
+\section{Resonant Converters: Need, Soft Switching and SOAR}
+\begin{tcolorbox}[defbox,title={Need for resonant converters and soft switching}]
+Compact SMPS designs raise $f_s$ to shrink inductors and transformers, which scales up hard-switching losses $f_s(E_{\rm on}+E_{\rm off})$, EMI, and $dv/dt$ stresses. Soft switching shapes $v$ or $i$ with an $LC$ tank so transitions occur near zero device voltage (ZVS) or zero current (ZCS).
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Hard switching.} Transitions cross high-$v$/high-$i$ regions causing $\int v(t)i(t)\,dt$ overlap loss, diode recovery spikes, $C_{\rm oss}$ discharge loss, and high $dv/dt$/$di/dt$ EMI.
+\item \textbf{ZVS.} Inductive tank current discharges $C_{\rm oss}$ and turns on the body diode prior to gate drive (eliminates capacitive turn-on loss; light load can lose ZVS).
+\item \textbf{ZCS.} Resonant current reaches zero at commutation (eliminates diode reverse-recovery and IGBT turn-off tail losses; check peak voltage stress).
+\item \textbf{Switching trajectory and SOAR.} Safe Operating Area/Range (FBSOA/RBSOA) bounds allowable $v\text{–}i$ switching loci against second breakdown and thermal limits; soft switching pulls the trajectory safely along the axes.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,unbreakable,title={Qualitative turn-on trajectories in the voltage--current plane}]
+\centering
+\begin{tikzpicture}[x=1.4cm,y=0.78cm,font=\small,>=Stealth]
+\draw[arrow] (0,0)--(5.45,0) node[right] {$v_Q$};
+\draw[arrow] (0,0)--(0,3.38) node[above] {$i_Q$};
+\coordinate (off) at (4.55,0.18);
+\coordinate (on) at (0.43,2.18);
+\draw[myred,thick,-Stealth] (off) .. controls (4.5,1.6) and (3.1,2.18) .. (on);
+\draw[myteal,thick,-Stealth] (off)--(0.26,0.18)--(on);
+\node[right,font=\scriptsize] at (4.32,0.42) {Off state};
+\node[right,font=\scriptsize] at (0.49,2.26) {On state};
+\node[myred] at (3.08,2.64) {Hard turn-on};
+\node[myteal] at (1.68,0.59) {ZVS turn-on};
+\end{tikzpicture}
+\par\smallskip\small Actual loci must be compared with the device SOAR at the duration, junction temperature and operating condition of interest.
+\end{tcolorbox}
+
+\section{Series-Loaded Resonant Half-Bridge DC--DC Converter}
+\begin{tcolorbox}[tikzbox,unbreakable,title={Half-bridge drive and series-loaded resonant tank}]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node[block,text width=2.05cm] (a) at (0,0) {Half bridge\\$\pm V_{\rm in}/2$};
+\node[block,text width=1.8cm] (b) at (3.0,0) {Series tank\\$L_r,C_r$};
+\node[block,text width=2.17cm] (c) at (5.95,0) {Transformer\\and rectifier};
+\node[block,text width=1.5cm] (d) at (8.7,0) {DC filter\\and load};
+\draw[arrow] (a)--(b);
+\draw[arrow] (b)--(c);
+\draw[arrow] (c)--(d);
+\end{tikzpicture}
+\par\smallskip\small For first-harmonic analysis, replace rectifier and DC load by an equivalent AC resistance referred to the tank side.
+\end{tcolorbox}
+
+In the first-harmonic approximation (FHA), the link fundamental is $V_{g1,\rm rms}=\sqrt2 V_{\rm in}/\pi$ for symmetrical half-bridge drive. At angular frequency $\omega_s$,
+\begin{align*}
+ f_r&=\frac{1}{2\pi\sqrt{L_rC_r}},&
+ Z(\omega_s)&=R_{\rm ac}+j\!\left(\omega_s L_r-\frac{1}{\omega_s C_r}\right),\\
+ I_{1,\rm rms}&=\frac{V_{g1,\rm rms}}{|Z|},&
+ |M_{\rm tank}|&=\frac{R_{\rm ac}}{|Z|}.
+\end{align*}
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Set the model.} For sinusoidal tank current, an ideal full-wave secondary rectifier and stiff DC capacitor, let $n=N_s/N_p$ and $R_L=V_o/I_o$.
+\item \textbf{Relate current to DC output.} Mean rectified current is $I_o=2I_{p,\rm pk}/(\pi n)$.
+\item \textbf{Find the reflected voltage.} The primary-referred rectifier clamp is a square voltage of magnitude $V_o/n$, with fundamental RMS $2\sqrt2 V_o/(\pi n)$.
+\end{itemize}
+Dividing this fundamental voltage by primary RMS current yields
+\[
+ R_{\rm ac}=\frac{8R_L}{\pi^2n^2},\qquad
+ V_o\approx\frac{nV_{\rm in}}{2}|M_{\rm tank}|.
+\]
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Below resonance ($f_s < f_r$).} Tank is capacitive; leading current gives ZCS turn-off (discontinuous/resonant current pulses), with higher turn-on loss.
+\item \textbf{At resonance ($f_s = f_r$).} Reactances cancel ($\omega_s L_r = 1/(\omega_s C_r)$) yielding unity tank gain $|M_{\rm tank}|=1$ and maximum power transfer.
+\item \textbf{Above resonance ($f_s > f_r$).} Tank is inductive; lagging current enables ZVS turn-on when commutation energy and dead time suffice.
+\item \textbf{Frequency control.} Varying $f_s$ shifts $|Z|$ and voltage gain; FHA loses accuracy under heavy harmonic distortion or DCM operation.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: estimate half-bridge tank response off resonance}]
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Find resonance.} For $L_r=40\,\mu$H and $C_r=100$ nF, $f_r\approx79.6$ kHz.
+\item \textbf{Evaluate impedance.} At $f_s=100$ kHz, net reactance is $25.13-15.92=9.21\,\Omega$. With $R_{\rm ac}=12\,\Omega$, $|Z|\approx15.13\,\Omega$ and $|M|\approx0.793$.
+\item \textbf{Predict output.} Tank is inductive; for $n=0.5$ and $V_{\rm in}=100$ V, $V_o\approx19.8$ V in FHA.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked check: charge available for a ZVS transition}]
+\begin{enumerate}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Charge needed.} Suppose switch-node capacitance requires $Q_{\rm tr}=100$ nC to swing rail-to-rail.
+\item \textbf{Full-current transition.} With $|i_r|=1.5$ A, transition takes $t_{\rm tr}=Q_{\rm tr}/|i_r|\approx67$ ns ($< 100$ ns dead time, achieving ZVS).
+\item \textbf{Light-load transition.} At light load ($|i_r|=0.4$ A), $t_{\rm tr}\approx250$ ns exceeds dead time, so ZVS is lost despite an inductive tank.
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item \textbf{Light-load regulation.} Series-loaded resonant converters require large switching-frequency increases to hold low output voltage at light load.
+\item \textbf{Component stress.} Tank peak voltage across $C_r$ and peak current in $L_r$ can exceed DC link/load values at high quality factor $Q_L = \sqrt{L_r/C_r}/R_{\rm ac}$.
+\end{itemize}
+
+\newpage
+\begin{center}
+{\large\bfseries\color{myred} Quick Revision --- Module 5}\\[3pt]
+{\small\color{mydark} Switching Power Supplies and Resonant Converters $|$ PE-EC505C}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{B{4.8cm}Y}
+CCM Flyback conversion & $\frac{V_o}{V_{\rm in}} = n\frac{D}{1-D}$, \; $\Delta i_m = \frac{V_{\rm in}D}{L_m f_s}$, \; $V_{\rm sw,off} = V_{\rm in}+\frac{V_o}{n}$ \\[2pt]
+DCM Flyback power & $P_o = \frac12 L_m I_{\rm pk}^2 f_s$, \; $V_o = V_{\rm in}D\sqrt{\frac{R}{2L_m f_s}}$ ($D+D_2 < 1$) \\[2pt]
+CCM Forward conversion & $\frac{V_o}{V_{\rm in}} = n D$, \; $D(1+n_r)\le 1$, \; $V_{\rm sw,off} = V_{\rm in}(1+\frac{1}{n_r})$ \\[2pt]
+Series resonant frequency & $f_r = \frac{1}{2\pi\sqrt{L_r C_r}}$, \; $Z(\omega_s)=R_{\rm ac}+j(\omega_s L_r-\frac{1}{\omega_s C_r})$ \\[2pt]
+FHA equivalent load & $R_{\rm ac} = \frac{8 R_L}{\pi^2 n^2}$, \; $V_o \approx \frac{n V_{\rm in}}{2}\frac{R_{\rm ac}}{|Z|}$ \\[2pt]
+ZVS transition condition & $t_{\rm tr} \approx Q_{\rm tr}/|i_r| \le t_{\rm dead}$ (inductive tank, $f_s > f_r$) \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+\item \textbf{Flyback Converter:} Isolated buck-boost SMPS storing energy in a gapped coupled inductor during ON and delivering during OFF.
+\item \textbf{Forward Converter:} Isolated buck SMPS transferring energy during ON while requiring cyclic core flux reset.
+\item \textbf{ZVS / ZCS:} Soft-switching transitions where switch voltage or current stays near zero during turn-on/turn-off.
+\item \textbf{SOAR (Safe Operating Area):} Voltage--current locus limits avoiding second breakdown and thermal failure during switching.
+\item \textbf{FHA (First-Harmonic Approximation):} Modeling a resonant converter using only the fundamental AC square-wave component and $R_{\rm ac}$.
+\item \textbf{Series-Loaded Resonant Converter:} Half/full-bridge driving $L_r$-$C_r$ tank in series with the transformer primary and load.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=*,itemsep=2pt,topsep=2pt,parsep=0pt]
+\item \Q{Why is a flyback transformer core gapped?} An air gap increases reluctance and energy-storage capacity $\frac12 L_m I^2$ without core saturation.
+\item \Q{What stops the flyback secondary diode from conducting during switch ON?} Opposite winding dot polarity reverse-biases the secondary rectifier while $S$ is ON.
+\item \Q{Why does a practical flyback MOSFET face voltage above $V_{\rm in}+V_o/n$?} Transformer leakage inductance rings with node capacitance at turn-off, requiring an RCD clamp.
+\item \Q{How do you recognize DCM in a flyback converter?} Magnetizing current $i_m$ returns to zero before the next primary ON pulse ($D+D_2 < 1$).
+\item \Q{Why does a forward converter require a core reset winding or clamp?} Primary magnetizing flux accumulated during ON must return to zero each cycle to avoid saturation.
+\item \Q{What sustains forward converter load current during OFF?} Secondary output inductor $L_o$ freewheels through the secondary freewheeling diode.
+\item \Q{Why are resonant converters needed at high switching frequencies?} Hard-switching overlap losses $f_s(E_{\rm on}+E_{\rm off})$, reverse-recovery spikes, and EMI grow prohibitively with $f_s$.
+\item \Q{Does operating above resonance ($f_s > f_r$) automatically guarantee ZVS?} No; reactive tank current must still hold sufficient energy to discharge $Q_{\rm tr}$ within $t_{\rm dead}$.
+\item \Q{Compare below-resonance vs. above-resonance behavior in series-loaded resonant DC-DC converters.} Below $f_r$, tank is capacitive (leading PF, favors ZCS); above $f_r$, tank is inductive (lagging PF, favors ZVS).
+\item \Q{Why replace the rectifier and DC load with $R_{\rm ac}=8R_L/(\pi^2 n^2)$?} It relates fundamental tank current to fundamental rectifier input voltage for linear AC phasor analysis.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Series-Loaded Resonant Half-Bridge Operating Regions (FHA Summary):}
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.0cm}|>{\small\raggedright\arraybackslash}m{2.8cm}|>{\small\raggedright\arraybackslash}m{2.75cm}|Y|}\hline
+\textbf{Frequency Region} & \textbf{Tank Nature} & \textbf{Soft Switching} & \textbf{Practical Design Notes} \\ \hline
+Below ($f_s < f_r$) & Capacitive (leading) & Favors ZCS turn-off & Zero turn-on loss remains; suited to IGBTs/thyristors; raise $f_s$ to increase $V_o$. \\ \hline
+At resonance ($f_s = f_r$) & Purely resistive & Near-ZVS & Unity tank gain ($|M|=1$); peak current limited mainly by $R_{\rm ac}$. \\ \hline
+Above ($f_s > f_r$) & Inductive (lagging) & Favors ZVS turn-on & Zero turn-on loss for MOSFETs with antiparallel diodes; raise $f_s$ to buck $V_o$. \\ \hline
+\end{tabularx}\par
+\endgroup
+
+\begin{tcolorbox}[tikzbox,title={Summary Comparison: Isolated SMPS Topologies}]
+\par\vspace{2pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\linewidth}{|B{3.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Topology}} & \multicolumn{1}{c|}{\textbf{Key Exam Takeaway}} \\ \hline
+Flyback & Gapped coupled inductor; low component count; OFF-time energy delivery; ideal gain $nD/(1-D)$. \\ \hline
+Forward & High power capability; ON-time transfer + $L_o$ filter + reset path; ideal gain $nD$. \\ \hline
+Series Resonant & High-$f_s$ soft switching (ZCS $<f_r$, ZVS $>f_r$); regulated by switching frequency. \\ \hline
+\end{tabularx}\par
+\endgroup
+\end{tcolorbox}
+\end{document}

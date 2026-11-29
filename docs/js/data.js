@@ -451,7 +451,21 @@ const AcademicCatalog = (function () {
             { number: 6, name: 'CELP and ITU-T Speech Coding Standards', file: 'PE-EC505B_Module6_Notes.pdf' }
           ]
         },
-        { code: 'PE-EC505C', name: 'Power Electronics', category: 'Professional Elective', status: 'pending' },
+        {
+          code: 'PE-EC505C',
+          name: 'Power Electronics',
+          folder: '5th SEM/07. Power Electronics',
+          combinedPdf: 'PE-EC505C_Power_Electronics.pdf',
+          category: 'Professional Elective',
+          modules: [
+            { number: 1, name: 'Power Semiconductor Devices and Protection', file: 'PE-EC505C_Module1_Notes.pdf' },
+            { number: 2, name: 'Single-Phase Controlled Rectifiers', file: 'PE-EC505C_Module2_Notes.pdf' },
+            { number: 3, name: 'DC Choppers and Quadrant Operation', file: 'PE-EC505C_Module3_Notes.pdf' },
+            { number: 4, name: 'Single-Phase Inverters and Harmonic Control', file: 'PE-EC505C_Module4_Notes.pdf' },
+            { number: 5, name: 'Switching Power Supplies and Resonant Converters', file: 'PE-EC505C_Module5_Notes.pdf' },
+            { number: 6, name: 'Power Quality, UPS and Motor Drives', file: 'PE-EC505C_Module6_Notes.pdf' }
+          ]
+        },
         { code: 'PE-EC505D', name: 'Scientific Computing', category: 'Professional Elective', status: 'pending' },
         { code: 'OE-EC506A', name: 'Soft Skill and Interpersonal Communication', category: 'Open Elective', status: 'pending' },
         { code: 'OE-EC506B', name: 'Cyber Law & Intellectual Property Rights', category: 'Open Elective', status: 'pending' },
