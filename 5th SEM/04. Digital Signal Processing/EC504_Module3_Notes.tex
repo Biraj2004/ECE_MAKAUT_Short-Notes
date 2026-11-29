@@ -1,0 +1,596 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC504}\;\color{mydark}--- Digital Signal Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 3 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC504 --- Module 3 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC504 --- Digital Signal Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 3 Exam Notes: Finite Precision, Spectrum Estimation and Multirate DSP}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Finite Precision, Spectrum Estimation and Multirate DSP}
+\subsection{Fixed-point representation and error sources}
+\begin{tcolorbox}[defbox,title={Finite register length}]
+A finite register limits the number of bits available for a sample, coefficient, product or accumulator. Its scale sets resolution and representable range. Choose a convention for the sign bit and state it before doing fixed-point arithmetic.
+\end{tcolorbox}
+
+A signed two's-complement word with $B$ total bits and $F$ fractional bits represents $k2^{-F}$ for integer $-2^{B-1}\le k\le 2^{B-1}-1$. The step is $\Delta=2^{-F}$. For $B=4,F=3$, the range is $[-1,0.875]$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Input quantization.} The converter represents each sample by a finite code. For in-range rounding to nearest, $|e|\le\Delta/2$. Under the uniform noise model, $\sigma_q^2=\Delta^2/12$ and ideal full-scale sinusoidal $\mathrm{SQNR}\approx 6.02B + 1.76\text{ dB}$.
+\item \textbf{Truncation.} Dropping fractional bits in two's-complement arithmetic (rounding toward $-\infty$) gives a biased error $-\Delta<e\le0$ with mean $-\Delta/2$ and variance $\Delta^2/12$.
+\item \textbf{Coefficient quantization.} Replacing $b_k$ by $b_k+\Delta b_k$ changes the FIR response by $\Delta H(e^{j\omega})=\sum_k\Delta b_ke^{-j\omega k}$, bounded by $|\Delta H|\le\sum_k|\Delta b_k|$. Quantizing symmetric tap pairs identically preserves linear phase.
+\item \textbf{Arithmetic rounding.} A product requires $2B-1$ bits before reduction. Accumulating products at full precision and rounding once at the output keeps only one quantization noise source.
+\item \textbf{Overflow.} Wraparound jumps across the numeric range and can trigger overflow oscillations in recursive systems. Saturation clips to the nearest endpoint. Use guard bits or scaling to prevent overflow.
+\end{itemize}
+
+\textbf{Quantization Error Characteristics (Step $\Delta = 2^{-F}$):}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.3cm}|>{\centering\arraybackslash}m{2.9cm}|>{\small\centering\arraybackslash}m{2.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Scheme}} & \multicolumn{1}{c|}{\textbf{Error Range}} & \multicolumn{1}{c|}{\textbf{Mean}} & \multicolumn{1}{c|}{\textbf{Variance \& Remarks}} \\ \hline
+Rounding & $-\Delta/2 < e \le \Delta/2$ & $0$ & $\Delta^2/12$; zero-mean white noise model; preferred in DSPs. \\ \hline
+Truncation (2's comp.) & $-\Delta < e \le 0$ & $-\Delta/2$ & $\Delta^2/12$; introduces DC bias $-\Delta/2$. \\ \hline
+Truncation (sign-mag.) & $-\Delta < e < \Delta$ & $0$ (symmetric) & Sign-dependent bias on positive vs. negative samples. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: quantize an FIR and measure its response changes}]
+Take $h=(0.23,0.54,0.23)$ with nearest rounding at step $1/16$.
+\begin{enumerate}[leftmargin=*]
+\item Quantize to $(0.25,0.5625,0.25)$. Symmetry is preserved and coefficient errors are $(0.02,0.0225,0.02)$.
+\item At DC, the original sum $1$ becomes $1.0625$. The error equals the worst-case response bound $0.0625$.
+\item At Nyquist, $H(\pi)=0.23-0.54+0.23=-0.08$. The quantized value is $-0.0625$. The response moves by $0.0175$ at that frequency. At other frequencies the movement can be different.
+\item Retest the complete mask after quantization. One frequency improving does not guarantee compliance. Renormalization may require another rounding step.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Accumulator scaling and round-off at the output}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Bound the internal magnitude.} In a direct FIR with $|x[n]|\le X_{\max}$, use $|y[n]|\le X_{\max}\sum_k|b_k|$. The same sum checks how many integer guard bits are needed, allowing for the positive endpoint of the word format.
+\item \textbf{Track each noise source.} An additive white error $q[n]$ of variance $\sigma_q^2$ passing through $g[n]$ contributes output variance $\sigma_q^2\sum_n|g[n]|^2$. Sum powers of independent sources. If errors are correlated, include cross terms.
+\item \textbf{Distinguish FIR and IIR finite-word effects.} A non-recursive FIR has no feedback path, so it is \textbf{completely free of zero-input limit cycles}; coefficient errors only perturb zeros (though clustered stopband zeros require higher precision). Recursive IIR filters retain round-off errors and can lock into periodic limit cycles within a deadband.
+\end{enumerate}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: calculate FIR output noise and sizing}]
+Let input rounding step be $\Delta=1/256$ and follow it with $h=(1/4,1/2,1/4)$. Under the white-noise model,
+\[
+ \sigma_{q,\rm out}^2=\frac{1}{12(256)^2}
+        \left(\tfrac1{16}+\tfrac14+\tfrac1{16}\right)
+       =\frac{3}{8}\frac{1}{12(256)^2}.
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Final rounding.} If an independent final round-off has the same step, add its variance $1/[12(256)^2]$ to the output noise above.
+\item \textbf{Headroom.} The absolute coefficient sum is one, so the ideal output cannot exceed the input peak. Verify that the actual format represents that extreme and the intermediate products.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: find the guard bits for a differentiator}]
+A signed 16-bit input has $15$ fractional bits and peak code magnitude at most $1$ after scaling. Use $h=(1,-2,1)$.
+\begin{enumerate}[leftmargin=*]
+\item The coefficient absolute sum is $4$. Alternating samples near $\pm1$ can approach this worst-case sum.
+\item Keeping $15$ fractional bits, a signed $18$-bit accumulator spans $[-4,4-2^{-15}]$. For legal $16$-bit input, the actual positive peak bound is $4-2\cdot2^{-15}$ because the positive sample endpoint is $1-2^{-15}$.
+\item Use two guard bits for this direct sum. Before returning to $16$ bits, scale or saturate intentionally and decide where to round. Rounding or clipping each partially accumulated term changes the overall error.
+\end{enumerate}
+\end{tcolorbox}
+
+
+\section{Power Spectral Estimation}
+\subsection{From autocorrelation to power spectrum}
+\begin{tcolorbox}[defbox,title={Power spectral density estimate}]
+For a wide-sense stationary sequence, the power spectral density (PSD) is the Fourier transform of its autocorrelation. A spectral estimate uses a finite record to infer the underlying PSD. Different estimators trade frequency resolution, variance and modeling assumptions.
+\end{tcolorbox}
+
+Use rad/sample unless an estimate is explicitly specified in units per hertz:
+\[
+ S_x(e^{j\omega})=\sum_{m=-\infty}^{\infty}r_x[m]e^{-j\omega m},\qquad
+ r_x[0]=\frac{1}{2\pi}\int_{-\pi}^{\pi}S_x(e^{j\omega})\,d\omega.
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Two-sided PSD per hertz.} For an unnormalized DFT of $N$ rectangularly windowed samples, use $|X[k]|^2/(Nf_s)$ at the bin centers.
+\item \textbf{One-sided real-signal estimate.} Double the interior positive-frequency bins. Keep DC and any Nyquist bin at their original values.
+\end{itemize}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Bin spacing.} $f_s/N_{\rm FFT}$ is the plotted frequency grid. The nonzero observation duration and window determine how close two components can be resolved.
+\item \textbf{Leakage.} A finite window spreads a tone into its window spectrum. Tapering lowers sidelobes and usually broadens the main lobe. Zero padding gives a denser view of that same spectrum.
+\item \textbf{Bias and variance.} Bias is the difference between the mean estimate and the desired value. Variance measures run-to-run fluctuation. Smoothing usually reduces variance while broadening closely spaced features.
+\end{itemize}
+
+\subsection{Non-parametric estimates}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Periodogram.} Compute $\hat{P}_{\rm Per}(\omega)=\frac{1}{N}|\sum_{n=0}^{N-1}x[n]e^{-j\omega n}|^2$. It is the DTFT of the biased sample autocorrelation. Its bias vanishes as $N\to\infty$, but its variance does \emph{not} vanish ($\operatorname{Var}[\hat{P}_{\rm Per}(\omega)]\approx S_x^2(e^{j\omega})$), making it an \textbf{inconsistent} estimator.
+\item \textbf{Modified periodogram.} Multiply by $w[n]$ and divide squared magnitude by $\sum_n |w[n]|^2$ (or $f_s\sum_n|w[n]|^2$ per Hz) to lower leakage while preserving white-noise power expectation.
+\item \textbf{Bartlett.} Split $N$ samples into $K$ non-overlapping segments of length $M=N/K$ and average their periodograms. Resolution drops by factor $K$ ($\Delta f\propto 1/M$), while variance drops by factor $\approx K$.
+\item \textbf{Welch.} Window and overlap segments (typically $50\%$) before averaging. With $50\%$ overlap and a Hann/Hamming window, $K\approx 2N/M - 1$ segments cut variance further than Bartlett for a fixed record length $N$.
+\item \textbf{Blackman--Tukey.} Estimate autocorrelation $\hat{r}_x[m]$ and apply a lag window $w_L[m]$ before taking the DTFT: $\hat{P}_{\rm BT}(\omega)=\sum_{|m|<L} w_L[m]\hat{r}_x[m]e^{-j\omega m}$. Use a positive-definite lag window (e.g., Bartlett) to ensure a nonnegative PSD.
+\end{enumerate}
+
+\textbf{Comparison of Non-Parametric Spectral Estimators (Record Length $N$):}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.2cm}|>{\small\centering\arraybackslash}m{2.5cm}|>{\small\centering\arraybackslash}m{2.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Method}} & \multicolumn{1}{c|}{\textbf{Resolution ($\Delta\omega$)}} & \multicolumn{1}{c|}{\textbf{Variance Ratio}} & \multicolumn{1}{c|}{\textbf{Consistency \& Key Trade-Off}} \\ \hline
+Periodogram & $2\pi/N$ (best) & $1$ (high, $\approx S_x^2$) & Inconsistent; sharp resolution, noisy fluctuations. \\ \hline
+Bartlett & $2\pi K / N$ ($K$ seg.) & $\approx 1/K$ & Consistent as $M,K\to\infty$; trades resolution for smoothness. \\ \hline
+Welch ($50\%$ ovl.) & $\approx 1.28\pi/M$ (Hann) & $\approx \frac{9}{8K}$ & Lowest variance among block averages; low sidelobe leakage. \\ \hline
+Blackman--Tukey & $\propto 1/L$ (lag $L$) & $\propto 2L/N$ & Consistent if $L/N\to 0$; requires nonnegative FT lag window. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[tikzbox,title={Welch segmentation and averaging}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,font=\small]
+\draw[->] (-0.2,0)--(10.4,0) node[right] {$n$};
+\draw[fill=hdrteal,draw=myteal] (0,0.27) rectangle (4,0.78);
+\draw[fill=hdrgreen,draw=mygreen] (2.8,0.95) rectangle (6.8,1.46);
+\draw[fill=hdrpurple,draw=mypurple] (5.6,1.63) rectangle (9.6,2.14);
+\node at (2,0.54) {Segment 1};
+\node at (4.8,1.22) {Segment 2};
+\node at (7.6,1.9) {Segment 3};
+\node[anchor=west] at (0,2.5) {Window each segment, transform, square and average.};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: select Welch length and count segments}]
+A record has $4096$ samples at $8192$ Hz. Use segments of $1024$ samples with $50\%$ overlap.
+\begin{enumerate}[leftmargin=*]
+\item Hop by $512$ samples. The number of complete segments is $1+\lfloor(4096-1024)/512\rfloor=7$.
+\item Each segment lasts $0.125$ s. A $1024$-point DFT gives $8$ Hz bins. Using $4096$ FFT points gives $2$ Hz bins but no longer record within a segment.
+\item Averaging seven overlapping windows lowers variability, but the seven estimates are correlated. Treat any variance reduction factor as dependent on the window and overlap.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: read units from a four-point periodogram}]
+Use $x=(1,0,-1,0)$ sampled at $f_s=8$ Hz, and a rectangular window.
+\begin{enumerate}[leftmargin=*]
+\item Its $4$-point DFT is $(0,2,0,2)$. The nonzero bins represent $\pm2$ Hz.
+\item Divide squared magnitudes by $Nf_s=32$. Each nonzero two-sided estimate is $1/8$ in input-units squared per hertz.
+\item Multiply the sum of the densities by the spacing $2$ Hz: $(1/8+1/8)(2)=1/2$. This matches the time-domain average square $(1+1)/4$.
+\item The one-sided real-signal estimate places $1/4$ at $+2$ Hz and zero at the endpoints. It integrates to the same power.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Parametric estimation with AR, MA and ARMA models}
+\begin{tcolorbox}[defbox,title={Parametric spectrum}]
+A parametric estimator fits a small set of model coefficients, then evaluates the spectrum implied by the fitted model. AR uses an all-pole model, MA uses an all-zero numerator, and ARMA uses both poles and zeros.
+\end{tcolorbox}
+
+Let $A(z)=1+\sum_{k=1}^{p}a_kz^{-k}$ and $B(z)=1+\sum_{\ell=1}^{q}b_\ell z^{-\ell}$. For white excitation variance $\sigma_e^2$,
+\[
+ S_x(e^{j\omega})=\sigma_e^2\frac{|B(e^{j\omega})|^2}{|A(e^{j\omega})|^2}.
+\]
+For a real AR($p$) process the prediction convention is $x[n]+\sum_k a_kx[n-k]=e[n]$. Multiplication by $x[n-m]$ and averaging for $m\ge1$ eliminates the prediction error term. The Yule--Walker equations are
+\[
+ r_x[m]+\sum_{k=1}^p a_kr_x[m-k]=0,\qquad 1\le m\le p,
+\]
+with error variance $\sigma_e^2=r_x[0]+\sum_k a_kr_x[k]$. The coefficient matrix is Toeplitz. Levinson--Durbin recursion exploits that structure. Burg fitting uses forward and backward prediction errors and is another method for an AR spectrum.
+\begin{tcolorbox}[examplebox,title={Worked problem: fit an AR(1) spectrum}]
+Suppose $r_x[0]=2$ and $r_x[1]=1.2$. Solve $a_1=-r_x[1]/r_x[0]=-0.6$. Then $\sigma_e^2=2-0.6(1.2)=1.28$ and
+\[
+ S_x(e^{j\omega})=\frac{1.28}{1.36-1.2\cos\omega}.
+\]
+At DC this gives $8$ and at Nyquist it gives $0.5$ in the digital PSD convention. The fitted pole is $0.6$, consistent with concentration at low frequencies. A fitted negative pole would favor the high-frequency end.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{When to use an AR model.} It can represent narrow resonances with few parameters when the data fit the model. A pure AR model is less natural for deep spectral notches.
+\item \textbf{Check model order.} Too few poles can smear or miss peaks. Too many may introduce spurious peaks. Check fitted stability and whether the prediction residual resembles white excitation.
+\item \textbf{Choose by the task.} A Welch estimate is often suitable when the spectrum is unknown. A parametric estimate can help with short records when a plausible model is available.
+\end{itemize}
+
+\textbf{Comparison of Parametric Spectral Models ($A(z), B(z)$):}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{2.2cm}|>{\centering\arraybackslash}m{2.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Model}} & \multicolumn{1}{c|}{\textbf{System Form}} & \multicolumn{1}{c|}{\textbf{Spectral Features \& Parameter Estimation}} \\ \hline
+AR($p$) & All-pole $\frac{1}{A(z)}$ & Captures sharp spectral peaks well; solved via linear Yule--Walker / Levinson--Durbin / Burg equations. \\ \hline
+MA($q$) & All-zero $B(z)$ & Models broad peaks and deep notches well; requires nonlinear spectral factorization of $r_x[m]$. \\ \hline
+ARMA($p,q$) & Pole--zero $\frac{B(z)}{A(z)}$ & Models both peaks and notches accurately with lowest order; uses modified Yule--Walker / nonlinear fit. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: solve a two-pole Yule--Walker model}]
+Use a real autocorrelation $r[0]=1$, $r[1]=0.5$, $r[2]=0.1$ to fit AR(2).
+\[
+\begin{bmatrix}1&0.5\\0.5&1\end{bmatrix}
+\begin{bmatrix}a_1\\a_2\end{bmatrix}
+=\begin{bmatrix}-0.5\\-0.1\end{bmatrix}.
+\]
+Solving gives $a_1=-0.6$ and $a_2=0.2$. The innovation variance is $1-0.6(0.5)+0.2(0.1)=0.72$. The poles of $z^2-0.6z+0.2$ are a complex-conjugate pair with magnitude $\sqrt{0.2}$, so the fitted model is causal and stable. Evaluate the spectrum using
+\[
+ S_x(e^{j\omega})=
+ \frac{0.72}{|1-0.6e^{-j\omega}+0.2e^{-j2\omega}|^2}.
+\]
+The denominator and the input noise scale must both be fitted for correct PSD units.
+\end{tcolorbox}
+
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi
+\section{Multirate Signal Processing}
+\subsection{Decimation and interpolation}
+\begin{tcolorbox}[defbox,title={Sampling-rate changes}]
+A downsampler by $M$ keeps $y[n]=x[nM]$. An upsampler by $L$ inserts $L-1$ zeros between samples. A rate converter surrounds these operations with filtering to prevent aliasing and remove spectral images.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Decimate.} Filter at the original rate to limit the retained band to $|\omega|\le\pi/M$ ideally, then downsample. The spectrum after downsampling is
+\[
+ Y(e^{j\omega})=\frac1M\sum_{k=0}^{M-1}
+ X\!\left(e^{j(\omega+2\pi k)/M}\right).
+\]
+The sum shows aliasing when images overlap. No digital filter after the downsampler can generally undo that overlap.
+\item \textbf{Interpolate.} After zero insertion, $V(e^{j\omega})=X(e^{jL\omega})$. At the higher sample rate the copies repeat within the principal interval. A low-pass anti-imaging filter of cutoff $\pi/L$ and ideal passband gain $L$ selects the baseband and restores amplitude.
+\item \textbf{Convert by $L/M$.} Upsample, filter at the intermediate rate $Lf_s$, and downsample. The ideal combined cutoff at this intermediate rate is $\min(\pi/L,\pi/M)$ with gain $L$. Use a realizable transition based on the wanted physical bandwidth.
+\end{enumerate}
+
+\begin{tcolorbox}[tikzbox,title={Rational sampling-rate conversion}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.3cm,align=center,minimum height=0.95cm,font=\small}]
+\node[b] (u) at (0,0) {Upsample\\by $L$};
+\node[b] (f) at (4.1,0) {Combined\\low-pass filter};
+\node[b] (d) at (8.2,0) {Downsample\\by $M$};
+\draw[->] (-2.08,0) node[above] {$f_s$}--(u);
+\draw[->] (u)--node[above,font=\small] {$Lf_s$} (f);
+\draw[->] (f)--(d);
+\draw[->] (d.east)--++(1.35,0) node[above right] {$Lf_s/M$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: convert 48 kHz audio to 32 kHz}]
+Reduce the ratio to $L/M=2/3$. The intermediate rate is $96$ kHz and the final Nyquist frequency is $16$ kHz.
+\begin{enumerate}[leftmargin=*]
+\item Upsample by $2$. The anti-imaging cutoff limit is $\pi/2$ at the intermediate rate.
+\item The anti-alias cutoff limit for decimation by $3$ is $\pi/3$. Select the more restrictive $\pi/3$, equivalent to $16$ kHz at $96$ kHz.
+\item For a practical design, preserve a passband below $16$ kHz and leave a transition. Set the appropriate interpolation gain, then keep one in three samples.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: predict alias location after decimation}]
+A real recording sampled at $12$ kHz contains a $1$ kHz tone and an unwanted $3$ kHz tone. Keep one in three samples to obtain $4$ kHz.
+\begin{enumerate}[leftmargin=*]
+\item The output Nyquist edge is $2$ kHz. The $1$ kHz tone lies inside the wanted band.
+\item Without prefiltering, $3$ kHz differs from $-1$ kHz by one output sampling rate. It folds to the same real cosine frequency as the wanted tone. Its phase and amplitude affect the contaminated output.
+\item Filter at $12$ kHz before taking samples. Pass the wanted $1$ kHz tone and attenuate the $3$ kHz tone. A boundary near $2$ kHz determines the ideal anti-alias cutoff, subject to the realizable transition.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Polyphase structures, Noble identities, and applications of DSP}
+An FIR $H(z)$ can be decomposed into $M$ polyphase components:
+\[
+ H(z)=\sum_{r=0}^{M-1}z^{-r}E_r(z^M),\qquad
+ E_r(z)=\sum_k h[kM+r]z^{-k}.
+\]
+\textbf{Two Noble identities}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Decimation.} Filtering by $H(z^M)$ then downsampling by $M$ is equivalent to downsampling first and filtering by $H(z)$ at the lower rate.
+\item \textbf{Interpolation.} Upsampling by $L$ then filtering by $H(z^L)$ is equivalent to filtering by $H(z)$ before upsampling.
+\item \textbf{Why polyphase helps.} Move each appropriately expanded branch filter to the lower-rate side. The decimator computes only retained outputs and the interpolator skips multiplying inserted zeros. Compared with directly evaluating those unnecessary products, the savings can be a factor of $M$ or $L$.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Polyphase decimator by $M$ (filtered at lower output rate via First Noble Identity)}]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,
+  sblock/.style={rectangle, draw=myteal, fill=hdrteal, text width=1.4cm, align=center, minimum height=0.6cm, font=\small, rounded corners=3pt, line width=0.7pt},
+  dblock/.style={rectangle, draw=myamber, fill=hdramber, text width=0.9cm, align=center, minimum height=0.55cm, font=\small, rounded corners=3pt, line width=0.7pt}]
+\node (xin) at (-1.5,0) {$x[n]$};
+\node[dblock] (ds0) at (1.5,0.9) {$\downarrow M$};
+\node[sblock,right=0.6cm of ds0] (e0) {$E_0(z)$};
+\node[sblock] (del) at (0,-0.5) {$z^{-1}$};
+\node[dblock] (ds1) at (1.5,-0.5) {$\downarrow M$};
+\node[sblock,right=0.6cm of ds1] (e1) {$E_1(z)$};
+\node[dblock] (ds2) at (1.5,-1.7) {$\downarrow M$};
+\node[sblock,text width=1.58cm,right=0.6cm of ds2] (e2) {$E_{M-1}(z)$};
+\node[draw=myred,fill=hdrred,circle,font=\small] (sum) at (5.3,-0.4) {$+$};
+\draw[->] (xin) -- (0,0) |- (ds0);
+\draw[->] (0,0) -- (del);
+\draw[->] (del) -- (ds1);
+\draw[->] (del.south) -- (0,-1.7) node[midway,left,font=\scriptsize] {$z^{-(M-2)}$} -- (ds2);
+\draw[->] (ds0) -- (e0); \draw[->] (ds1) -- (e1); \draw[->] (ds2) -- (e2);
+\draw[->] (e0.east) -| (sum.north);
+\draw[->] (e1.east) -- (sum.west);
+\draw[->] (e2.east) -| (sum.south);
+\draw[->] (sum.east) -- ++(0.9,0) node[right] {$y[m]$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\textbf{Key DSP Applications and Processor Architecture:}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.3cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Application Area}} & \multicolumn{1}{c|}{\textbf{Core DSP Operation \& Design Focus}} \\ \hline
+Audio \& Speech & Subband coding (MP3/AAC), echo cancellation, sample-rate conversion (44.1 $\leftrightarrow$ 48 kHz); linear phase \& low delay. \\ \hline
+Communications & Channelization, matched filtering, polyphase filter banks, OFDM equalization; control aliasing on decimation. \\ \hline
+Biomedical (ECG/EEG) & 50/60 Hz notch filtering, baseline drift removal, adaptive noise cancellation; preserve diagnostic waveform edges. \\ \hline
+Radar, Sonar \& Vibration & FFT / Welch / AR spectral analysis, Doppler tracking, beamforming; balance resolution against sidelobe leakage. \\ \hline
+Image \& Video & 2D filtering, JPEG/JPEG2000 subband transforms, edge enhancement; avoid blocking \& boundary ringing. \\ \hline
+DSP Hardware Features & Harvard architecture (separate program/data buses), single-cycle hardware MAC, circular \& bit-reversed addressing for FFT. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: group the taps of a decimation filter}]
+For $h=(1,2,3,4,5,6)$ and decimation by three, group tap indices by their remainders modulo three:
+\[
+ E_0(z)=1+4z^{-1},\quad E_1(z)=2+5z^{-1},\quad E_2(z)=3+6z^{-1}.
+\]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Reassemble the tap sequence.} Substitute into $E_0(z^3)+z^{-1}E_1(z^3)+z^{-2}E_2(z^3)$. The powers of $z^{-1}$ restore the original tap order.
+\item \textbf{Check a retained output.} Evaluate $h[k]x[3m-k]$ only at kept indices. At $m=2$ the three tap groups access input pairs $(6,3)$, $(5,2)$ and $(4,1)$.
+\item \textbf{Use the lower-rate branches.} A polyphase or commutated realization evaluates these sums at the output rate.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: polyphase arithmetic savings in a decimator}]
+A $60$-tap FIR low-pass decimates an audio stream at $f_s=48$ kHz by $M=4$ to $12$ kHz.
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=1pt]
+\item \textbf{Direct implementation:} Computing all $60$ taps at $48$ kHz and keeping every fourth output requires $60 \times 48{,}000 = 2.88 \times 10^6$ MACs/s (even though $75\%$ are discarded).
+\item \textbf{Polyphase implementation ($M=4$):} Decompose into $4$ branches of $15$ taps each running after $\downarrow 4$ at $12$ kHz. Total rate drops to $60 \times 12{,}000 = 0.72 \times 10^6$ MACs/s—a $4\times$ speedup matching $M$.
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 3}\\[3pt]
+  {\small\color{mydark} Finite Precision, Spectrum Estimation and Multirate DSP $|$ EC504}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+Fixed-point step & $\Delta=2^{-F}$ ($B$ bits total, $F$ fractional) \\[2pt]
+Round-off noise \& SQNR & $\sigma_q^2=\Delta^2/12$, $\mathrm{SQNR}\approx 6.02B+1.76$ dB \\[2pt]
+FIR coefficient bound & $|\Delta H(e^{j\omega})|\le\sum_k|\Delta b_k|$ \\[2pt]
+Output noise variance & $\sigma_{q,\rm out}^2=\sigma_q^2\sum_n |g[n]|^2$ \\[2pt]
+Periodogram & $\hat{P}_{\rm Per}(\omega)=\frac{1}{N}|X(e^{j\omega})|^2$ (inconsistent) \\[2pt]
+AR($p$) PSD & $S_x(e^{j\omega})=\sigma_e^2/|1+\sum_{k=1}^p a_k e^{-j\omega k}|^2$ \\[2pt]
+Rational rate conversion & $f_{\rm out}=(L/M)f_s$, $\omega_c=\min(\pi/L,\pi/M)$ \\[2pt]
+Polyphase FIR form & $H(z)=\sum_{r=0}^{M-1} z^{-r} E_r(z^M)$ \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Guard Bits:} Extra accumulator MSBs preventing intermediate fixed-point overflow.
+\item \textbf{Limit Cycle:} Finite-precision recursive IIR oscillation under zero input (absent in FIR).
+\item \textbf{Spectral Leakage:} Smearing of tone energy across frequencies caused by finite time windowing.
+\item \textbf{Periodogram:} Magnitude-squared finite-record DFT normalized by $N$; biased/inconsistent alone.
+\item \textbf{Welch Estimator:} Variance-reduced PSD averaging overlapping windowed segment periodograms.
+\item \textbf{Yule--Walker Equations:} Linear Toeplitz system mapping autocorrelations $r_x[m]$ to AR($p$) parameters.
+\item \textbf{Decimation / Interpolation:} Anti-alias filtered $\downarrow M$ vs. zero-inserted $\uparrow L$ with anti-imaging filter.
+\item \textbf{Noble Identities:} Identities commuting filtering $H(z^M)$ or $H(z^L)$ to the lower sampling rate.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{Contrast quantization rounding and two's-complement truncation errors.}
+Rounding is zero-mean on $(-\Delta/2,\Delta/2]$; truncation has bias $-\Delta/2$ on $(-\Delta,0]$; both have variance $\Delta^2/12$.
+\item \Q{Why are FIR filters immune to zero-input limit cycles?}
+FIR filters are non-recursive (poles at $z=0$), so zero input decays in at most $L-1$ samples.
+\item \Q{How does coefficient quantization affect linear phase in an FIR filter?}
+Quantizing symmetric coefficient pairs identically preserves exact linear phase.
+\item \Q{Why is the raw Periodogram an inconsistent PSD estimator?}
+Its bias vanishes as $N\to\infty$, but its variance stays $\approx S_x^2(e^{j\omega})$ and does not converge to zero.
+\item \Q{What do Bartlett and Welch methods trade for lower variance?}
+Segmenting length $N$ into $K$ shorter blocks reduces resolution by factor $K$ while cutting variance by $\approx K$.
+\item \Q{When do parametric AR models outperform non-parametric Welch estimates?}
+On short records with sharp spectral peaks, where all-pole AR fitting preserves narrow resonances.
+\item \Q{What algorithm solves the Yule--Walker Toeplitz system efficiently?}
+Levinson--Durbin recursion cuts complexity from $O(p^3)$ to $O(p^2)$.
+\item \Q{Why filter before $\downarrow M$ in decimation vs. after $\uparrow L$ in interpolation?}
+Prefiltering prevents high-frequency aliasing in decimation; postfiltering removes $(L-1)$ spectral images in interpolation.
+\item \Q{What cutoff and gain are needed for rational conversion $L/M$?}
+Intermediate low-pass cutoff $\omega_c=\min(\pi/L,\pi/M)$ with passband gain $L$.
+\item \Q{Which DSP hardware features accelerate FIR and FFT execution?}
+Harvard dual-bus memory, single-cycle hardware MAC, circular buffers, and bit-reversed addressing.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of Finite-Precision, Spectral and Multirate DSP}]
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Topic / Method}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Exam Rule}} \\ \hline
+Finite Word Length & Rounding gives zero-mean $\Delta^2/12$ noise; guard bits avoid overflow; FIR lacks limit cycles. \\ \hline
+Periodogram / BT & Direct DFT or lag-windowed ACF; Blackman--Tukey uses lag windows to smooth variance. \\ \hline
+Bartlett / Welch & Averaged segment periodograms (Welch adds $50\%$ overlap \& taper) for consistent PSD. \\ \hline
+AR / MA / ARMA & Parametric rational PSDs; AR solves linear Yule--Walker equations for sharp peaks. \\ \hline
+Multirate \& Polyphase & $\uparrow L \to \min(\pi/L,\pi/M)$ LPF $\to \downarrow M$; Noble identities cut multiplications by $M$ or $L$. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+\end{document}

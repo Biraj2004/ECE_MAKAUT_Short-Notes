@@ -410,7 +410,19 @@ const AcademicCatalog = (function () {
             { number: 4, name: 'Digital Modulation Techniques', file: 'EC503_Module4_Notes.pdf' }
           ]
         },
-        { code: 'EC504', name: 'Digital Signal Processing', category: 'Professional Core', status: 'pending' },
+        {
+          code: 'EC504',
+          name: 'Digital Signal Processing',
+          folder: '5th SEM/04. Digital Signal Processing',
+          combinedPdf: 'EC504_Digital_Signal_Processing.pdf',
+          category: 'Professional Core',
+          modules: [
+            { number: 1, name: 'Discrete-Time Signals, Systems and FFT', file: 'EC504_Module1_Notes.pdf' },
+            { number: 2, name: 'Design of FIR and IIR Digital Filters', file: 'EC504_Module2_Notes.pdf' },
+            { number: 3, name: 'Finite Precision, Spectrum Estimation and Multirate DSP', file: 'EC504_Module3_Notes.pdf' },
+            { number: 4, name: 'Wavelets and Filter Banks', file: 'EC504_Module4_Notes.pdf' }
+          ]
+        },
         { code: 'PE-EC505A', name: 'Nano Electronics', category: 'Professional Elective', status: 'pending' },
         { code: 'PE-EC505B', name: 'Speech and Audio Processing', category: 'Professional Elective', status: 'pending' },
         { code: 'PE-EC505C', name: 'Power Electronics', category: 'Professional Elective', status: 'pending' },

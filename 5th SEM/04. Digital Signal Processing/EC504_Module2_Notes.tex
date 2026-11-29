@@ -1,0 +1,669 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC504}\;\color{mydark}--- Digital Signal Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 2 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC504 --- Module 2 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC504 --- Digital Signal Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 2 Exam Notes: Design of FIR and IIR Digital Filters}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Design of FIR and IIR Digital Filters}
+\begin{tcolorbox}[defbox,title={Filter specification}]
+A digital filter is specified by allowable magnitude and phase behavior over frequency bands. A passband retains wanted frequencies, a stopband attenuates unwanted ones, and a transition band is the interval between their stated edges.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Convert units first.} An edge of $f$ Hz at sampling rate $f_s$ corresponds to $\omega=2\pi f/f_s$ rad/sample. A normalized edge of $1$ in Nyquist-normalized software means $\pi$ rad/sample.
+\item \textbf{State the magnitude bounds.} A linear ripple specification might require $1-\delta_p\le |H|\le1+\delta_p$ in a unit passband and $|H|\le\delta_s$ in a stopband. A normalized analog prototype often uses $|H|\le1$ and attenuation $A=-20\log_{10}|H|$ dB. Convert according to the stated reference.
+\item \textbf{Distinguish order and length.} An FIR with length $L$ has order $L-1$ if its last tap is nonzero. An IIR order usually refers to the denominator order in a minimal implementation.
+\item \textbf{Verify a completed design.} Check the full passband, stopband, transitions, gain normalization, phase and group delay where specified. For a causal IIR also check that all realized poles lie inside the unit circle.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Low-pass design mask and its transition band}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.75cm,y=2.05cm,font=\small]
+\fill[hdrgreen] (0,0.83) rectangle (2,1.07);
+\fill[hdrred] (3.2,0) rectangle (5.25,0.15);
+\draw[->] (0,-0.12)--(0,1.3) node[above] {$|H|$};
+\draw[->] (-0.14,0)--(5.67,0) node[right] {$\omega$};
+\draw[dashed,mgframe] (2,0)--(2,1.14) (3.2,0)--(3.2,1.14);
+\draw[myteal,thick] (0,0.96) .. controls (1.5,1.04) and (1.8,1.01) .. (2,0.91)
+ .. controls (2.65,0.66) and (2.75,0.24) .. (3.2,0.1)
+ .. controls (3.8,0.04) and (4.55,0.13) .. (5.25,0.04);
+\node[below] at (2,0) {$\omega_p$};
+\node[below] at (3.2,0) {$\omega_s$};
+\node[below] at (5.25,0) {$\pi$};
+\node[above] at (1,1.06) {Passband};
+\node at (2.62,1.23) {Transition};
+\node[above] at (4.3,0.23) {Stopband};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\section{Linear-Phase FIR Design}
+\subsection{Symmetry, delay and endpoint restrictions}
+\begin{tcolorbox}[defbox,title={Finite impulse response and generalized linear phase}]
+An FIR design has a finite number of nonzero impulse-response samples. A real FIR with symmetric or antisymmetric taps has a linear phase term $-\omega(L-1)/2$ plus a constant phase and possible sign jumps.
+\end{tcolorbox}
+
+Pair the taps at $n$ and $L-1-n$. Let $D=(L-1)/2$. Factoring out $e^{-j\omega D}$ leaves cosines for symmetric taps and an imaginary sine sum for antisymmetric taps. Hence group delay is $D$ samples wherever the response is nonzero and phase can be unwrapped.
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{1.7cm}|B{3cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Type}} & \multicolumn{1}{c|}{\textbf{Length \& Symmetry}} & \multicolumn{1}{c|}{\textbf{Required Zeros}} \\ \hline
+I & Odd, symmetric & Neither endpoint is forced to zero. Suitable for common low-, high-, band-pass and band-stop shapes. \\ \hline
+II & Even, symmetric & Zero at $\omega=\pi$. Unsuitable for an ordinary high-pass that must pass Nyquist. \\ \hline
+III & Odd, antisymmetric & Zeros at both $0$ and $\pi$. \\ \hline
+IV & Even, antisymmetric & Zero at $0$, with no forced zero at $\pi$. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\subsection{Window method and ideal impulse responses}
+The ideal low-pass response is one for $|\omega|\le\omega_c$ and zero elsewhere. Inverting its DTFT yields
+\[
+ h_{\rm LP}[m]=
+ \begin{cases}
+ \sin(\omega_c m)/(\pi m),&m\ne0,\\
+ \omega_c/\pi,&m=0.
+ \end{cases}
+\]
+The two-sided impulse response is infinite. A centered finite window retains only part of it and makes the result realizable after a delay.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Choose the ideal band edges.} For a simple window design put the ideal cutoff near the middle of each specified transition. Write $h_{\rm LP}(\omega_c;m)$ for the ideal sequence above.
+\item \textbf{Build the required band.} For odd $L$, $m=n-D$ is integer. High-pass uses $\delta[m]-h_{\rm LP}(\omega_c;m)$. Band-pass uses $h_{\rm LP}(\omega_2;m)-h_{\rm LP}(\omega_1;m)$. Band-stop uses the impulse minus that band-pass sequence. At the center use the corresponding limits.
+\item \textbf{Apply the window.} Form $h[n]=h_d[n-D]w[n]$ on $0\le n<L$. Preserve symmetry. For an even-length design take half-integer centered samples and respect the Type II endpoint restriction.
+\item \textbf{Normalize and verify.} Divide by the gain at a suitable passband reference when that gain is nonzero. For unit low-pass DC gain, divide by $\sum_n h[n]$. Evaluate magnitude against the original mask and increase length or change window if necessary.
+\end{enumerate}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Rectangular.} $w[n]=1$. Narrowest main lobe ($4\pi/L$), but high sidelobes ($-13$ dB) cause the \textbf{Gibbs phenomenon}: roughly $9\%$ peak overshoot near band-edge discontinuities persists regardless of $L$.
+\item \textbf{Bartlett (Triangular).} $1 - |n - \frac{L-1}{2}| / \frac{L-1}{2}$. Nonnegative triangular taper eliminates overshoot oscillations at twice the rectangular main-lobe width.
+\item \textbf{Hann and Hamming.} Use $a-b\cos(2\pi n/(L-1))$ with $(a,b)=(0.5,0.5)$ or $(0.54,0.46)$. Hamming optimizes cancellation of the first sidelobe ($-41$ dB), giving $53$ dB stopband attenuation.
+\item \textbf{Blackman.} Uses $0.42-0.5\cos(2\pi n/(L-1))+0.08\cos(4\pi n/(L-1))$. Achieves $-57$ dB sidelobes and $74$ dB stopband attenuation at the cost of a wider $12\pi/L$ main lobe.
+\item \textbf{Kaiser.} Adjustable $\beta$ controls the sidelobe/transition trade-off: $N\approx(A-8)/(2.285\,\Delta\omega)$ for attenuation $A$ (dB) and transition $\Delta\omega$ (rad/sample).
+\end{itemize}
+Time multiplication by the window corresponds to a periodic frequency convolution. The main-lobe width principally controls the transition, while sidelobes spread ripple energy into the bands.
+
+\textbf{Comparison of Common FIR Window Functions ($L$ taps, order $M=L-1$):}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{2.45cm}|>{\small\centering\arraybackslash}X|>{\small\centering\arraybackslash}X|>{\small\centering\arraybackslash}X|>{\small\centering\arraybackslash}X|}\hline
+\textbf{Window} & \textbf{Main-lobe width} & \textbf{Peak sidelobe} & \textbf{Stopband attenuation} & \textbf{Transition width}\newline $\Delta\omega$ \\ \hline
+Rectangular & $4\pi/L$ & $-13$ dB & $21$ dB & $\approx 1.8\pi/L$ \\ \hline
+Bartlett & $8\pi/L$ & $-25$ dB & $25$ dB & $\approx 6.1\pi/M$ \\ \hline
+Hann & $8\pi/L$ & $-31$ dB & $44$ dB & $\approx 6.2\pi/M$ \\ \hline
+Hamming & $8\pi/L$ & $-41$ dB & $53$ dB & $\approx 6.6\pi/M$ \\ \hline
+Blackman & $12\pi/L$ & $-57$ dB & $74$ dB & $\approx 11\pi/M$ \\ \hline
+Kaiser ($\beta$) & Tunable & Tunable & $21$ to $>90$ dB & $(A-8)/(2.285 M)$ \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: a five-tap Hamming low-pass}]
+Choose $L=5$, $D=2$ and $\omega_c=\pi/2$.
+\begin{enumerate}[leftmargin=*]
+\item The ideal samples at $m=-2,-1,0,1,2$ are $0,1/\pi,1/2,1/\pi,0$.
+\item The Hamming values are approximately $(0.08,0.54,1,0.54,0.08)$. Multiply to obtain $(0,0.1719,0.5,0.1719,0)$.
+\item Divide by $0.8438$ to get $(0,0.2037,0.5926,0.2037,0)$ to four places. Check sum $1$ and sample delay $2$ in the declared five-tap representation.
+\item The Nyquist response is about $0.1852$. This small design demonstrates the method and will miss a demanding stopband mask.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: choose a Kaiser order and Hz conversion}]
+At $f_s=8$ kHz require low-pass edges $f_p=1$ kHz and $f_s^{\rm edge}=1.4$ kHz, with an approximate $60$ dB sidelobe target.
+\begin{enumerate}[leftmargin=*]
+\item The digital edges are $0.25\pi$ and $0.35\pi$, so $\Delta\omega=0.1\pi$.
+\item Estimate $N\approx(60-8)/(2.285\cdot0.1\pi)\approx72.4$. Round to order $73$ (length $74$) as a starting point. Its Type II zero at Nyquist is compatible with a low-pass design.
+\item If odd length is wanted for integer group delay, choose the next even order $74$ (length $75$). Center the ideal cutoff near $0.30\pi$ then measure both bands in the actual design.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Parks--McClellan minimax design}
+\begin{tcolorbox}[defbox,title={Minimax and equiripple approximation}]
+The Parks--McClellan algorithm finds a linear-phase FIR that minimizes the maximum absolute weighted error over specified passbands and stopbands, using a Remez exchange procedure.
+\end{tcolorbox}
+
+For a Type I filter, write the zero-phase amplitude $A(\omega)=\sum_{k=0}^{D}a_k\cos(k\omega)$. Use $E(\omega)=W(\omega)[A(\omega)-A_d(\omega)]$ in the designed bands, excluding transition bands.
+\begin{enumerate}[leftmargin=*]
+\item Select candidate extremal frequencies in the designed bands.
+\item Solve linear equations for the cosine coefficients and common extremal magnitude $\delta$, enforcing alternating signs of the weighted error.
+\item Re-evaluate the weighted error on a dense grid. Exchange candidate frequencies with the actual alternating extrema and repeat until the extrema agree within tolerance. For $D+1$ independent Type I coefficients, the alternation criterion calls for at least $D+2$ alternating extrema under the standard assumptions.
+\item Convert the zero-phase coefficients to taps and verify the unweighted errors in each band. A larger weight tightens that band's unweighted ripple for a given weighted optimum.
+\end{enumerate}
+\begin{tcolorbox}[examplebox,title={Worked problem: solve a small equiripple design by hand}]
+Use three symmetric taps. Take unit passband $[0,\pi/3]$, zero stopband $[2\pi/3,\pi]$, and equal weights.
+\begin{enumerate}[leftmargin=*]
+\item Write $A(\omega)=a_0+a_1\cos\omega$. Symmetry between the two bands gives $a_0=1/2$.
+\item Equate the magnitude at the two passband endpoints: $a_1-1/2=1/2-a_1/2$, so $a_1=2/3$.
+\item The errors at $0,\pi/3,2\pi/3,\pi$ are $+1/6,-1/6,+1/6,-1/6$. Monotonicity within each band verifies that no other point exceeds that ripple.
+\item The taps are $(1/3,1/2,1/3)$ since the first and last taps each contribute half the cosine coefficient. The DC value is $7/6$ and lies at the upper ripple bound.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{IIR Design from Analog Prototypes}
+\begin{tcolorbox}[defbox,title={IIR filter}]
+An infinite impulse response filter usually uses feedback. A stable rational causal filter can have an indefinitely decaying impulse response. The usual prototype method designs an analog filter first and then maps it to the digital plane.
+\end{tcolorbox}
+
+\subsection{Butterworth, Chebyshev and elliptic responses}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Butterworth.} Its squared magnitude is $1/[1+(\Omega/\Omega_c)^{2N}]$. The response is maximally flat at DC and monotonic. At $\Omega_c$ the power is half its DC value. The stable poles are the $N$ left-half-plane roots on a circle of radius $\Omega_c$, at angles $\pi/2+(2k+1)\pi/(2N)$ with $0\le k<N$.
+\item \textbf{Chebyshev Type I.} $|H_a(j\Omega)|^2=1/[1+\epsilon^2T_N^2(\Omega/\Omega_p)]$. The passband is equiripple and the stopband is monotonic. $T_N(u)=\cos(N\arccos u)$ for $|u|\le1$ and $T_N(u)=\cosh(N\operatorname{arcosh}u)$ for $u>1$. For normalized peak gain, $\epsilon=\sqrt{10^{A_p/10}-1}$.
+\item \textbf{Chebyshev Type II.} The passband is monotonic. Stopband ripple and finite transmission zeros arise from the inverse-Chebyshev construction. The specified stopband edge is the stopband ripple boundary.
+\item \textbf{Elliptic.} A rational elliptic approximation gives ripple in both bands and finite stopband zeros. It typically meets the same amplitude mask at lower order than Butterworth or either Chebyshev family, with more sensitive pole/zero placement and stronger phase variation.
+\end{itemize}
+
+Let $\epsilon_p^2=10^{A_p/10}-1$, $\epsilon_s^2=10^{A_s/10}-1$, and $r=\Omega_s/\Omega_p>1$. For Butterworth, write the bounds at both edges, divide the stop bound by the pass bound, and solve:
+\[
+ r^{2N}\ge\frac{\epsilon_s^2}{\epsilon_p^2},\qquad
+ N_{\rm B}=\left\lceil\frac{\log(\epsilon_s^2/\epsilon_p^2)}{2\log r}\right\rceil.
+\]
+For Chebyshev Type I substitute the hyperbolic cosine at the stopband edge:
+\[
+ N_{\rm C1}=\left\lceil
+    \frac{\operatorname{arcosh}(\epsilon_s/\epsilon_p)}
+         {\operatorname{arcosh}(r)}\right\rceil .
+\]
+Specify both attenuation values and both edges when choosing an elliptic prototype. Its order and poles are commonly obtained by elliptic-integral design routines. An arbitrary cutoff alone does not specify it.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: compare analog low-pass prototype orders}]
+Use $A_p=1$ dB, $A_s=30$ dB and $\Omega_s=2\Omega_p$.
+\begin{enumerate}[leftmargin=*]
+\item Compute $\epsilon_p^2=10^{0.1}-1\approx0.2589$, $\epsilon_s^2=999$.
+\item Butterworth order is $\lceil\log(999/0.2589)/(2\log2)\rceil=6$.
+\item Chebyshev Type I order is $\lceil\operatorname{arcosh}(\sqrt{999/0.2589})/\operatorname{arcosh}2\rceil=4$.
+\item The Type I filter buys a lower order by accepting passband ripple. Select based on the allowed ripple, phase and implementation precision.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Inverse-Chebyshev and elliptic calculations}
+In a low-pass Type II design with stopband edge $\Omega_s$ and stop attenuation $A_s$, set $\epsilon_s^2=10^{A_s/10}-1$. A normalized form is
+\[
+ |H_{\rm C2}(j\Omega)|^2
+  =\frac{1}{1+\epsilon_s^2/T_N^2(\Omega_s/\Omega)}.
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Stopband.} For $\Omega\ge\Omega_s$, $|T_N|\le1$. The squared magnitude at a stopband peak is at most $10^{-A_s/10}$, and a zero of $T_N$ gives a transmission null.
+\item \textbf{Passband.} For $\Omega<\Omega_s$, the hyperbolic cosine increases as frequency decreases, so the magnitude rises monotonically toward unity at DC.
+\item \textbf{Order.} The passband boundary gives the same hyperbolic-cosine order estimate as Type I for the same pair of band constraints.
+\end{itemize}
+
+An analog elliptic low-pass uses a rational elliptic function in place of the Chebyshev polynomial. For order estimation put
+\[
+ k=\Omega_p/\Omega_s,\quad k_1=\epsilon_p/\epsilon_s,\quad
+ k'=\sqrt{1-k^2},\quad k_1'=\sqrt{1-k_1^2}.
+\]
+With $K$ the complete elliptic integral of the first kind in the \emph{modulus} convention, the minimum order is
+\[
+ N_{\rm E}=\left\lceil\frac{K(k)K(k_1')}{K(k')K(k_1)}\right\rceil .
+\]
+A library taking the elliptic parameter rather than modulus expects the square of each modulus. Generate the prototype poles and zeros from the chosen order and spec, then verify the response after transformation.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: compare four prototypes for one mask}]
+Use $\Omega_s/\Omega_p=2$, $A_p=1$ dB and $A_s=30$ dB.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Chebyshev orders.} The Type II estimate is $\lceil3.662\rceil=4$, the same as the Type I order for this mask.
+\item \textbf{Elliptic order.} $k=0.5$ and $k_1\approx0.0161$. The elliptic ratio is about $2.745$, so choose order $3$.
+\item \textbf{Compare under one mask.} Butterworth needs order $6$. All four orders meet the same magnitude constraints with different ripple allocations. Check phase and coefficient sensitivity separately.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Analog IIR prototypes: magnitude profiles and $s$-plane pole loci}]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+% Left: Magnitude comparison
+\draw[->] (0,0)--(5.2,0) node[right] {$\Omega$};
+\draw[->] (0,0)--(0,2.2) node[above] {$|H_a|$};
+\draw[dashed,mgframe] (2.0,0)--(2.0,1.95) (3.0,0)--(3.0,1.95);
+\node[below] at (2.0,0) {$\Omega_p$};
+\node[below] at (3.0,0) {$\Omega_s$};
+\draw[myteal,thick] (0,1.8) .. controls (1.2,1.8) and (1.8,1.5) .. (2.3,1.0) .. controls (2.8,0.45) and (3.5,0.18) .. (4.9,0.06);
+\draw[myred,thick] (0,1.8)--(0.55,1.5)--(1.15,1.8)--(1.65,1.5)--(2.0,1.72) .. controls (2.4,0.8) and (2.7,0.22) .. (3.0,0.12) -- (4.9,0.03);
+\draw[mypurple,thick,dashed] (0,1.75)--(0.7,1.5)--(1.4,1.75)--(2.0,1.58)--(2.6,0.22)--(3.0,0.05)--(3.5,0.2)--(4.1,0.05)--(4.7,0.18);
+\draw[myteal,thick] (2.95,1.78)--(3.36,1.78) node[right,myteal,font=\scriptsize] {Butterworth (flat)};
+\draw[myred,thick] (2.95,1.42)--(3.36,1.42) node[right,myred,font=\scriptsize] {Chebyshev I (PB ripple)};
+\draw[mypurple,thick,dashed] (2.95,1.06)--(3.36,1.06) node[right,mypurple,font=\scriptsize] {Elliptic (PB+SB ripple)};
+% Right: Pole Geometry
+\begin{scope}[xshift=8.5cm,yshift=1.0cm]
+\draw[->] (-1.4,0)--(0.5,0) node[right] {$\sigma$};
+\draw[->] (0,-1.1)--(0,1.15) node[above] {$j\Omega$};
+\draw[myteal,thick] (90:0.95) arc (90:270:0.95);
+\draw[myred,dashed] (0,0.95) arc (90:270:0.45 and 0.95);
+\foreach \ang in {115,155,205,245}{
+  \node[myteal,font=\scriptsize] at (\ang:0.95) {$\times$};
+  \node[myred,font=\scriptsize] at ({0.45*cos(\ang)},{0.95*sin(\ang)}) {$\bullet$};
+}
+\node[below,font=\scriptsize,align=center] at (-0.4,-1.05) {Circle (Butt.) vs. Ellipse (Cheb.)};
+\end{scope}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\textbf{Comparison of Analog IIR Filter Approximations:}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{2.6cm}|>{\centering\arraybackslash}m{2.5cm}|>{\centering\arraybackslash}m{2.5cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Prototype}} & \multicolumn{1}{c|}{\textbf{Passband}} & \multicolumn{1}{c|}{\textbf{Stopband}} & \multicolumn{1}{c|}{\textbf{Order \& Transition Behavior}} \\ \hline
+Butterworth & Monotonic (flat) & Monotonic & Highest order $N$; best phase linearity among IIR; poles on a circle. \\ \hline
+Chebyshev I & Equiripple & Monotonic & Lower order than Butterworth; sharper cutoff; all-pole on an ellipse. \\ \hline
+Chebyshev II & Monotonic & Equiripple & Same order as Type I; finite stopband zeros; flatter passband phase. \\ \hline
+Elliptic (Cauer) & Equiripple & Equiripple & Lowest order for given mask; sharpest transition; finite zeros \& poles. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\subsection{Bilinear transformation and impulse invariance}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Bilinear map.} Substitute
+\[
+ s=\frac{2}{T_s}\frac{1-z^{-1}}{1+z^{-1}},\qquad
+ \Omega=\frac{2}{T_s}\tan(\omega/2).
+\]
+An analog left-half-plane pole maps inside the unit circle. The frequency map is one-to-one from the analog axis to the principal digital frequency interval, so there is no spectral aliasing from this map.
+\item \textbf{Prewarp.} Convert every specified digital edge using the tangent formula before finding the analog design. The nonlinear map otherwise moves edge frequencies.
+\item \textbf{Impulse invariance.} With the convention $h_d[n]=T_s h_a(nT_s)$, an analog term $A_i e^{p_it}u(t)$ produces $T_s A_i/(1-e^{p_iT_s}z^{-1})$ for $n\ge0$. Each pole maps to $e^{p_iT_s}$. Sampled frequency responses add shifted analog copies. Use this method when out-of-band replicas are negligible, commonly for appropriately bandlimited low-pass designs.
+\end{enumerate}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: first-order bilinear low-pass}]
+Use $H_a(s)=\Omega_c/(s+\Omega_c)$ and desired digital half-power edge $\omega_c=\pi/2$.
+\begin{enumerate}[leftmargin=*]
+\item Prewarp to $\Omega_c=(2/T_s)\tan(\pi/4)=2/T_s$.
+\item Substitute the bilinear map. Multiplying numerator and denominator by $1+z^{-1}$ yields $H(z)=(1+z^{-1})/2$.
+\item Check DC gain $1$. At $\pi/2$ the magnitude is $1/\sqrt2$. This particular parameter choice maps the analog pole to $z=0$ and the transfer reduces to a two-tap FIR.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: impulse invariance at a finite sampling rate}]
+Use $H_a(s)=1/(s+2)$ and $T_s=0.1$ s. The causal impulse is $e^{-2t}u(t)$ with right-limit value $1$ at zero. After scaling and sampling, $h_d[n]=0.1e^{-0.2n}u[n]$, so
+\[
+ H_d(z)=\frac{0.1}{1-e^{-0.2}z^{-1}} .
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Stability.} The mapped pole is $0.8187$, inside the unit circle.
+\item \textbf{DC gain.} With the stated endpoint convention the digital gain is about $0.5517$, compared with the analog gain $0.5$.
+\item \textbf{What the map preserves.} It preserves the scaled exponentially decaying samples. Verify digital gain before claiming that an analog magnitude specification still holds.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Bilinear frequency warping curve: $\Omega = (2/T_s)\tan(\omega/2)$}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.5cm,y=0.9cm,font=\small]
+\draw[->] (0,0)--(3.5,0) node[right] {$\omega$};
+\draw[->] (0,0)--(0,3.2) node[above] {$\Omega$};
+\draw[dashed,mgframe] (3.0,0)--(3.0,3.0);
+\node[below] at (3.0,0) {$\pi$};
+\node[below] at (1.5,0) {$\pi/2$};
+\draw[myteal,thick,domain=0:2.75,samples=50] plot (\x, {0.55*tan(deg(\x*0.52))});
+\draw[myred,dashed] (0,0)--(2.8,1.5);
+\node[anchor=west,font=\scriptsize,align=left] at (3.9,1.8) {Linear near DC ($\Omega\approx\omega/T_s$)\\[4pt] Nonlinear compression as $\omega\to\pi$\\[4pt] Entire $j\Omega$ axis maps into $[-\pi,\pi]$\\(Zero aliasing)};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\textbf{Comparison of Bilinear Transformation vs. Impulse Invariance:}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.1cm}|Y|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Criterion}} & \multicolumn{1}{c|}{\textbf{Bilinear Transformation}} & \multicolumn{1}{c|}{\textbf{Impulse Invariance}} \\ \hline
+Mapping rule & Algebraic $s=\frac{2}{T_s}\frac{1-z^{-1}}{1+z^{-1}}$ & Pole/impulse sampling $h[n]=T_s h_a(nT_s)$ \\ \hline
+Aliasing & None (one-to-one mapping of $j\Omega$ to unit circle) & Yes (aliasing occurs if analog response not bandlimited) \\ \hline
+Frequency axis & Nonlinear warping ($\Omega=\frac{2}{T_s}\tan\frac{\omega}{2}$); requires prewarping & Linear frequency relation ($\omega=\Omega T_s$) up to aliasing \\ \hline
+Filter types & Valid for LP, HP, BP, BS & Restricted to bandlimited LP and narrow BP only \\ \hline
+\end{tabularx}%
+\endgroup
+
+\subsection{Low-, high-, band-pass and band-stop transformations}
+Start with a unit-edge analog low-pass prototype $H_p(s_p)$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Prewarp the desired edges.} Obtain $\Omega_c$ for a single cutoff or $\Omega_1,\Omega_2$ for a band.
+\item \textbf{Form the band parameters.} Set $B=\Omega_2-\Omega_1$ and $\Omega_0=\sqrt{\Omega_1\Omega_2}$.
+\item \textbf{Transform the prototype.} Substitute the appropriate mapping below for $s_p$, then apply the bilinear transform.
+\end{enumerate}
+
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3cm}|Y|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Target}} & \multicolumn{1}{c|}{\textbf{Substitution for $s_p$}} & \multicolumn{1}{c|}{\textbf{Frequency Mapping}} \\ \hline
+Low-pass & $s/\Omega_c$ & DC maps to prototype DC. \\ \hline
+High-pass & $\Omega_c/s$ & DC maps to high prototype frequency. \\ \hline
+Band-pass & $(s^2+\Omega_0^2)/(Bs)$ & The center $\Omega_0$ maps to prototype DC. \\ \hline
+Band-stop & $Bs/(s^2+\Omega_0^2)$ & The center maps to the prototype stopband at infinity. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Order.} The band-pass and band-stop transformations generally double the prototype order.
+\item \textbf{Complete mask.} Map all passband and stopband edges to the low-pass variable. Use the constraints that are most restrictive after mapping.
+\item \textbf{Band-pass check.} The lower and upper stopband sides may impose different constraints even when their digital widths appear similar.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: turn a unity prototype into a band-pass}]
+Choose $H_p(s_p)=1/(s_p+1)$ and prewarped edges $\Omega_1=2$, $\Omega_2=8$ rad/s. Then $B=6$ and $\Omega_0=4$ rad/s.
+\[
+ H_{\rm BP}(s)=\frac{6s}{s^2+6s+16}.
+\]
+At $\Omega_0$, the two real terms in the denominator cancel and the gain is unity. At each edge the mapped prototype frequency magnitude is one and the gain is $1/\sqrt2$. The original first-order prototype has become a second-order band-pass.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: digital high-pass from the same first-order prototype}]
+Start from $H_p(s_p)=1/(1+s_p)$ and choose a high-pass half-power edge $\omega_c=\pi/2$.
+\begin{enumerate}[leftmargin=*]
+\item Prewarp to $\Omega_c=2/T_s$. With $s_p=\Omega_c/s$, the analog filter becomes $H_{\rm HP}(s)=s/(s+\Omega_c)$.
+\item The bilinear substitution gives $H(z)=(1-z^{-1})/2$ for this choice of edge.
+\item Check $H(1)=0$, $|H(-1)|=1$ and magnitude $1/\sqrt2$ at $\pi/2$. Leaving the numerator unchanged from the low-pass mapping would fail these endpoint checks.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: distinguish band-stop and band-pass mappings}]
+With the same prototype and prewarped edges $2,8$ rad/s, the band-stop mapping gives
+\[
+ H_{\rm BS}(s)=\frac{s^2+16}{s^2+6s+16}.
+\]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Notch.} The two zeros are $s=\pm j4$.
+\item \textbf{Verify the gains.} DC and the high-frequency limit have unity gain. At $\Omega_1$ and $\Omega_2$, the magnitude is $1/\sqrt2$.
+\item \textbf{Map the zeros.} The bilinear transform places them at angles $\pm2\arctan(4T_s/2)$. Frequency warping means these need not be at the arithmetic midpoint of the digital edge angles.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Implementation and verification}
+\begin{itemize}[leftmargin=*]
+\item \textbf{FIR.} Check tap symmetry, length, endpoint zeros and delay. Measure maximum weighted or unweighted errors as requested.
+\item \textbf{IIR.} Group conjugate poles and zeros into real second-order sections. Scale internal signals before fixed-point use and verify after quantization.
+\item \textbf{Frequency-grid check.} Inspect each band on a dense grid and test exact edges separately. Logarithmic plots can hide zero gain if converted carelessly. Use magnitude bounds and stable pole checks to verify the numerical design.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: choose a digital Butterworth cutoff from both constraints}]
+At $T_s=1$ s use digital passband edge $\pi/3$, stopband edge $\pi/2$, passband loss at most $1$ dB and stopband attenuation at least $20$ dB.
+\begin{enumerate}[leftmargin=*]
+\item Prewarp to $\Omega_p=2/\sqrt3$ and $\Omega_s=2$ rad/s. The ratio is $\sqrt3$.
+\item The Butterworth order formula gives
+\[
+ N=\left\lceil\frac{\log(99/(10^{0.1}-1))}{2\log\sqrt3}\right\rceil=6 .
+\]
+\item Satisfy the pass edge exactly by choosing $\Omega_c=\Omega_p/(10^{0.1}-1)^{1/12}\approx1.292$ rad/s. At the stop edge, $10\log_{10}[1+(2/\Omega_c)^{12}]\approx22.8$ dB. The stop constraint is met with margin because order was rounded up.
+\item Construct the stable analog poles at radius $\Omega_c$, normalize the DC gain, then map each section with the bilinear substitution. The chosen analog cutoff is not the original pass edge.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Comparison of FIR and IIR Digital Filters:}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.1cm}|Y|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Feature}} & \multicolumn{1}{c|}{\textbf{FIR Filter}} & \multicolumn{1}{c|}{\textbf{IIR Filter}} \\ \hline
+Impulse response & Finite duration (non-recursive) & Infinite duration (recursive feedback) \\ \hline
+Stability & Always BIBO stable & Must verify all poles lie inside $|z|=1$ \\ \hline
+Phase linearity & Exact linear phase easily guaranteed (symmetric taps) & Nonlinear phase (requires all-pass equalization if needed) \\ \hline
+Filter order & Higher order for sharp magnitude cutoff & Lower order for same transition sharpness \\ \hline
+Finite word length & No zero-input limit cycles & Can suffer from limit cycles \& pole drift \\ \hline
+\end{tabularx}%
+\endgroup
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 2}\\[3pt]
+  {\small\color{mydark} Design of FIR and IIR Digital Filters $|$ EC504}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+Digital edge & $\omega=2\pi f/f_s$ rad/sample \\[2pt]
+Linear-phase delay & $D=(L-1)/2$ samples ($h[n]=\pm h[L-1-n]$) \\[2pt]
+Window FIR design & $h[n]=h_d[n-D]\,w[n]$, $0\le n<L$ \\[2pt]
+Kaiser order estimate & $N \approx (A-8)/(2.285\,\Delta\omega)$ \\[2pt]
+Minimax (Remez) & $\min\max_\omega |W(\omega)[A(\omega)-A_d(\omega)]|$ \\[2pt]
+Butterworth order & $N_{\rm B}=\lceil\log(\epsilon_s^2/\epsilon_p^2)/(2\log(\Omega_s/\Omega_p))\rceil$ \\[2pt]
+Bilinear prewarping & $\Omega=(2/T_s)\tan(\omega/2)$, $s=\frac{2}{T_s}\frac{1-z^{-1}}{1+z^{-1}}$ \\[2pt]
+Impulse invariance & $h_d[n]=T_s h_a(nT_s)$, $z_i=e^{p_i T_s}$ \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Transition Band:} Interval $\Delta\omega=\omega_s-\omega_p$ separating passband and stopband edges.
+\item \textbf{Linear Phase:} Phase response $-\omega D$ giving distortionless constant group delay $D$.
+\item \textbf{Gibbs Phenomenon:} Persistent $\sim 9\%$ overshoot near ideal edges from window truncation.
+\item \textbf{Equiripple Filter:} Parks--McClellan FIR minimizing peak weighted error across designed bands.
+\item \textbf{Maximally Flat:} Butterworth condition maximizing zero derivatives of $|H_a(j\Omega)|^2$ at DC.
+\item \textbf{Frequency Warping:} Nonlinear $\tan(\omega/2)$ compression of analog frequency by bilinear map.
+\item \textbf{Prewarping:} Mapping target digital edges via $\Omega=(2/T_s)\tan(\omega/2)$ prior to analog design.
+\item \textbf{Transmission Zero:} Frequency where $|H(e^{j\omega})|=0$ (created by stopband zeros in Elliptic/Cheb II).
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{What is the length of an order-20 FIR, and when is its delay an integer?}
+Length is $L=21$ taps; odd $L$ gives integer group delay $D=(21-1)/2=10$ samples.
+\item \Q{Why is a Type II symmetric even-length FIR unsuitable for a high-pass filter?}
+Symmetric tap pairs cancel at Nyquist ($\omega=\pi$), forcing a fixed zero there.
+\item \Q{Why does Hamming window achieve $53$ dB attenuation vs. $21$ dB for Rectangular?}
+Raised-cosine tapering lowers sidelobes ($-13$ to $-41$ dB) while doubling main-lobe width.
+\item \Q{What theorem underpins the Parks--McClellan Remez exchange algorithm?}
+The Alternation Theorem: optimal Type I FIRs exhibit at least $D+2$ alternating error extrema.
+\item \Q{Contrast Butterworth, Chebyshev I, Chebyshev II, and Elliptic magnitude profiles.}
+Butterworth is monotonic; Cheb I ripples in passband; Cheb II ripples in stopband; Elliptic ripples in both.
+\item \Q{Which IIR prototype gives minimum order for given $(A_p, A_s, \Omega_p, \Omega_s)$?}
+The Elliptic (Cauer) prototype, trading ripple in both bands and phase nonlinearity for lowest order.
+\item \Q{Why is prewarping needed in bilinear transformation?}
+To offset the nonlinear $\Omega=(2/T_s)\tan(\omega/2)$ compression so critical band edges match exactly.
+\item \Q{Why can impulse invariance alias while bilinear transformation cannot?}
+Impulse invariance samples $h_a(t)$, repeating analog spectra; bilinear maps $j\Omega$ bijectively onto $|z|=1$.
+\item \Q{Can impulse invariance directly design high-pass or band-stop filters?}
+No, because those analog responses are not bandlimited and alias heavily when sampled.
+\item \Q{What happens to prototype order in low-pass-to-band-pass transformation?}
+Substituting $s_p=(s^2+\Omega_0^2)/(Bs)$ doubles the analog prototype order.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of FIR and IIR Design Methods}]
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Design Method}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Exam Takeaway}} \\ \hline
+Window FIR & Truncates ideal $h_d[n]$ with taper $w[n]$; simple closed form, fixed sidelobes. \\ \hline
+Parks--McClellan & Equalizes weighted extrema via Remez exchange; minimum-order linear-phase FIR. \\ \hline
+Butterworth vs. Cheb. & Butterworth is flat/monotonic (highest order); Chebyshev trades ripple for lower order. \\ \hline
+Elliptic IIR & Equiripple in both bands with finite stopband zeros; minimum possible IIR order. \\ \hline
+Bilinear vs. Imp. Inv. & Bilinear is alias-free (needs prewarping); impulse invariance fits bandlimited LP/BP only. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+\end{document}

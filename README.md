@@ -40,7 +40,7 @@ Every topic follows: **Definition → Concept → Working → Formula → Diagra
 | [2nd SEM](#2nd-semester) | Previous-curriculum notes available | 2 subjects (12 modules) | [2026–27 curriculum](2nd%20SEM/New%20Syllabus%20Subjects/SEM-2%20NEW_ECE_MAKAUT_SYLLABUS_2026-27.pdf) · [Previous curriculum](2nd%20SEM/SEM-2%20OLD_ECE_MAKAUT_SYLLABUS.pdf) |
 | [3rd SEM](#3rd-semester) | ✅ Complete | 6 subjects (27 modules) | [`SEM-3 ECE_MAKAUT_SYLLABUS.pdf`](3rd%20SEM/SEM-3%20ECE_MAKAUT_SYLLABUS.pdf) |
 | [4th SEM](#4th-semester) | ✅ Complete | 6 subjects (29 modules) | [`SEM-4 ECE_MAKAUT_SYLLABUS.pdf`](4th%20SEM/SEM-4%20ECE_MAKAUT_SYLLABUS.pdf) |
-| [5th SEM](#5th-semester) | 🟡 In Progress | 3 subjects (16 modules) | [`SEM-5 ECE_MAKAUT_SYLLABUS.pdf`](5th%20SEM/SEM-5%20ECE_MAKAUT_SYLLABUS.pdf) |
+| [5th SEM](#5th-semester) | 🟡 In Progress | 4 subjects (20 modules) | [`SEM-5 ECE_MAKAUT_SYLLABUS.pdf`](5th%20SEM/SEM-5%20ECE_MAKAUT_SYLLABUS.pdf) |
 | [6th SEM](#6th-semester) | ✅ Complete | 10 subjects (55 modules) | [`SEM-6 ECE_MAKAUT_SYLLABUS.pdf`](6th%20SEM/SEM-6%20ECE_MAKAUT_SYLLABUS.pdf) |
 | [7th SEM](#7th-semester) | ✅ Complete | 13 subjects (80 modules) | [`SEM-7 ECE_MAKAUT_SYLLABUS.pdf`](7th%20SEM/SEM-7%20ECE_MAKAUT_SYLLABUS.pdf) |
 | [8th SEM](#8th-semester) | ✅ Complete | 12 subjects (63 modules) | [`SEM-8 ECE_MAKAUT_SYLLABUS.pdf`](8th%20SEM/SEM-8%20ECE_MAKAUT_SYLLABUS.pdf) |
@@ -103,6 +103,7 @@ The table lists previous-curriculum notes. The 2026–27 syllabus is available a
 | EC501 | [Electromagnetic Waves](5th%20SEM/01.%20Electromagnetic%20Waves/EC501_Electromagnetic_Waves.pdf) | 5 |
 | EC502 | [Computer Architecture](5th%20SEM/02.%20Computer%20Architecture/EC502_Computer_Architecture.pdf) | 7 |
 | EC503 | [Digital Communication and Stochastic Process](5th%20SEM/03.%20Digital%20Communication%20and%20Stochastic%20Process/EC503_Digital_Communication_and_Stochastic_Process.pdf) | 4 |
+| EC504 | [Digital Signal Processing](5th%20SEM/04.%20Digital%20Signal%20Processing/EC504_Digital_Signal_Processing.pdf) | 4 |
 
 ---
 

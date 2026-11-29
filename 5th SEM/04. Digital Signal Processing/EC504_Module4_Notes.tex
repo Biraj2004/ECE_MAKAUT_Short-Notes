@@ -1,0 +1,595 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC504}\;\color{mydark}--- Digital Signal Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 4 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC504 --- Module 4 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC504 --- Digital Signal Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 4 Exam Notes: Wavelets and Filter Banks}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Wavelets and Filter Banks}
+\subsection{Origin and purpose of time--scale analysis}
+\begin{tcolorbox}[defbox,title={Wavelet}]
+A wavelet is a localized oscillatory function ($\int_{-\infty}^{\infty}\psi(t)\,dt = 0$) used to measure signal features at different positions and scales. A mother wavelet generates analyzing functions by scaling and translation.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Historical origin.} Evolved across three communities: Haar (1910 orthonormal step basis), Gabor (1946 windowed Fourier transform), Morlet \& Grossmann (1981--84 constant-shape seismic CWT), Mallat \& Meyer (1986 multiresolution analysis linking wavelets to subband filter banks), and Daubechies (1988 compactly supported orthonormal bases).
+\item \textbf{Fourier limitation \& Heisenberg bound.} Global sinusoids $e^{j2\pi f t}$ lack time localization for non-stationary transients. By Heisenberg's uncertainty principle, $\Delta t \cdot \Delta f \ge \frac{1}{4\pi}$.
+\item \textbf{Short-time Fourier transform (STFT).} Multiplies by a fixed window $w(t-\tau)$, producing a uniform, rigid time--frequency resolution grid across all frequencies.
+\item \textbf{Wavelet constant-$Q$ multiresolution.} Small scales use narrow windows for sharp time localization of high-frequency bursts; large scales use wide windows for fine frequency discrimination of slow components.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Time--frequency tiling grids: Fourier vs. STFT vs. Wavelet}]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize]
+% FT Grid
+\node[font=\footnotesize\bfseries,myred] at (1.3,2.86) {Fourier Transform};
+\draw[->] (0,0)--(2.8,0) node[right] {$t$};
+\draw[->] (0,0)--(0,2.2) node[above] {$f$};
+\foreach \y in {0.4,0.8,1.2,1.6,2.0} {\draw[myred!60] (0,\y)--(2.5,\y);}
+\node[below,font=\scriptsize] at (1.25,-0.08) {No time localization};
+% STFT Grid
+\begin{scope}[xshift=4.2cm]
+\node[font=\footnotesize\bfseries,myteal] at (1.3,2.86) {STFT (Fixed Window)};
+\draw[->] (0,0)--(2.8,0) node[right] {$t$};
+\draw[->] (0,0)--(0,2.2) node[above] {$f$};
+\foreach \x in {0.5,1.0,1.5,2.0,2.5} {\draw[myteal!60] (\x,0)--(\x,2.0);}
+\foreach \y in {0.5,1.0,1.5,2.0} {\draw[myteal!60] (0,\y)--(2.5,\y);}
+\node[below,font=\scriptsize] at (1.25,-0.08) {Constant $\Delta t \times \Delta f$ tiles};
+\end{scope}
+% Wavelet Grid
+\begin{scope}[xshift=8.4cm]
+\node[font=\footnotesize\bfseries,mypurple] at (1.3,2.86) {Wavelet (Multiresolution)};
+\draw[->] (0,0)--(2.8,0) node[right] {$t$};
+\draw[->] (0,0)--(0,2.2) node[above] {$f$};
+\draw[mypurple!70] (0,0) rectangle (2.5,2.0);
+\draw[mypurple!70] (0,0.4)--(2.5,0.4) (0,0.9)--(2.5,0.9);
+\draw[mypurple!70] (1.25,0.4)--(1.25,0.9);
+\foreach \x in {0.625,1.25,1.875} {\draw[mypurple!70] (\x,0.9)--(\x,2.0);}
+\node[below,font=\scriptsize] at (1.25,-0.08) {Adaptive $\Delta t$ and $\Delta f$};
+\end{scope}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Compressed and stretched Haar wavelet shapes}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,font=\small]
+\draw[->] (0,0)--(5.1,0) node[right] {$t$};
+\draw[myteal,thick] (0.2,0)--(1.45,0)--(1.45,0.72)--(2.05,0.72)--(2.05,-0.72)--(2.65,-0.72)--(2.65,0)--(4.9,0);
+\node[above] at (2.05,0.84) {Small scale};
+\begin{scope}[xshift=6.3cm]
+\draw[->] (0,0)--(5.05,0) node[right] {$t$};
+\draw[myred,thick] (0.2,0)--(0.68,0)--(0.68,0.43)--(2.08,0.43)--(2.08,-0.43)--(3.48,-0.43)--(3.48,0)--(4.9,0);
+\node[above] at (2.08,0.84) {Large scale};
+\end{scope}
+\end{tikzpicture}
+\end{tcolorbox}
+
+The sketch is qualitative. Energy-normalized scaling multiplies amplitude by $a^{-1/2}$ so the $L^2$ norm is unchanged across scales.
+
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi
+\section{Continuous Wavelet Transform}
+\begin{tcolorbox}[defbox,title={Continuous wavelet transform}]
+The CWT is the inner product between a signal and translated, scaled copies of a mother wavelet. With positive scale $a$ and translation $b$,
+\[
+ \psi_{a,b}(t)=a^{-1/2}\psi((t-b)/a),\qquad
+ W_x(a,b)=\int_{-\infty}^{\infty}x(t)\psi_{a,b}^*(t)\,dt.
+\]
+\end{tcolorbox}
+
+\subsection{Normalization, admissibility and scale}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Normalize.} Substitute $u=(t-b)/a$ in the wavelet energy integral. The factor $1/a$ from squared amplitude cancels $dt=a\,du$, so every scaled copy has the same energy.
+\item \textbf{Translate.} Localization near $b$ lets coefficients indicate when an event occurs. Translating the input translates the CWT along $b$.
+\item \textbf{Scale.} If $\Psi(f)$ is the Fourier transform, $\Psi_{a,b}(f)=\sqrt a\,e^{-j2\pi fb}\Psi(af)$. A mother peak at $f_\psi$ moves to $f_\psi/a$. This is a wavelet-dependent center-frequency correspondence rather than an exact sinusoidal frequency label.
+\item \textbf{Admissibility and reconstruction.} Exact inverse CWT exists if Calder\'on's admissibility constant is finite:
+\[
+ C_\psi = \int_{-\infty}^{\infty} \frac{|\Psi(\omega)|^2}{|\omega|}\,d\omega < \infty,\qquad
+ x(t) = \frac{1}{C_\psi}\int_{0}^{\infty}\int_{-\infty}^{\infty} W_x(a,b)\,\psi_{a,b}(t)\,\frac{db\,da}{a^2}.
+\]
+Finiteness of $C_\psi$ requires $\Psi(0)=\int_{-\infty}^{\infty}\psi(t)\,dt=0$ (zero mean), so an admissible wavelet annihilates constant baselines on interior support.
+\end{enumerate}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Moment condition.} With $p$ vanishing moments, $\int t^k\psi(t)\,dt=0$ for $0\le k<p$.
+\item \textbf{Trend rejection.} A polynomial of degree at most $p-1$ cancels where the wavelet's full support lies in the record.
+\item \textbf{Interpreting detail.} Edges and transients can produce high-frequency detail. Finite windows and boundary handling can also create coefficients.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: locate an edge with a continuous Haar wavelet}]
+Use the unit-scale Haar mother $\psi(u)=1$ for $0\le u<1/2$, $-1$ for $1/2\le u<1$, and zero otherwise. Take $x(t)=u(t-t_0)$, the unit step at $t_0$, and positive scale $a$.
+\begin{enumerate}[leftmargin=*]
+\item The analyzing support is $[b,b+a]$. If it lies entirely before or after the step, the coefficient is zero: the signal is constant on the support.
+\item Set $b=t_0-a/2$ to align the sign change with the step. Only the negative half overlaps the unit signal, so $W_x(a,b)=-(a/2)/\sqrt a=-\sqrt a/2$.
+\item The location of the large response comes from alignment. Its scale-dependent magnitude follows the chosen normalization. A local maximum can identify the edge, and the coefficient sign reflects wavelet orientation.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Reading a scalogram}
+\begin{tcolorbox}[defbox,title={Scalogram}]
+A scalogram displays coefficient magnitude squared $|W_x(a,b)|^2$ over translation and scale, or over translation and a converted pseudo-frequency. The color or shading measures coefficient strength under the chosen normalization.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Stationary tone.} It gives a ridge near its matching scale across much of the signal duration.
+\item \textbf{Transient.} A sharp edge or impulse gives a localized response across multiple scales.
+\item \textbf{Chirp.} Increasing instantaneous frequency tends to move the ridge toward smaller scales.
+\item \textbf{Edge effects.} At large scales the analyzing window is broad. Coefficients near the record ends are affected by padding and boundary policy. Interpret their location and strength with that limitation in mind.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: convert scale to pseudo-frequency}]
+A discrete implementation samples at $f_s=800$ Hz. Its mother center frequency is $f_\psi=0.75$ cycles per unit-scale sample.
+\begin{enumerate}[leftmargin=*]
+\item Convert using $f_{\rm pseudo}=f_\psi f_s/a$.
+\item At $a=3$, the pseudo-frequency is $200$ Hz. At $a=12$, it is $50$ Hz.
+\item A ridge shifting from scale $12$ to scale $3$ therefore moves toward higher frequencies. The exact mapping depends on the analyzing wavelet and the software's convention.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Discrete Wavelet Transform and Multiresolution}
+\begin{tcolorbox}[defbox,title={Discrete wavelet transform}]
+The discrete wavelet transform (DWT) uses a discrete set of scales and translations. In a standard critically sampled dyadic implementation, analysis filters split the signal into approximation and detail coefficients and downsample each by two.
+\end{tcolorbox}
+\subsection{Dyadic scales, MRA nested spaces, and CWT vs. DWT classification}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Dyadic grid.} Substitute $a=2^j$ and $b=k2^j$ to get $\psi_{j,k}(t)=2^{-j/2}\psi(2^{-j}t-k)$.
+\item \textbf{Coarse approximation.} Scaling functions $\phi_{j,k}$ span the approximation spaces, which are nested as $\cdots\subset V_{j+1}\subset V_j\subset V_{j-1}\cdots$ under this convention.
+\item \textbf{Detail complement.} In orthogonal multiresolution analysis (MRA), $V_j=V_{j+1}\oplus W_{j+1}$, where $W_{j+1}$ contains the removed detail. Level 1 is the first split of the original samples.
+\end{itemize}
+
+\textbf{Classification and Comparison: FT vs. STFT vs. CWT vs. DWT:}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{2.8cm}|>{\small\centering\arraybackslash}m{2.9cm}|>{\small\centering\arraybackslash}m{2.85cm}|Y|}\hline
+\textbf{Transform} & \textbf{Sampling grid} & \textbf{Redundancy} & \textbf{Primary application \& characteristics} \\ \hline
+STFT & Uniform fixed window & High (sliding overlap) & Fixed $\Delta t, \Delta f$ spectrogram; fails on mixed fast/slow transients. \\ \hline
+CWT & Continuous $(a,b)$ & Very high & Smooth scalograms, ridge tracking, singularity \& edge detection. \\ \hline
+Dyadic DWT & $a=2^j, b=k2^j$ & Non-redundant (critical) & Fast $O(N)$ filter-bank pyramid; denoising \& compression (JPEG 2000). \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Approximation.} The low-pass branch captures coarse structure. Its output is sent to the next split in the ordinary pyramid.
+\item \textbf{Detail.} The high-pass branch captures changes removed from that approximation. Keep it for reconstruction or coefficient processing.
+\item \textbf{Nested spaces.} A finer approximation decomposes into the next coarser approximation and its complementary detail. In an orthonormal construction the two components are orthogonal.
+\item \textbf{Wavelet packet.} Further filter both approximation and detail branches when a finer partition of frequency bands is desired. The ordinary DWT pyramid recursively splits only the approximation branch.
+\item \textbf{Boundary rule.} For a finite signal choose a consistent extension (for example periodic or symmetric) and a convention for odd lengths. The coefficient count and exact edge reconstruction depend on the adopted finite-length transform.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Two levels of a critically sampled wavelet pyramid}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,text width=2.45cm,align=center,minimum height=0.88cm,font=\small}]
+\node[b] (l1) at (0,0.95) {Low-pass\\and downsample};
+\node[b] (h1) at (0,-1.1) {High-pass\\and downsample};
+\node[b] (l2) at (5,1.87) {Low-pass\\and downsample};
+\node[b] (h2) at (5,0.02) {High-pass\\and downsample};
+\draw[->] (-2.62,0) node[left] {$x[n]$} |- (l1.west);
+\draw[->] (-2.62,0) |- (h1.west);
+\draw[->] (h1.east)--++(1.64,0) node[right] {$d_1[k]$};
+\draw (l1.east)--++(1.22,0) coordinate (a);
+\node[above] at (a) {$a_1[k]$};
+\draw[->] (a)|-(l2.west);
+\draw[->] (a)|-(h2.west);
+\draw[->] (l2.east)--++(1.25,0) node[right] {$a_2[k]$};
+\draw[->] (h2.east)--++(1.25,0) node[right] {$d_2[k]$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Haar transform and inverse}
+For each adjacent sample pair $(u,v)$, take
+\[
+ a=(u+v)/\sqrt2,\qquad d=(u-v)/\sqrt2.
+\]
+The first value is a normalized sum and the second a normalized difference. Invert with $u=(a+d)/\sqrt2$ and $v=(a-d)/\sqrt2$. The $2$-by-$2$ transformation is orthonormal, so $u^2+v^2=a^2+d^2$ for real samples.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: two-level Haar analysis and exact reconstruction}]
+Take $(4,2,6,2)$.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Level 1.} Pairwise sums and differences give $a_1=(3\sqrt2,4\sqrt2)$ and $d_1=(\sqrt2,2\sqrt2)$.
+\item \textbf{Level 2.} Apply Haar to $a_1$ only, giving $a_2=7$ and $d_2=-1$.
+\item \textbf{Inverse.} Recover $a_1=((7-1)/\sqrt2,(7+1)/\sqrt2)$, then invert both level-1 pairs with their saved details. The output is $(4,2,6,2)$.
+\item \textbf{Energy check.} $7^2+(-1)^2+(\sqrt2)^2+(2\sqrt2)^2=60$, equal to $4^2+2^2+6^2+2^2$.
+\end{enumerate}
+\end{tcolorbox}
+
+A pairwise description fixes indexing and signs explicitly. Filter-bank drawings can use a delayed or reversed tap convention. Use the matching synthesis convention for a correct inverse.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: count and interpret wavelet subbands}]
+Use $N=1024$ samples and three dyadic levels.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Count the retained arrays.} $d_1$ contains $512$ samples, $d_2$ contains $256$, and $d_3$ and $a_3$ contain $128$ each. Total: $1024$.
+\item \textbf{Estimate the physical bands.} For ideal half-band analysis, $d_j$ covers approximately $[f_s/2^{j+1},f_s/2^j]$. Finite filters have overlapping transitions.
+\item \textbf{Substitute $f_s=8$ kHz.} $d_3$ is associated with roughly $0.5$--$1$ kHz and $a_3$ with DC to $0.5$ kHz.
+\end{enumerate}
+\end{tcolorbox}
+
+
+\section{Analysis and Synthesis Filter Banks}
+\begin{tcolorbox}[defbox,title={Two-channel filter bank and perfect reconstruction}]
+An analysis bank forms subbands using filters $H_0,H_1$ and downsamplers. A synthesis bank upsamples the subbands, filters with $G_0,G_1$, and adds the branches. A perfect-reconstruction bank returns the original signal up to a fixed gain and delay.
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Signal flow through a two-channel analysis and synthesis bank}]
+\centering
+\begin{tikzpicture}[>=Stealth,b/.style={draw=myteal,fill=hdrteal,rounded corners,minimum width=1.55cm,minimum height=0.65cm,font=\small}]
+\foreach \y/\k in {0.95/0,-0.95/1}{
+ \node[b] (h\k) at (0,\y) {$H_{\k}(z)$};
+ \node[b] (d\k) at (2.3,\y) {$\downarrow 2$};
+ \node[b] (u\k) at (5.05,\y) {$\uparrow 2$};
+ \node[b] (g\k) at (7.35,\y) {$G_{\k}(z)$};
+ \draw[->] (h\k)--(d\k);
+ \draw[->] (d\k)--node[above,font=\scriptsize] {Subband \k} (u\k);
+ \draw[->] (u\k)--(g\k);
+ \draw[->] (-1.62,0) |- (h\k.west);
+}
+\node[draw=myred,fill=hdrred,circle,font=\small] (s) at (9.48,0) {$+$};
+\node[left] at (-1.62,0) {$x[n]$};
+\draw[->] (g0.east)--++(0.6,0)-|(s.north);
+\draw[->] (g1.east)--++(0.6,0)-|(s.south);
+\draw[->] (s)--++(0.78,0) node[right] {$y[n]$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\subsection{Alias cancellation and distortion condition}
+\begin{enumerate}[leftmargin=*]
+\item After filtering by $H_k(z)$, downsampling by two and upsampling by two retains the even-indexed samples. For a sequence $V(z)$ the transform of this even-index mask is $\tfrac12[V(z)+V(-z)]$.
+\item Apply that mask to both branches, filter with $G_k(z)$ and sum:
+\[
+\begin{aligned}
+ Y(z)&=T(z)X(z)+A(z)X(-z),\\
+ T(z)&=\tfrac12[G_0(z)H_0(z)+G_1(z)H_1(z)],\\
+ A(z)&=\tfrac12[G_0(z)H_0(-z)+G_1(z)H_1(-z)].
+\end{aligned}
+\]
+\item \textbf{Cancel aliasing.} Require $A(z)=0$. Aliasing can occur within each branch even when synthesis cancels it in the overall output.
+\item \textbf{Remove distortion.} Require $T(z)=c z^{-d}$ for a nonzero constant gain $c$ and integer delay $d$. Canceling the alias term alone does not guarantee perfect reconstruction.
+\item \textbf{Quadrature Mirror Filter (QMF) \& CQF designs.} Classical QMF sets $H_1(z)=H_0(-z)$ with synthesis $G_0(z)=H_0(z)$ and $G_1(z)=-H_1(z)$ (forcing $A(z)=0$, yielding exact PR only for 2-tap Haar and approximate PR otherwise). Conjugate Quadrature Filters (CQF) achieve exact FIR perfect reconstruction via power-complementary alternating flip $H_1(z)=-z^{-(L-1)}H_0(-z^{-1})$ when $|H_0(e^{j\omega})|^2+|H_0(e^{j(\omega+\pi)})|^2=2$.
+\end{enumerate}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: verify perfect reconstruction of a Haar bank}]
+Use the convolution convention
+\[
+\begin{aligned}
+ H_0(z)&=(1+z^{-1})/\sqrt2,&H_1(z)&=(1-z^{-1})/\sqrt2,\\
+ G_0(z)&=H_0(z),&G_1(z)&=-H_1(z).
+\end{aligned}
+\]
+Since $H_0(-z)=H_1(z)$ and $H_1(-z)=H_0(z)$, the two alias products cancel. The direct transfer is
+\[
+ T(z)=\tfrac12(H_0^2-H_1^2)
+      =\tfrac14[(1+z^{-1})^2-(1-z^{-1})^2]=z^{-1}.
+\]
+The output equals the original delayed by one sample under this convention. Indexing differs from the explicit adjacent-pair matrix example, whose inverse assumed aligned pairs.
+\end{tcolorbox}
+
+\subsection{Orthogonal, biorthogonal and practical choices}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Orthogonal bank.} The analysis basis is orthonormal. The synthesis operator is the inverse of analysis and uses the corresponding adjoint with alignment conventions. Energy is conserved.
+\item \textbf{Biorthogonal bank.} Analysis and synthesis use distinct dual bases. They can provide symmetry and exact reconstruction without preserving ordinary coefficient energy.
+\item \textbf{Haar versus smoother families.} Haar has two-tap filters and one vanishing moment. Smoother designs can capture polynomial trends better but typically span more samples and require more attention to boundaries.
+\item \textbf{Analysis only versus reconstruction.} For time--frequency inspection use CWT or a redundant discrete transform if shift effects matter. For efficient coding use DWT and save the matching synthesis policy. A one-sample shift can alter dyadic downsampled coefficients.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: estimate error after suppressing a detail band}]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Keep the coarser coefficients.} Set the fine detail $d_1$ to zero and retain $a_2=7$ and $d_2=-1$.
+\item \textbf{Reconstruct.} The output is $(3,3,4,4)$. The error vector is $(1,-1,2,-2)$, with squared error $10$.
+\item \textbf{Verify by energy.} The discarded detail energy is $(\sqrt2)^2+(2\sqrt2)^2=10$. Orthogonality makes it equal the reconstruction error energy. Fewer retained coefficients give a sparser but less accurate representation.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Choose CWT, DWT or a general filter bank}
+\par\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.2cm}|Y|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Task}} & \multicolumn{1}{c|}{\textbf{Suitable Representation}} & \multicolumn{1}{c|}{\textbf{Check Before Interpreting}} \\ \hline
+Locate a transient or ridge & CWT sampled on a sufficiently fine scale grid. & Mother wavelet, center-frequency convention, and edge region. \\ \hline
+Compactly code localized changes & Critically sampled DWT. & Boundary extension, reconstruction filter pair, and errors from thresholding. \\ \hline
+Split bandwidth into equal subbands & Full or selected wavelet packet tree. & The tree determines actual bandwidths and temporal resolution. \\ \hline
+Reconstruct after subband filtering & A designed analysis--synthesis bank. & Alias cancellation, direct transfer delay, and conventions for finite records. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[formulabox,title={Long-answer route: demonstrate perfect reconstruction}]
+\begin{enumerate}[leftmargin=*]
+\item Draw both branches with filter labels and rate changes. State the downsampling and upsampling factors.
+\item Write the direct and alias terms by applying the even-index mask to each filtered branch.
+\item Check that the alias terms sum to zero for all $z$ in the transform relation.
+\item Check that the remaining response is a nonzero gain times a pure delay. Report that gain and delay explicitly.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Two-dimensional wavelets and selective reconstruction}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Filter along each axis.} Apply the one-dimensional bank along the image rows, then down the columns.
+\item \textbf{Read the subbands.} Low pass on both axes gives the approximation. Low--high, high--low and high--high give the detail subbands. State the axis order when assigning orientation labels.
+\item \textbf{Repeat at the next level.} The ordinary pyramid processes only the low--low branch again.
+\end{enumerate}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: analyze a two-by-two image block with Haar}]
+Use the image block $\begin{bmatrix}4&4\\0&0\end{bmatrix}$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Transform each row.} Normalized sums give $4\sqrt2,0$. Both row differences are zero.
+\item \textbf{Transform each column of coefficients.} The low pair gives $4$ in low--low and $4$ in horizontal-low/vertical-high. Both subbands involving horizontal-high are zero.
+\item \textbf{Check energy and reconstruct.} The input energy $32$ equals $4^2+4^2$. Dropping the detail gives four pixels of value $2$, eliminating the horizontal edge.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Hard thresholding.} $d_{\rm H}=\begin{cases} d, & |d|\ge\lambda \\ 0, & |d|<\lambda \end{cases}$. Preserves large peaks exactly, but creates a discontinuity at $\pm\lambda$.
+\item \textbf{Soft thresholding.} $d_{\rm S}=\operatorname{sgn}(d)\max(|d|-\lambda,0)$. Continuous everywhere, shrinking retained coefficients by $\lambda$ toward zero to suppress artifacts.
+\item \textbf{Donoho--Johnstone universal threshold.} For additive Gaussian noise of variance $\sigma^2$ and signal length $N$, $\lambda=\sigma\sqrt{2\ln N}$ provides a standard denoising baseline.
+\end{itemize}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: compare hard and soft thresholding}]
+Let detail coefficients be $d=(0.4,\,-1.5,\,3.0,\,-0.9)$ with threshold $\lambda=1.0$.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Hard thresholding:} Zero out $|d|<1.0$ ($0.4$ and $-0.9$) and keep the rest unchanged, giving $d_{\rm H}=(0,\,-1.5,\,3.0,\,0)$.
+\item \textbf{Soft thresholding:} Zero out $|d|<1.0$ and shrink surviving magnitudes by $1.0$, giving $d_{\rm S}=(0,\,-0.5,\,2.0,\,0)$.
+\item \textbf{Exam comparison:} Hard thresholding yields lower peak bias on clean edges, whereas soft thresholding produces visually smoother denoised signals without Gibbs-like discontinuities.
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 4}\\[3pt]
+  {\small\color{mydark} Wavelets and Filter Banks $|$ EC504}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+Heisenberg bound & $\Delta t\cdot\Delta f\ge \frac{1}{4\pi}$ (variable tiling in wavelets) \\[2pt]
+Scaled wavelet & $\psi_{a,b}(t)=a^{-1/2}\psi((t-b)/a)$ \\[2pt]
+CWT \& Admissibility & $W_x(a,b)=\langle x,\psi_{a,b}\rangle$, $C_\psi=\int_{-\infty}^\infty \frac{|\Psi(\omega)|^2}{|\omega|}\,d\omega<\infty$ \\[2pt]
+Haar orthonormal pair & $a=(u+v)/\sqrt2$, $d=(u-v)/\sqrt2$ \\[2pt]
+MRA nested spaces & $V_{j+1}\subset V_j$ and $V_j = V_{j+1} \oplus W_{j+1}$ \\[2pt]
+Perfect reconstruction & $A(z)=\tfrac12[G_0H_0(-z)+G_1H_1(-z)]=0$, $T(z)=cz^{-d}$ \\[2pt]
+QMF / CQF relation & $H_1(z)=H_0(-z)$; $|H_0(e^{j\omega})|^2+|H_0(e^{j(\omega+\pi)})|^2=2$ \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Mother Wavelet:} Zero-mean, finite-energy prototype $\psi(t)$ dilated and shifted across scales.
+\item \textbf{Admissibility:} $C_\psi<\infty$ ($\Psi(0)=0$), guaranteeing exact inverse CWT reconstruction.
+\item \textbf{Scalogram:} Plot of squared CWT magnitude $|W_x(a,b)|^2$ over translation and scale.
+\item \textbf{Multiresolution (MRA):} Nested subspaces $V_j$ split by orthogonal detail complements $W_j$.
+\item \textbf{Approximation / Detail:} Low-pass coarse trend ($a_j$) and high-pass localized difference ($d_j$).
+\item \textbf{Critical Sampling:} Retaining total coefficient count equal to input length $N$ via $\downarrow 2$.
+\item \textbf{Perfect Reconstruction:} Filter bank condition yielding $y[n]=c\,x[n-d]$ without aliasing/distortion.
+\item \textbf{QMF Bank:} Two-channel filter pair ($H_1(z)=H_0(-z)$) engineered to cancel aliasing.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{Why do wavelets overcome the main limitation of STFT?}
+STFT fixes one window across frequencies; wavelets use narrow windows at high frequencies and wide windows at low frequencies.
+\item \Q{Why must a mother wavelet satisfy the admissibility condition?}
+$C_\psi<\infty$ ensures exact inverse CWT and forces zero mean ($\int\psi(t)dt=0$).
+\item \Q{What does the $a^{-1/2}$ prefactor preserve in CWT?}
+It keeps unit $L^2$ energy invariant across all scales $a>0$.
+\item \Q{How are CWT scale $a$ and pseudo-frequency related?}
+$f_{\rm pseudo} = f_\psi f_s / a$; smaller scales correspond to higher frequencies.
+\item \Q{Distinguish CWT from critically sampled dyadic DWT.}
+CWT uses continuous $(a,b)$ (redundant, good for analysis); DWT uses $a=2^j, b=k2^j$ filter banks (non-redundant, good for coding).
+\item \Q{Which branch is split in standard DWT vs. wavelet packet decomposition?}
+Standard DWT splits only the approximation branch; wavelet packets split both approximation and detail branches.
+\item \Q{State the two conditions for two-channel perfect reconstruction.}
+Alias cancellation $A(z)=0$ and distortionless direct transfer $T(z)=cz^{-d}$.
+\item \Q{How do orthogonal and biorthogonal filter banks differ?}
+Orthogonal banks conserve energy; biorthogonal banks use dual filters enabling symmetric linear-phase FIRs.
+\item \Q{Name the four subbands produced by one level of 2D separable DWT.}
+LL (coarse approximation), LH (horizontal edges), HL (vertical edges), and HH (diagonal details).
+\item \Q{Contrast hard thresholding and soft thresholding in wavelet denoising.}
+Hard thresholding keeps $|d|\ge\lambda$ unchanged (discontinuous); soft thresholding shrinks retained magnitudes by $\lambda$.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of Wavelet Transforms and Filter Banks}]
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Method / Concept}} & \multicolumn{1}{c|}{\textbf{Core Mechanism \& Key Exam Takeaway}} \\ \hline
+FT / STFT & Global sinusoids vs. fixed sliding window; uniform Heisenberg tiling. \\ \hline
+CWT & Continuous $(a,b)$ inner products; redundant scalograms \& transient localization. \\ \hline
+Dyadic DWT & Decimated two-band pyramid splits approximation branch only; $O(N)$ complexity. \\ \hline
+Wavelet Packet & Recursively splits both low-pass and high-pass branches for uniform band resolution. \\ \hline
+QMF / Biorthogonal & Cancels aliasing ($A(z)=0$); biorthogonal pairs give linear-phase symmetry + exact PR. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+\end{document}

@@ -1,0 +1,732 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Page Layout ───────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=0.8in, headheight=14pt]{geometry}
+
+% ─── Fonts (XeLaTeX) ───────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont[Scale=0.88]{TeX Gyre Cursor}
+\setmathfont{Latin Modern Math}
+
+% ─── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{microtype}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tocloft}
+
+% ─── Q&A helper ────────────────────────────────────────────────────────────────
+\newcommand{\Q}[1]{\textbf{#1}\par\noindent\ignorespaces}
+
+% ─── Colour Palette ────────────────────────────────────────────────────────────
+\definecolor{myred}{RGB}{196,30,58}
+\definecolor{mydark}{RGB}{30,30,50}
+\definecolor{mygreen}{RGB}{14,120,80}
+\definecolor{myteal}{RGB}{0,130,140}
+\definecolor{myamber}{RGB}{180,100,0}
+\definecolor{mypurple}{RGB}{100,30,160}
+\definecolor{mygray}{RGB}{246,247,249}
+\definecolor{mgframe}{RGB}{180,185,200}
+\definecolor{watermark}{RGB}{145,150,170}
+\definecolor{hdrred}{RGB}{250,232,235}
+\definecolor{hdrgreen}{RGB}{220,244,233}
+\definecolor{hdrteal}{RGB}{220,242,244}
+\definecolor{hdramber}{RGB}{253,242,215}
+\definecolor{hdrpurple}{RGB}{238,228,255}
+\definecolor{hdrgray}{RGB}{238,240,245}
+\definecolor{rowalt}{RGB}{250,251,253}
+
+% ─── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{myred}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{myred}\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{myteal}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% ─── Paragraph ─────────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ─── TOC Styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{myred}}
+\renewcommand{\cftaftertoctitle}{\par\noindent{\color{myred}\rule{\linewidth}{0.8pt}}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\renewcommand{\cftsubsecfont}{\small\color{mydark}}
+\renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftsubsecindent}{1.4em}
+
+% ─── Table helpers ─────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{mydark}
+\newcolumntype{B}[1]{>{\small\bfseries\raggedright\arraybackslash}m{#1}}
+\newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+% ─── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{myred}\textbf{EC504}\;\color{mydark}--- Digital Signal Processing}
+\fancyhead[R]{\small\color{myteal}\textbf{Module 1 Notes}}
+\fancyfoot[C]{\small\color{mydark}\thepage}
+\fancyfoot[R]{\small\color{watermark}\textit{\copyright\ Biraj}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ─── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, linkcolor=myteal, urlcolor=myteal,
+  pdfauthor={Biraj Sarkar},
+  pdftitle={EC504 --- Module 1 Notes}
+}
+
+% ─── tcolorbox styles ──────────────────────────────────────────────────────────
+\tcbset{
+  tikzbox/.style={
+    colback=mygray, colframe=mgframe, boxrule=0.6pt, arc=4pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    colbacktitle=mgframe, coltitle=mydark,
+    fonttitle=\small\bfseries
+  },
+  defbox/.style={
+    colback=hdrgreen, colframe=mygreen, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mygreen, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  formulabox/.style={
+    colback=hdrteal, colframe=myteal, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=7pt, bottom=7pt,
+    colbacktitle=myteal, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  examplebox/.style={
+    colback=hdramber, colframe=myamber, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=myamber, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  masonbox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=0.8pt, arc=4pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\small\bfseries
+  },
+  exambox/.style={
+    colback=hdrpurple, colframe=mypurple, boxrule=1pt, arc=5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    colbacktitle=mypurple, coltitle=white,
+    fonttitle=\bfseries,
+    breakable, title after break={\textbf{Frequently Asked / Viva Questions (contd.)}}}
+}
+% Make all boxes breakable across pages
+\tcbset{breakable}
+
+% ─── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  block/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  redblock/.style={rectangle, draw=myred, fill=hdrred,
+    text width=2.4cm, align=center, minimum height=0.95cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  netnode/.style={rectangle, draw=myteal, fill=hdrteal,
+    text width=1.5cm, align=center, minimum height=0.8cm,
+    font=\small, rounded corners=3pt, line width=0.7pt},
+  sumjunc/.style={circle, draw=myamber, fill=hdramber,
+    minimum size=0.62cm, font=\small, line width=0.8pt},
+  snode/.style={circle, draw=mypurple, fill=hdrpurple,
+    minimum size=0.55cm, font=\footnotesize, line width=0.7pt},
+  arrow/.style={-Stealth, thick, color=mydark},
+  redarrow/.style={-Stealth, thick, color=myred},
+  line/.style={thick, color=mydark}
+}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+  {\LARGE\bfseries\color{myred} EC504 --- Digital Signal Processing}\\[5pt]
+  {\normalsize\color{mydark} Semester V \quad$\bullet$\quad 3L:0T:0P \quad$\bullet$\quad 3 Credits}\\[3pt]
+  {\normalsize\color{myteal}\textbf{Module 1 Exam Notes: Discrete-Time Signals, Systems and FFT}}\\[3pt]
+  {\small\color{mydark} CGEC \;$|$\; B.Tech ECE (2023--27) \;$|$\; \textit{Biraj Sarkar}}
+\end{center}
+\vspace{2pt}
+\noindent{\color{myred}\rule{\linewidth}{1.5pt}}
+\vspace{2pt}
+
+\hypersetup{linkcolor=mydark}
+\tableofcontents
+\hypersetup{linkcolor=myteal}
+\newpage
+
+\section{Discrete-Time Signals, Systems and FFT}
+\subsection{Sequences, support and basic operations}
+\begin{tcolorbox}[defbox,title={Discrete-time sequence}]
+A discrete-time signal is a function $x[n]$ of an integer index $n$. Its values can be real or complex. Sampling discretizes the time axis, and quantization discretizes the amplitudes.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Elementary sequences.} The impulse $\delta[n]$ is $1$ at $n=0$ and zero elsewhere. The step $u[n]$ is $1$ for $n\ge0$. The unit ramp is $r[n]=n\,u[n]$, the real exponential is $a^n u[n]$, and a length-$L$ unit pulse is $u[n]-u[n-L]$.
+\item \textbf{Even and odd decomposition.} Any sequence splits uniquely into conjugate-symmetric (or real even) and antisymmetric parts: $x_e[n]=\tfrac12(x[n]+x[-n])$ and $x_o[n]=\tfrac12(x[n]-x[-n])$, with $x[n]=x_e[n]+x_o[n]$.
+\item \textbf{Shift and reversal.} $x[n-n_0]$ delays the signal by $n_0$ samples for $n_0>0$. $x[-n]$ reverses the index. For a composed operation, solve for the argument at each output index before reading the input value.
+\item \textbf{Periodicity.} $e^{j\omega_0 n}$ is periodic exactly when $\omega_0/(2\pi)$ is rational. If the ratio is $p/q$ in lowest terms, the fundamental period is $q$. Digital frequencies that differ by $2\pi k$ give the same sequence.
+\item \textbf{Energy and power.} $E=\sum_n|x[n]|^2$. Average power is the limit of $(2N+1)^{-1}\sum_{n=-N}^{N}|x[n]|^2$ when it exists. For a periodic sequence average over one period.
+\end{itemize}
+An impulse decomposition gives
+\[
+ x[n]=\sum_k x[k]\delta[n-k].
+\]
+This identity is the starting point for convolution: each impulse activates a shifted copy of the system response.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: reverse, shift and find the energy}]
+Let $x[-1]=2$, $x[0]=-1$, $x[2]=3$, with other samples zero. Find $y[n]=x[1-n]$.
+\begin{enumerate}[leftmargin=*]
+\item Solve $1-n=-1,0,2$. The corresponding output positions are $n=2,1,-1$.
+\item Place the unchanged amplitudes at those positions: $y[n]=2\delta[n-2]-\delta[n-1]+3\delta[n+1]$.
+\item The energy is $2^2+(-1)^2+3^2=14$. Reversal and integer shifting only relabel the indices, so energy is unchanged.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Orthogonal basis and projections}
+\begin{tcolorbox}[defbox,title={Orthogonal representation}]
+For a finite sample vector the inner product is $\langle x,v\rangle=\sum_n x[n]v^*[n]$. Two vectors are orthogonal when this inner product is zero. An orthonormal basis also has unit energy per vector.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item Choose basis sequences $v_k$ that span the observation space. For orthogonal nonzero basis vectors, obtain the coefficient $c_k=\langle x,v_k\rangle/\|v_k\|^2$.
+\item Reconstruct with $x=\sum_k c_kv_k$. For an incomplete set, this sum is the least-squares approximation in its span because the residual is orthogonal to all retained axes.
+\item Check energy. For an orthonormal basis, $\|x\|^2=\sum_k|c_k|^2$. The normalized complex exponential basis on $0\le n<N$ gives the DFT up to its scale factor.
+\end{enumerate}
+For two samples take $v_0=(1,1)/\sqrt2$ and $v_1=(1,-1)/\sqrt2$. The vector $(3,1)$ projects to $(2\sqrt2,\sqrt2)$. Its energy is $10$ in either representation. The first coefficient describes the common level and the second describes the change.
+
+\section{Sampling and Reconstruction}
+\begin{tcolorbox}[defbox,title={Sampling rate and aliasing}]
+Uniform sampling records $x[n]=x_c(nT_s)$, with sampling rate $f_s=1/T_s$. Aliasing occurs when distinct continuous-time frequency components produce the same sampled frequency.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Sample.} Multiplying by an impulse train makes copies of the analog spectrum spaced by $f_s$:
+\[
+ X_s(f)=f_s\sum_{k=-\infty}^{\infty}X_c(f-kf_s).
+\]
+\item \textbf{Avoid overlap.} For a low-pass signal bandlimited to $B$ Hz, use $f_s>2B$ in practice. Equality requires care about energy at the band edges. An analog anti-alias filter limits the input before conversion.
+\item \textbf{Recover.} An ideal reconstruction filter selects the central copy and multiplies it by $T_s$. Equivalently,
+\[
+ x_c(t)=\sum_n x[n]\operatorname{sinc}(t/T_s-n),\qquad
+ \operatorname{sinc}(u)=\frac{\sin(\pi u)}{\pi u}.
+\]
+This assumes a bandlimited input within the sampling theorem. Practical digital-to-analog converters use holds and reconstruction filtering. A hold adds its own frequency droop.
+\end{enumerate}
+
+\begin{tcolorbox}[tikzbox,title={Sampling creates shifted copies of a low-pass spectrum}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=2.0cm,y=1cm,font=\small]
+\draw[->] (-2.75,0)--(2.82,0) node[right] {$f$};
+\foreach \x in {-2,0,2}{
+ \draw[myteal,thick] ({\x-0.55},0)--(\x,0.82)--({\x+0.55},0);
+}
+\foreach \x/\t in {-2/{-f_s},0/{0},2/{f_s}}{\draw (\x,0.06)--(\x,-0.06) node[below] {$\t$};}
+\node[above,myteal] at (0,0.86) {Central copy};
+\draw[myred,|-|] (-0.55,-0.6)--node[below] {$2B$} (0.55,-0.6);
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: fold a sampled tone}]
+A $7$ kHz cosine is sampled at $10$ kHz.
+\begin{enumerate}[leftmargin=*]
+\item Its digital frequency is $2\pi(7/10)=1.4\pi$ rad/sample. Subtract $2\pi$ to obtain $-0.6\pi$ in the principal interval.
+\item For zero-phase cosine, the sign can be reversed without changing the samples. The ideal low-pass reconstruction is therefore a $3$ kHz cosine.
+\item To preserve the original $7$ kHz low-pass band, use more than $14$ kHz and allow a transition band for the anti-alias filter.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Linear Shift-Invariant Systems}
+\subsection{System attributes and convolution}
+\begin{tcolorbox}[defbox,title={Linear shift-invariant system}]
+A linear shift-invariant (LSI) system obeys superposition and responds to an input delay by delaying its output by the same amount. LSI and LTI are equivalent names when the independent index represents time.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Linearity.} Test $T\{ax_1+bx_2\}=aT\{x_1\}+bT\{x_2\}$ for arbitrary inputs and scalars.
+\item \textbf{Shift invariance.} Evaluate $T\{x[n-k]\}$ and compare with $y[n-k]$. The system $y[n]=n x[n]$ is linear and fails shift invariance.
+\item \textbf{Memory and causality.} A memoryless output uses only $x[n]$. A causal output can also use past inputs. For LSI systems, causality is equivalent to $h[n]=0$ for $n<0$.
+\item \textbf{Bounded-input bounded-output stability.} An LSI system with impulse response $h$ is BIBO stable exactly when $\sum_n|h[n]|<\infty$.
+\end{itemize}
+Decompose $x$ into shifted impulses. Shift invariance turns each $\delta[n-k]$ into $h[n-k]$. Superposition gives
+\[
+ y[n]=(x*h)[n]=\sum_k x[k]h[n-k].
+\]
+Finite sequences of lengths $L$ and $M$ fit in $L+M-1$ output positions, with the first index equal to the sum of starting indices. Some endpoint values may vanish.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: linear convolution with nonzero starting index}]
+Take $x[-1]=1,x[0]=2,x[1]=-1$ and $h[0]=1,h[1]=2$. Then $y[n]=x[n]+2x[n-1]$. Evaluating for $n=-1,0,1,2$ gives $1,4,3,-2$. For instance $y[1]=-1+2(2)=3$. The FIR system is causal and stable because $h$ has only two finite samples at nonnegative indices.
+\end{tcolorbox}
+
+\subsection{Proving BIBO stability and separating zero-state response}
+Suppose $|x[n]|\le B_x$. Use the triangle inequality directly on the convolution:
+\[
+ |y[n]|\le \sum_k |h[k]|\cdot|x[n-k]|
+        \le B_x\sum_k|h[k]|.
+\]
+This proves sufficiency. For necessity, choose a bounded input whose samples $x[-k]$ cancel the phase of $h[k]$ (use zero where $h[k]=0$). Then the output sum at $n=0$ equals $\sum_k|h[k]|$. If it diverges, the system fails the stability test.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: diagnose an accumulator}]
+For the causal accumulator $h[n]=u[n]$, the impulse response is bounded but its absolute sum is infinite. A bounded step input gives
+\[
+ y[n]=\sum_{k=0}^n 1=n+1\quad(n\ge0).
+\]
+The unbounded ramp output proves that the accumulator is not BIBO stable. By contrast, a leaky accumulator with $h[n]=a^nu[n]$, $|a|<1$, has worst-case gain bound $1/(1-|a|)$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: initial state adds a natural response}]
+Consider $y[n]-0.5y[n-1]=x[n]$ with $y[-1]=2$ and $x[n]=u[n]$.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Zero-state term.} Set $y[-1]=0$ while keeping the step. Convolution gives $\sum_{k=0}^n(0.5)^k=2[1-(0.5)^{n+1}]$.
+\item \textbf{Zero-input term.} Set $x[n]=0$ and propagate the initial state. For $n\ge0$ it gives $2(0.5)^{n+1}$.
+\item \textbf{Add the terms.} The total is $2$ for $n\ge0$. Direct substitution at $n=0$ gives $0.5(2)+1=2$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{DTFT and frequency response}
+\begin{tcolorbox}[defbox,title={Discrete-time Fourier transform}]
+The discrete-time Fourier transform (DTFT) is $X(e^{j\omega})=\sum_n x[n]e^{-j\omega n}$, a continuous, $2\pi$-periodic frequency representation when the sum converges in the required sense.
+\end{tcolorbox}
+
+\[
+ x[n]=\frac{1}{2\pi}\int_{-\pi}^{\pi}X(e^{j\omega})e^{j\omega n}d\omega,
+ \qquad Y(e^{j\omega})=X(e^{j\omega})H(e^{j\omega}).
+\]
+\begin{itemize}[leftmargin=*]
+\item \textbf{Eigenfunction.} With input $e^{j\omega n}$, convolution gives $e^{j\omega n}\sum_k h[k]e^{-j\omega k}$. The system scales the complex exponential by $H(e^{j\omega})$.
+\item \textbf{Examine gain and phase.} Magnitude gives gain, argument gives phase shift. Where phase is differentiable, group delay is $-d\arg H/d\omega$ in samples.
+\item \textbf{Use symmetry.} For real $h[n]$, $H(e^{-j\omega})=H^*(e^{j\omega})$. Magnitude is even and phase is odd modulo $2\pi$.
+\end{itemize}
+For a two-point average, $H=(1+e^{-j\omega})/2=e^{-j\omega/2}\cos(\omega/2)$. It preserves DC, rejects $\omega=\pi$, and has half-sample group delay in the nonzero passband.
+
+\section{Z-Transform, Region of Convergence and Inverses}
+\begin{tcolorbox}[defbox,title={Bilateral Z-transform and ROC}]
+The bilateral Z-transform is $X(z)=\sum_{n=-\infty}^{\infty}x[n]z^{-n}$. Its region of convergence (ROC) consists of $z$ values where the series converges absolutely. A rational expression and its ROC identify the time sequence together.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Right-sided rational sequence.} The ROC is outside the outermost pole, with possible endpoint qualifications at infinity. $a^nu[n]$ has transform $1/(1-az^{-1})$ for $|z|>|a|$.
+\item \textbf{Left-sided rational sequence.} The ROC lies inside the innermost pole. The same expression gives $-a^nu[-n-1]$ for $|z|<|a|$ with $a\ne0$.
+\item \textbf{Two-sided rational sequence.} The ROC is between poles. A finite-duration sequence can have ROC equal to the whole plane except possibly zero and infinity. The ROC never includes poles.
+\item \textbf{Useful properties.} A delay by $k$ multiplies by $z^{-k}$, with possible changes at zero or infinity. Convolution multiplies transforms. Its ROC includes the intersection when that intersection is nonempty, subject to expansion by cancellations.
+\item \textbf{Frequency response.} Evaluate at $z=e^{j\omega}$ only when the unit circle belongs to the ROC.
+\end{itemize}
+
+\begin{tcolorbox}[tikzbox,title={Three ROCs for the same pair of pole radii}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,font=\small]
+\foreach \x/\lab in {0/{Left-sided},4.05/{Two-sided},8.1/{Right-sided}}{
+\begin{scope}[xshift=\x cm]
+\draw[->] (-1.44,0)--(1.46,0);
+\draw[->] (0,-1.4)--(0,1.42);
+\draw[myteal,dashed] (0,0) circle (0.5);
+\draw[myteal,dashed] (0,0) circle (1);
+\node[myred] at (0.5,0) {$\times$};
+\node[myred] at (1,0) {$\times$};
+\node[below] at (0,-1.45) {\lab};
+\end{scope}
+}
+\node[myteal] at (0,0.29) {\scriptsize ROC};
+\node[myteal,font=\scriptsize] at (4.05,0.75) {ROC};
+\node[myteal,font=\scriptsize] at (8.1,1.22) {ROC};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: invert a transform with an annular ROC}]
+Let $X(z)=1/[(1-0.5z^{-1})(1-2z^{-1})]$, $0.5<|z|<2$. Partial fractions give
+\[
+ X(z)=\frac{-1/3}{1-0.5z^{-1}}+\frac{4/3}{1-2z^{-1}}.
+\]
+The ROC is outside $0.5$ and inside $2$, so
+\[
+ x[n]=-\tfrac13(0.5)^n u[n]-\tfrac43(2)^n u[-n-1].
+\]
+Both tails decay in their own directions. The unit circle is included and the sequence is absolutely summable. Changing to the exterior ROC would make both terms right-sided, including the growing $2^n$ term.
+\end{tcolorbox}
+
+\textbf{Common Z-Transform Pairs and Properties:}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Sequence / Property}} & \multicolumn{1}{c|}{\textbf{Z-Transform}} & \multicolumn{1}{c|}{\textbf{ROC / Condition}} \\ \hline
+Impulse $\delta[n]$ & $1$ & All $z$ \\ \hline
+Unit step $u[n]$ & $\displaystyle\frac{1}{1-z^{-1}}$ & $|z|>1$ \\ \hline
+Exponential $a^n u[n]$ & $\displaystyle\frac{1}{1-az^{-1}}$ & $|z|>|a|$ \\ \hline
+Ramp-weighted $n a^n u[n]$ & $\displaystyle\frac{az^{-1}}{(1-az^{-1})^2}$ & $|z|>|a|$ \\ \hline
+Damped cosine $r^n\cos(\omega_0 n)u[n]$ & $\displaystyle\frac{1-r\cos\omega_0\,z^{-1}}{1-2r\cos\omega_0\,z^{-1}+r^2z^{-2}}$ & $|z|>r$ \\ \hline
+Unilateral shift $x[n-1]$ & $z^{-1}X^+(z)+x[-1]$ & Causal, $n\ge0$ \\ \hline
+$z$-scaling $a^n x[n]$ & $X(z/a)$ & $|a|R_1 < |z| < |a|R_2$ \\ \hline
+Differentiation $n x[n]$ & $-z\,\dfrac{dX(z)}{dz}$ & Same ROC as $X(z)$ \\ \hline
+Initial \& final value & $x[0]=\lim_{z\to\infty}X(z)$ & $x[\infty]=\lim_{z\to 1}(1-z^{-1})X(z)$ (poles inside unit circle) \\ \hline
+\end{tabularx}%
+\endgroup
+
+\subsection{Difference equations, stability and inverse systems}
+For a constant-coefficient equation at initial rest,
+\[
+ y[n]+\sum_{k=1}^P a_k y[n-k]=\sum_{k=0}^M b_k x[n-k],\qquad
+ H(z)=\frac{\sum_{k=0}^M b_k z^{-k}}{1+\sum_{k=1}^P a_k z^{-k}}.
+\]
+The bilateral transfer relation describes the zero-state output. Nonzero initial conditions add a zero-input response, computed via the unilateral Z-transform delay rule $x[n-k]\leftrightarrow z^{-k}X^+(z)+\sum_{m=1}^{k}x[-m]z^{-(k-m)}$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Causal and stable.} After input-output pole-zero cancellations, a causal rational transfer function is stable when all poles are inside the unit circle.
+\item \textbf{Inverse.} An inverse has impulse response $g$ with $h*g=\delta[n]$, hence $G(z)=1/H(z)$ with a compatible ROC. Its poles come from zeros of $H$.
+\item \textbf{Minimum phase.} A stable causal rational system with a stable causal inverse is minimum phase. Check pure delay separately because its inverse is an advance. A unit-circle zero prevents a stable exact inverse.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: recover an input by inversion}]
+Use $y[n]=x[n]-0.6x[n-1]$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the inverse.} $H(z)=1-0.6z^{-1}$, so the causal inverse is $G(z)=1/(1-0.6z^{-1})$ with ROC $|z|>0.6$.
+\item \textbf{Check and implement.} The ROC includes the unit circle, so the inverse is stable. At initial rest use $\widehat x[n]=y[n]+0.6\widehat x[n-1]$.
+\item \textbf{Test the alternative.} Replacing $0.6$ by $1.2$ places the causal inverse's pole outside the unit circle. A stable left-sided inverse would require future samples.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Read a frequency response from pole and zero positions}
+Factor the transfer function into a gain, any integer delay, and first-order factors for poles and zeros. On the unit circle,
+\[
+ |1-ae^{-j\omega}|=|e^{j\omega}-a|.
+\]
+Read this magnitude as the distance from $a$ to the evaluation point $e^{j\omega}$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Magnitude.} Multiply the distances to zeros and divide by the product of distances to poles, then multiply by the gain magnitude.
+\item \textbf{Phase.} Add the numerator factor phases and subtract the denominator phases. A pure delay contributes $-\omega D$ without changing the magnitude.
+\item \textbf{Effect of location.} A unit-circle zero gives an exact frequency null. A pole close to the circle can create a resonant peak near its angle, unless nearby zeros offset that effect. For real coefficients, nonreal poles and zeros occur in conjugate pairs.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: compare DC and Nyquist without plotting}]
+Use $H(z)=(1-z^{-1})/(1-0.8z^{-1})$ with a causal ROC.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Check the unit circle.} The pole at $0.8$ lies inside it, so frequency evaluation is valid.
+\item \textbf{Evaluate DC and Nyquist.} At $z=1$, the zero gives $H(1)=0$. At $z=-1$, $H(-1)=2/1.8=10/9$.
+\item \textbf{Interpret the inverse.} It has a pole at $1$ and no BIBO-stable realization. The zero at DC means a constant input is lost in steady state.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox,title={Geometric frequency response from pole--zero vectors on the unit circle}]
+\centering
+\begin{tikzpicture}[>=Stealth,x=1.4cm,y=1.4cm,font=\small]
+\draw[->] (-1.55,0)--(1.65,0) node[right] {$\operatorname{Re}(z)$};
+\draw[->] (0,-1.45)--(0,1.45) node[above] {$\operatorname{Im}(z)$};
+\draw[mydark,thick] (0,0) circle (1);
+\coordinate (Z1) at (1,0);
+\coordinate (P1) at (0.55,0.45);
+\coordinate (P2) at (0.55,-0.45);
+\coordinate (W) at (0.707,0.707);
+\node[myteal,font=\bfseries] at (Z1) {$\circ$};
+\node[below right,myteal,font=\scriptsize] at (1.02,-0.02) {Zero $z_1$};
+\node[myred,font=\bfseries] at (P1) {$\times$};
+\node[myred,font=\bfseries] at (P2) {$\times$};
+\node[left,myred,font=\scriptsize] at (0.52,0.42) {$p_1$};
+\node[left,myred,font=\scriptsize] at (0.52,-0.42) {$p_1^*$};
+\fill[mydark] (W) circle (1.8pt) node[above right] {$e^{j\omega}$};
+\draw[myteal,thick,->] (Z1)--(W) node[midway,right,font=\scriptsize] {$d_{z1}$};
+\draw[myred,thick,->] (P1)--(W) node[midway,above left=-1pt,font=\scriptsize] {$d_{p1}$};
+\draw[myred,dashed,->] (P2)--(W);
+\node[anchor=west,align=left,font=\small] at (2.05,0.25) {$|H(e^{j\omega})|=|b_0|\dfrac{d_{z1}}{d_{p1}\,d_{p2}}$\\[4pt] $\arg H(e^{j\omega})=\theta_{z1}-(\theta_{p1}+\theta_{p2})$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip\newpage\fi
+\section{DFT, Circular Convolution and FFT}
+\subsection{Discrete Fourier transform and its basis}
+\begin{tcolorbox}[defbox,title={DFT and IDFT}]
+The $N$-point DFT gives $N$ frequency samples of an $N$-sample block. With $W_N=e^{-j2\pi/N}$, use
+\[
+ X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn},\qquad
+ x[n]=\frac1N\sum_{k=0}^{N-1}X[k]W_N^{-kn}.
+\]
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Orthogonality.} The sum of $W_N^{(k-\ell)n}$ over one block is $N$ for $k=\ell$ modulo $N$ and zero otherwise, by the finite geometric sum. This proves the inverse formula.
+\item \textbf{Bin scale.} Bin $k$ is $kf_s/N$ Hz modulo $f_s$. Bins above Nyquist represent negative frequencies in the principal interval. Real data satisfy $X[N-k]=X^*[k]$ with modulo indexing.
+\item \textbf{Parseval.} $\sum_n|x[n]|^2=N^{-1}\sum_k|X[k]|^2$ under this DFT normalization.
+\item \textbf{Circular indexing.} A shift in the block is modulo $N$. Pointwise DFT multiplication corresponds to $y[n]=\sum_m x[m]h[(n-m)\bmod N]$.
+\end{itemize}
+\begin{tcolorbox}[examplebox,title={Worked problem: prevent time aliasing in DFT convolution}]
+Let $x=(1,2,1)$ and $h=(1,-1)$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Find the linear result.} The four samples are $(1,1,-1,-1)$.
+\item \textbf{See the circular error.} With $N=3$, the last $-1$ wraps onto the first sample and gives $(0,1,-1)$.
+\item \textbf{Avoid wraparound.} Choose $N\ge3+2-1=4$, pad both sequences, multiply the DFTs and apply the IDFT.
+\end{enumerate}
+\textbf{Spectrum plotting.} Zero padding samples the same finite-record DTFT more densely. The observation length remains fixed.
+\end{tcolorbox}
+
+\subsection{DFT identities and a bin-by-bin convolution check}
+The DFT of a circular delay $x[(n-n_0)\bmod N]$ is $W_N^{kn_0}X[k]$. Multiplication by $W_N^{-k_0n}$ produces $X[(k-k_0)\bmod N]$. A real-input cosine at an exact non-endpoint bin produces conjugate spectral lines at bins $k_0$ and $N-k_0$.
+
+\begin{tcolorbox}[examplebox,title={Worked problem: verify DFT convolution in both domains}]
+Use the previous $x=(1,2,1)$ and $h=(1,-1)$, now padded to $N=4$.
+\[
+\begin{aligned}
+ X&=(4,-2j,0,2j),\\
+ H&=(0,1+j,2,1-j),\\
+ Y=XH&=(0,2-2j,0,2+2j).
+\end{aligned}
+\]
+The IDFT of $Y$ is $(1,1,-1,-1)$. The DC term is zero because $h$ has zero sum. The product's conjugate symmetry is an independent check that its IDFT is real.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: choose bins for tones and a circular delay}]
+\textbf{Given.} $N=16$, $f_s=8$ kHz and $x[n]=2\cos(2\pi\cdot3n/16)$ over one block.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Map frequency to bins.} The spacing is $500$ Hz. The tones at $\pm1500$ Hz occupy bins $3$ and $13$, each with magnitude $16$.
+\item \textbf{Apply a two-sample circular delay.} Multiply bin $3$ by $e^{-j3\pi/4}$ and bin $13$ by its conjugate. Both magnitudes remain $16$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Radix-2 FFT algorithms}
+\begin{tcolorbox}[defbox,title={Fast Fourier transform}]
+The fast Fourier transform (FFT) calculates the same DFT by reusing smaller transforms. Radix-2 divides a length-$N=2^m$ transform into logarithmically many butterfly stages.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Decimation in time (DIT).} Split the time indices into even and odd subsets. Their length-$N/2$ DFTs are $E[k]$ and $O[k]$. Substitute $n=2m$ and $n=2m+1$; since $W_N^2=W_{N/2}$, for $0\le k<N/2$:
+\[
+ X[k]=E[k]+W_N^kO[k],\qquad X[k+N/2]=E[k]-W_N^kO[k].
+\]
+\item \textbf{Decimation in frequency (DIF).} Pair time samples $n$ and $n+N/2$ ($0\le n<N/2$) and split the output bins into even ($2r$) and odd ($2r+1$) indices:
+\[
+ g[n]=x[n]+x[n+N/2],\qquad h[n]=\bigl(x[n]-x[n+N/2]\bigr)W_N^n,
+\]
+so $X[2r]=\operatorname{DFT}_{N/2}\{g[n]\}$ and $X[2r+1]=\operatorname{DFT}_{N/2}\{h[n]\}$.
+\item \textbf{Indexing and cost.} A common in-place DIT flow has bit-reversed input and natural output; common DIF reverses the output instead. Both require $(N/2)\log_2N$ complex multiplications and $N\log_2N$ complex additions versus $N^2$ multiplications for direct DFT.
+\end{enumerate}
+
+\begin{tcolorbox}[tikzbox,title={Radix-2 DIT and DIF butterfly stages}]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+% DIT Butterfly (left)
+\node[font=\small\bfseries,myteal] at (2.1,1.35) {DIT Butterfly (Bit-Rev Input)};
+\node[draw=myteal,fill=hdrteal,rounded corners] (add) at (3.6,0.7) {$+$};
+\node[draw=myteal,fill=hdrteal,rounded corners] (sub) at (3.6,-0.7) {$-$};
+\node[draw=mgframe,fill=mygray,rounded corners] (tw) at (1.5,-0.7) {$\times W_N^k$};
+\draw[->] (0.0,0.7) node[left] {$E[k]$}--(add);
+\draw[->] (0.0,-0.7) node[left] {$O[k]$}--(tw);
+\draw[->] (tw)--(sub);
+\draw[->] (2.4,0.7)--(sub.north west);
+\draw[->] (2.4,-0.7)--(add.south west);
+\fill (2.4,0.7) circle (1.4pt);
+\fill (2.4,-0.7) circle (1.4pt);
+\draw[->] (add)--++(0.7,0) node[right] {$X[k]$};
+\draw[->] (sub)--++(0.7,0) node[right] {$X[k+N/2]$};
+
+% DIF Butterfly (right)
+\begin{scope}[xshift=7.0cm]
+\node[font=\small\bfseries,myred] at (2.1,1.35) {DIF Butterfly (Bit-Rev Output)};
+\node[draw=myteal,fill=hdrteal,rounded corners] (dadd) at (1.7,0.7) {$+$};
+\node[draw=myteal,fill=hdrteal,rounded corners] (dsub) at (1.7,-0.7) {$-$};
+\node[draw=mgframe,fill=mygray,rounded corners] (dtw) at (3.5,-0.7) {$\times W_N^n$};
+\draw[->] (0.0,0.7) node[left] {$x[n]$}--(dadd);
+\draw[->] (0.0,-0.7) node[left] {$x[n+N/2]$}--(dsub);
+\draw[->] (0.7,0.7)--(dsub.north west);
+\draw[->] (0.7,-0.7)--(dadd.south west);
+\fill (0.7,0.7) circle (1.4pt);
+\fill (0.7,-0.7) circle (1.4pt);
+\draw[->] (dsub)--(dtw);
+\draw[->] (dadd)--++(2.5,0) node[right] {$g[n]$};
+\draw[->] (dtw)--++(0.7,0) node[right] {$h[n]$};
+\end{scope}
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: four-point DIT by hand}]
+For $x=(1,2,3,4)$, the even pair $(1,3)$ transforms to $(4,-2)$ and the odd pair $(2,4)$ to $(6,-2)$. With $W_4=-j$:
+\[
+\begin{aligned}
+ X[0]&=4+6=10,& X[2]&=4-6=-2,\\
+ X[1]&=-2+(-j)(-2)=-2+2j,& X[3]&=-2-2j.
+\end{aligned}
+\]
+$X[0]$ is the input sum, and bins $1$ and $3$ are conjugates. Parseval gives $(100+8+4+8)/4=30$, the same as the time-domain energy.
+\end{tcolorbox}
+
+\section{Implementing Discrete-Time Systems}
+\begin{tcolorbox}[defbox,title={Realization}]
+A realization expresses a system as a network of delays, gains and adders. Several networks may share the same transfer function in exact arithmetic and differ in memory use and finite-precision behavior.
+\end{tcolorbox}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{FIR tapped delay \& linear-phase folding.} Apply gains $b_k$ to delayed copies $x[n-k]$ and sum. For symmetric/antisymmetric $L$-tap FIRs, fold and add $(x[n-k]\pm x[n-(L-1-k)])$ before multiplying, reducing multiplications to $\lceil L/2\rceil$.
+\item \textbf{Direct form I and II.} Direct form I uses separate input and output delay chains ($M+P$ delays). Direct form II shares delays via $w[n]=x[n]-\sum_{k=1}^P a_kw[n-k]$ and $y[n]=\sum_{k=0}^M b_kw[n-k]$, requiring only $\max(M,P)$ delays (canonical).
+\item \textbf{Transposed direct form II.} Reverse all signal directions, turn branches into summers and summers into branch points, and exchange $x[n]$ and $y[n]$; this keeps the transfer function identical while placing accumulation before delays.
+\item \textbf{Cascade and parallel.} Cascade factors $H(z)=\prod H_k(z)$ into second-order sections (SOS); parallel decomposes $H(z)$ via partial fractions into summed SOS branches. Both greatly reduce pole sensitivity compared with high-order direct forms.
+\item \textbf{Block processing.} With overlap-add, convolve zero-padded input blocks and add overlapping tails. With overlap-save, prepend $M-1$ old samples for a length-$M$ FIR, take circular convolution, and discard the first $M-1$ aliased samples.
+\end{itemize}
+
+\textbf{Comparison of Discrete-Time Realization Structures:}
+\par\nobreak\vspace{6pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{3pt}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\linewidth}{|B{3.1cm}|>{\centering\arraybackslash}m{2.1cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Structure}} & \multicolumn{1}{c|}{\textbf{Delays}} & \multicolumn{1}{c|}{\textbf{Key Property \& Exam Notes}} \\ \hline
+Direct Form I & $M+P$ & Non-canonical; zeros implemented first, poles second; robust internal node summing. \\ \hline
+Direct Form II & $\max(M,P)$ & Canonical (minimal memory); poles first; sensitive to quantization for high orders. \\ \hline
+Cascade (SOS) & $\max(M,P)$ & Factorizes $H(z)$ into biquads; low pole-movement sensitivity; standard in DSP hardware. \\ \hline
+Parallel (SOS) & $\max(M,P)$ & Partial-fraction sum of biquads; enables concurrent parallel execution; low word-length error. \\ \hline
+\end{tabularx}%
+\endgroup
+
+\begin{tcolorbox}[examplebox,title={Worked problem: direct form II with two first-order terms}]
+Use $H(z)=(1+0.2z^{-1})/(1-0.5z^{-1})$ with an impulse input at initial rest.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Read the feedback from the denominator.} $w[n]=x[n]+0.5w[n-1]$, so $w[0]=1$, $w[1]=0.5$, $w[2]=0.25$.
+\item \textbf{Apply the numerator.} $y[n]=w[n]+0.2w[n-1]$, giving $y[0]=1$, $y[1]=0.7$, $y[2]=0.35$.
+\item \textbf{Count the delays.} One register holds $w[n-1]$. Use the denominator to check the feedback sign before drawing the implementation.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Signal-flow check and FFT blocks}
+\begin{tcolorbox}[tikzbox,title={Canonical direct form II for a first-order system}]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[draw=myteal,fill=hdrteal,circle] (s) at (0,0) {$+$};
+\node[draw=myteal,fill=hdrteal,circle] (o) at (7,0) {$+$};
+\node[draw=mgframe,fill=mygray,rounded corners] (d) at (2.4,-1.05) {$z^{-1}$};
+\node[draw=mgframe,fill=mygray,rounded corners] (a) at (0,-1.75) {$-a_1$};
+\node[draw=mgframe,fill=mygray,rounded corners] (b) at (6,-1.05) {$b_1$};
+\node[draw=mgframe,fill=mygray,rounded corners] (c) at (4.5,0) {$b_0$};
+\draw[->] (-1.65,0) node[left] {$x[n]$}--(s);
+\draw[->] (s)--(c); \draw[->] (c)--(o);
+\draw[->] (2.4,0) node[above] {$w[n]$}--(d);
+\fill (2.4,0) circle (1.4pt);
+\draw[->] (d)--(b); \draw[->] (b.east)-|(o.south);
+\draw[->] (3.25,-1.05)--(3.25,-1.75)--(a.east);
+\fill (3.25,-1.05) circle (1.4pt);
+\draw[->] (a)--(s);
+\draw[->] (o)--++(1.1,0) node[right] {$y[n]$};
+\end{tikzpicture}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: calculate overlap-save efficiency}]
+Use a $64$-tap FIR and $256$-point FFT blocks.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Reserve history.} Start with $63$ zero samples for an initially resting system. Each block combines $63$ old samples with new inputs.
+\item \textbf{Keep valid outputs.} Discard the first $63$ aliased outputs and retain $256-63=193$ valid outputs.
+\item \textbf{Prepare the next block.} Retain the last $63$ inputs as its history.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox,title={Worked problem: trace one overlap-save block}]
+Let $h=(1,1,1)$ and use length-$4$ FFT blocks. Suppose old samples are $(2,3)$ and new samples are $(4,5)$. The input block is $(2,3,4,5)$.
+\begin{enumerate}[leftmargin=*]
+\item The circular sums are $2+5+4=11$, $3+2+5=10$, $4+3+2=9$, and $5+4+3=12$.
+\item Discard $11$ and $10$. Both depend on samples wrapped from the end. Keep $9$ and $12$, which correctly use the two-sample history.
+\item The next block begins with $(4,5)$ as its old samples. Only the two new positions produce new valid outputs.
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+\newpage
+\begin{center}
+  {\large\bfseries\color{myred} Quick Revision --- Module 1}\\[3pt]
+  {\small\color{mydark} Discrete-Time Signals, Systems and FFT $|$ EC504}
+\end{center}
+\noindent{\color{myred}\rule{\linewidth}{1.2pt}}
+\vspace{2pt}
+\begin{tcolorbox}[formulabox,title={Key Formulas at a Glance}]
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{B{4.4cm}Y}
+Sampling \& aliasing & $f_s>2B$, $\omega=2\pi f/f_s \pmod{2\pi}$ \\[2pt]
+LSI convolution & $y[n]=\sum_k x[k]h[n-k]$, BIBO iff $\sum|h[n]|<\infty$ \\[2pt]
+Z-transform & $X(z)=\sum_{n=-\infty}^{\infty} x[n]z^{-n}$ with ROC \\[2pt]
+Inverse system & $G(z)=1/H(z)$ (min. phase: poles/zeros in $|z|<1$) \\[2pt]
+DFT / IDFT pair & $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn}$, $x[n]=\frac1N\sum_{k=0}^{N-1}X[k]W_N^{-kn}$ \\[2pt]
+Parseval (DFT) & $\sum_{n=0}^{N-1}|x[n]|^2 = \frac{1}{N}\sum_{k=0}^{N-1}|X[k]|^2$ \\[2pt]
+Radix-2 FFT cost & $(N/2)\log_2 N$ complex mults, $N\log_2 N$ adds \\[2pt]
+\end{tabularx}
+\end{tcolorbox}
+\begin{tcolorbox}[defbox,title={One-Line Definitions}]
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+\item \textbf{Aliasing:} High analog frequencies folding onto lower frequencies during sampling.
+\item \textbf{Orthonormal Basis:} Mutually orthogonal unit-energy sequences $\langle v_i,v_k\rangle=\delta_{ik}$.
+\item \textbf{LSI System:} Discrete system obeying linearity (superposition) and shift invariance.
+\item \textbf{ROC:} Set of complex $z$-values where the Z-transform series converges absolutely.
+\item \textbf{Minimum Phase:} Causal stable system whose inverse $1/H(z)$ is also causal and stable.
+\item \textbf{Circular Convolution:} Modulo-$N$ convolution realized by multiplying $N$-point DFTs.
+\item \textbf{Butterfly:} Basic 2-point combine structure in radix-2 DIT and DIF FFT stages.
+\item \textbf{Canonical Form (DF-II):} Filter realization using the minimum $\max(M,P)$ delay elements.
+\end{itemize}
+\end{tcolorbox}
+\begin{tcolorbox}[exambox,title={Frequently Asked / Viva Questions}]
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=1pt, parsep=0.5pt]
+\item \Q{Does sampling alone make signal amplitude discrete?}
+No. Sampling discretizes time; amplitude discretization is quantization.
+\item \Q{State the LSI conditions for causality and BIBO stability.}
+Causality requires $h[n]=0$ for $n<0$; BIBO stability requires $\sum_{n=-\infty}^{\infty}|h[n]|<\infty$.
+\item \Q{Why must an ROC always accompany a bilateral Z-transform?}
+Causal ($a^n u[n]$) and anti-causal ($-a^n u[-n-1]$) sequences share the same rational form and differ only in ROC.
+\item \Q{When can $H(e^{j\omega})$ be obtained directly by setting $z=e^{j\omega}$ in $H(z)$?}
+Only when the unit circle $|z|=1$ lies inside the ROC of $H(z)$.
+\item \Q{How are $H(z)$ zeros related to inverse-system stability?}
+Zeros of $H(z)$ become poles of $G(z)=1/H(z)$; a zero outside $|z|=1$ makes the causal inverse unstable.
+\item \Q{What is DFT bin spacing, and does zero-padding improve spectral resolution?}
+Bin spacing is $f_s/N$. Zero-padding interpolates the plotted DTFT; only a longer signal improves true resolution.
+\item \Q{What zero-padding length makes circular convolution match linear convolution?}
+Choose $N \ge L + M - 1$, where $L$ and $M$ are the sequence lengths.
+\item \Q{How do radix-2 DIT and DIF FFT algorithms differ?}
+DIT splits even/odd input samples ($n=2m,2m+1$); DIF splits even/odd output bins via $(x[n]\pm x[n+N/2])$.
+\item \Q{Compare overlap-add and overlap-save block convolution.}
+Overlap-add zero-pads blocks and adds tails; overlap-save prepends $M-1$ samples and discards the first $M-1$ outputs.
+\item \Q{Why are second-order sections preferred over high-order Direct Form II?}
+Biquads lower coefficient sensitivity, prevent pole drift, and simplify internal fixed-point scaling.
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[tikzbox,title={Summary Comparison of Transforms and Realizations}]
+\par\vspace{4pt}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{|B{3.6cm}|Y|}\hline
+\multicolumn{1}{|c|}{\textbf{Concept / Domain}} & \multicolumn{1}{c|}{\textbf{Key Principle \& Exam Rule}} \\ \hline
+DTFT & Continuous $2\pi$-periodic spectrum; exists when unit circle is in ROC. \\ \hline
+Z-Transform & Complex $z$-plane representation; rational form + ROC uniquely fix $x[n]$. \\ \hline
+DFT \& FFT & Uniform $N$-point frequency bins; FFT reduces complexity from $O(N^2)$ to $O(N\log_2 N)$. \\ \hline
+DF-I vs. DF-II & DF-I uses $M+P$ delays; DF-II uses canonical $\max(M,P)$ delays. \\ \hline
+Cascade / Parallel SOS & Biquad realizations control pole sensitivity; Overlap-Add/Save handle long FIR blocks. \\ \hline
+\end{tabularx}%
+\endgroup
+\end{tcolorbox}
+\end{document}
