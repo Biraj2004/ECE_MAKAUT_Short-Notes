@@ -175,7 +175,7 @@ def generate_metadata(pdf_path, mod_dict=None):
     parent_folder = p.parent.name
     sem_folder = p.parent.parent.name if len(p.parents) > 1 else ""
     curriculum = "2023-2027"
-    if sem_folder == "New Syllabus Subjects" and len(p.parents) > 2:
+    if sem_folder in ("New Syllabus Subjects", "Detailed Long Notes", "PYQ Analysis") and len(p.parents) > 2:
         sem_folder = p.parents[2].name
         source = p.with_suffix(".tex")
         if not source.is_file() and "_" in name:
@@ -192,6 +192,37 @@ def generate_metadata(pdf_path, mod_dict=None):
         title = "ECE MAKAUT Short Notes - Standalone Cover Page Template"
         subject = "MAKAUT B.Tech ECE (Batch 2023-27) Exam-Ready Archive Cover Template"
         keywords = "MAKAUT, B.Tech, ECE, Cover Page, Template, Biraj Sarkar, CGEC, Engineering"
+    elif "_Module" in name and name.endswith("_Long_Notes"):
+        m = re.match(r"^([A-Z0-9-]+)_Module(\d+)_Long_Notes$", name)
+        code = m.group(1) if m else ""
+        mod_num = m.group(2) if m else ""
+        mod_name = ""
+        tex_src = p.with_suffix(".tex")
+        if tex_src.is_file():
+            tm = re.search(r"Module \d+ Comprehensive Long Notes:\s*([^}\n]+)", tex_src.read_text(encoding="utf-8"))
+            if tm:
+                mod_name = tm.group(1).replace("\\&", "&").strip()
+        topic_suffix = f" - {mod_name}" if mod_name else ""
+        title = f"{code} - {clean_subj}: Module {mod_num}{topic_suffix} (Long Notes)"
+        subject = f"MAKAUT B.Tech ECE {clean_sem} Comprehensive Long Notes | {clean_subj}"
+        keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, Module {mod_num}, {mod_name}, Long Notes, Comprehensive Notes, PYQ Solved, Exam Prep, Derivations, Numericals, Biraj Sarkar, CGEC, {curriculum}"
+    elif name.endswith("_Long_Notes"):
+        code = name.split("_")[0]
+        title = f"{code} - {clean_subj}: Complete Comprehensive Long Notes"
+        subject = f"MAKAUT B.Tech ECE {clean_sem} Comprehensive Long Notes & PYQ Archive"
+        keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, Combined Long Notes, Full Subject Long Notes, PYQ Solved, Derivations, Numericals, Biraj Sarkar, CGEC, {curriculum}"
+    elif name.endswith("_PYQ_Analysis"):
+        code = name.split("_")[0]
+        title = f"{code} - {clean_subj}: Multi-Year PYQ Analysis & Question Bank"
+        subject = f"MAKAUT B.Tech ECE {clean_sem} PYQ Analysis Report | {clean_subj}"
+        keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, PYQ Analysis, Weightage Matrix, Solved PYQs, Exam Strategy, Biraj Sarkar, CGEC"
+    elif "_PYQ_" in name:
+        m = re.match(r"^([A-Z0-9-]+)_PYQ_(.+)$", name)
+        code = m.group(1) if m else name.split("_")[0]
+        year_tag = m.group(2) if m else ""
+        title = f"{code} - {clean_subj}: MAKAUT PYQ ({year_tag})"
+        subject = f"MAKAUT B.Tech ECE {clean_sem} Previous Year Question Paper | {clean_subj}"
+        keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, PYQ, {year_tag}, Question Paper, Exam Prep, Biraj Sarkar, CGEC"
     elif "_Module" in name:
         m = re.match(r"^([A-Z0-9-]+)_Module(\d+)_Notes$", name)
         code = m.group(1) if m else ""
