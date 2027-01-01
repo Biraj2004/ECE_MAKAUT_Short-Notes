@@ -220,9 +220,9 @@ def generate_metadata(pdf_path, mod_dict=None):
         base_stem = name[: -len("_PYQ_Analysis")]
         cm = re.search(r"_([A-Z]{2,}(?:-[A-Z0-9]+)+|[A-Z]{2,}\d+[A-Z]?)$", base_stem)
         code = cm.group(1) if cm else base_stem.split("_")[0]
-        title = f"{clean_subj} ({code}): Multi-Year PYQ Analysis & Question Bank"
+        title = f"{clean_subj} ({code}): Multi-Year PYQ Analysis & Exam Blueprint"
         subject = f"MAKAUT B.Tech ECE {clean_sem} PYQ Analysis Report | {clean_subj}"
-        keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, PYQ Analysis, Weightage Matrix, Solved PYQs, Exam Strategy, Biraj Sarkar, CGEC"
+        keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, PYQ Analysis, Weightage Matrix, Exam Strategy, Topic Rating, Biraj Sarkar, CGEC"
     elif "_PYQ_" in name:
         m = re.match(r"^([A-Z0-9-]+)(?:_.+)?_PYQ_(.+)$", name)
         code = m.group(1) if m else name.split("_")[0]
