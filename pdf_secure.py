@@ -175,7 +175,10 @@ def generate_metadata(pdf_path, mod_dict=None):
     parent_folder = p.parent.name
     sem_folder = p.parent.parent.name if len(p.parents) > 1 else ""
     curriculum = "2023-2027"
-    if sem_folder in ("New Syllabus Subjects", "Detailed Long Notes", "PYQ Analysis") and len(p.parents) > 2:
+    if parent_folder == "PYQ Papers" and len(p.parents) > 3:
+        parent_folder = p.parents[1].name
+        sem_folder = p.parents[3].name
+    elif sem_folder in ("New Syllabus Subjects", "Detailed Long Notes", "PYQ Analysis") and len(p.parents) > 2:
         sem_folder = p.parents[2].name
         source = p.with_suffix(".tex")
         if not source.is_file() and "_" in name:
@@ -217,7 +220,7 @@ def generate_metadata(pdf_path, mod_dict=None):
         subject = f"MAKAUT B.Tech ECE {clean_sem} PYQ Analysis Report | {clean_subj}"
         keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, PYQ Analysis, Weightage Matrix, Solved PYQs, Exam Strategy, Biraj Sarkar, CGEC"
     elif "_PYQ_" in name:
-        m = re.match(r"^([A-Z0-9-]+)_PYQ_(.+)$", name)
+        m = re.match(r"^([A-Z0-9-]+)(?:_.+)?_PYQ_(.+)$", name)
         code = m.group(1) if m else name.split("_")[0]
         year_tag = m.group(2) if m else ""
         title = f"{code} - {clean_subj}: MAKAUT PYQ ({year_tag})"
