@@ -210,13 +210,17 @@ def generate_metadata(pdf_path, mod_dict=None):
         subject = f"MAKAUT B.Tech ECE {clean_sem} Comprehensive Long Notes | {clean_subj}"
         keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, Module {mod_num}, {mod_name}, Long Notes, Comprehensive Notes, PYQ Solved, Exam Prep, Derivations, Numericals, Biraj Sarkar, CGEC, {curriculum}"
     elif name.endswith("_Long_Notes"):
-        code = name.split("_")[0]
-        title = f"{code} - {clean_subj}: Complete Comprehensive Long Notes"
+        base_stem = name[: -len("_Long_Notes")]
+        cm = re.search(r"_([A-Z]{2,}(?:-[A-Z0-9]+)+|[A-Z]{2,}\d+[A-Z]?)$", base_stem)
+        code = cm.group(1) if cm else base_stem.split("_")[0]
+        title = f"{clean_subj} ({code}): Complete Comprehensive Long Notes"
         subject = f"MAKAUT B.Tech ECE {clean_sem} Comprehensive Long Notes & PYQ Archive"
         keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, Combined Long Notes, Full Subject Long Notes, PYQ Solved, Derivations, Numericals, Biraj Sarkar, CGEC, {curriculum}"
     elif name.endswith("_PYQ_Analysis"):
-        code = name.split("_")[0]
-        title = f"{code} - {clean_subj}: Multi-Year PYQ Analysis & Question Bank"
+        base_stem = name[: -len("_PYQ_Analysis")]
+        cm = re.search(r"_([A-Z]{2,}(?:-[A-Z0-9]+)+|[A-Z]{2,}\d+[A-Z]?)$", base_stem)
+        code = cm.group(1) if cm else base_stem.split("_")[0]
+        title = f"{clean_subj} ({code}): Multi-Year PYQ Analysis & Question Bank"
         subject = f"MAKAUT B.Tech ECE {clean_sem} PYQ Analysis Report | {clean_subj}"
         keywords = f"MAKAUT, B.Tech, ECE, {clean_sem}, {code}, {clean_subj}, PYQ Analysis, Weightage Matrix, Solved PYQs, Exam Strategy, Biraj Sarkar, CGEC"
     elif "_PYQ_" in name:
