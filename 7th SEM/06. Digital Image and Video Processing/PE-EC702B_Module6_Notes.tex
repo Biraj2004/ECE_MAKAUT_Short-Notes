@@ -184,13 +184,22 @@
 
 Data compression reduces the amount of data required to represent a given quantity of information by identifying and eliminating statistical redundancies.
 
-\begin{tcolorbox}[defbox, title={Types of Image Redundancy}]
+\begin{tcolorbox}[defbox, title={Types of Image Redundancy \& Compression Metrics}]
 \begin{itemize}[leftmargin=*, itemsep=3.5pt]
   \item \textbf{Coding Redundancy:} Occurs when the codes assigned to gray levels do not minimize average code word length. Resolved by assigning shorter codes to highly probable intensities (entropy coding).
   \item \textbf{Inter-pixel (Spatial) Redundancy:} Results from the high correlation between adjacent pixels. We compress by encoding differences rather than absolute values (predictive coding).
   \item \textbf{Psycho-visual Redundancy:} Information that is ignored by the human visual system (e.g., fine details in highly textured or colored areas). Quantization represents this lossy elimination.
 \end{itemize}
+\par\vspace{3pt}\noindent
+\textbf{Compression Ratio \& Relative Redundancy:} If $n_1$ and $n_2$ are the numbers of information-carrying bits before and after compression, then $C_R = \frac{n_1}{n_2}$ and \textbf{Relative Data Redundancy} is $R_D = 1 - \frac{1}{C_R}$ (e.g., $C_R=10 \Rightarrow R_D = 0.9$, meaning $90\%$ redundancy).
 \end{tcolorbox}
+
+\subsection{Fidelity Criteria (Measuring Reconstruction Quality)}
+For lossy compression, distortion between original $f(x,y)$ and reconstructed $\hat{f}(x,y)$ ($M\times N$) is measured using:
+\begin{itemize}[leftmargin=*, itemsep=2.5pt]
+  \item \textbf{Objective Criteria:} Root Mean Square Error $e_{\text{rms}} = \sqrt{\frac{1}{MN}\sum_{x,y}[\hat{f}(x,y)-f(x,y)]^2}$, Signal-to-Noise Ratio $\text{SNR}_{\text{ms}} = \frac{\sum \hat{f}^2}{\sum (\hat{f}-f)^2}$, and Peak SNR $\text{PSNR} = 10\log_{10}\!\left(\frac{(L-1)^2}{\text{MSE}}\right)\text{ dB}$.
+  \item \textbf{Subjective Criteria:} Human viewer quality ratings (e.g., Mean Opinion Score, MOS on a 1--5 scale).
+\end{itemize}
 
 % ===============================================================================
 \section{Lossless Compression Methods}
@@ -217,6 +226,9 @@ The residual $e(n)$ has a highly peaked histogram centered at 0, which requires 
 % ===============================================================================
 
 Lossy compression yields high compression ratios by discarding psycho-visually redundant information, preventing exact image reconstruction.
+
+\subsection{Lossy Predictive Coding (DPCM with Quantizer)}
+Unlike lossless predictive coding, \textbf{lossy DPCM} inserts a \textbf{quantizer} inside the closed feedback loop before the entropy encoder. The predictor estimates $\hat{f}(n)$ from \textit{reconstructed} (quantized) past samples $\dot{f}(n-i) = \hat{f}(n-i) + \dot{e}(n-i)$ so that quantization error does not accumulate across pixels at the decoder.
 
 \subsection{Discrete Cosine Transform (DCT) and Transform Coding}
 Transform coding maps pixels into the frequency domain, concentrating energy into a few coefficients. The 2D DCT is defined as:

@@ -184,9 +184,18 @@
 
 Image segmentation is based on one of two basic properties of intensity values: discontinuity (partitioning based on abrupt changes) or similarity (partitioning into homogeneous regions).
 
-\begin{tcolorbox}[defbox, title={Edge and Line Detection}]
-\textbf{Edge Detection:} The process of locating boundaries where intensity changes rapidly. These are classified as step edges (ideal abrupt transitions) or ramp edges (gradual, practical transitions due to blur).
+\begin{tcolorbox}[defbox, title={Discontinuity Detection Primitives}]
+\textbf{Point, Line, and Edge Detection:} Discontinuities are detected by convolving $f(x,y)$ with spatial mask $w$: $R = \sum_{i=1}^9 w_i z_i$. \textbf{Edges} are localized transitions classified as step edges (ideal abrupt jumps) or ramp edges (practical blurred transitions).
 \end{tcolorbox}
+
+\subsection{Point, Line, and Basic Edge Masks (1st \& 2nd Order)}
+Before advanced detectors like Canny, basic discontinuity operators use $3\times3$ masks:
+\begin{itemize}[leftmargin=*, itemsep=2.5pt]
+  \item \textbf{Point Detection:} Mask $\begin{bmatrix} -1 & -1 & -1 \\ -1 & 8 & -1 \\ -1 & -1 & -1 \end{bmatrix}$ detects an isolated point if $|R| \ge T$.
+  \item \textbf{Line Detection:} Directional $3\times3$ masks (row/column/$\pm 45^\circ$, e.g., horizontal $\begin{bmatrix} -1 & -1 & -1 \\ 2 & 2 & 2 \\ -1 & -1 & -1 \end{bmatrix}$) emphasize 1-pixel lines in the matching orientation.
+  \item \textbf{1st-Order Gradient Operators:} \textbf{Roberts} ($2\times2$ diagonal cross-differences $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$), \textbf{Prewitt} ($3\times3$ uniform weights $\pm 1$), and \textbf{Sobel} ($3\times3$ center weight $\pm 2$ for better noise smoothing).
+  \item \textbf{2nd-Order Operators (Zero-Crossings):} \textbf{Laplacian} $\nabla^2 f$ is isotropic and produces thin double-edges (noise-sensitive); \textbf{Marr-Hildreth (LoG)} smooths with a Gaussian first: $\nabla^2 G(x,y) = \left[\frac{x^2+y^2-2\sigma^2}{\sigma^4}\right]e^{-(x^2+y^2)/2\sigma^2}$.
+\end{itemize}
 
 \subsection{Canny Edge Detection Algorithm}
 The Canny detector is considered the optimal edge detector due to its low error rate, precise edge localization, and single response constraint.
@@ -344,6 +353,22 @@ Region-based segmentation groups pixels directly into regions based on similarit
   \par\vspace{2pt}\small\textbf{Quadtree Hierarchy}
 \end{minipage}
 \end{tcolorbox}
+
+% ===============================================================================
+\section{Boundary Representation, Descriptors \& Watershed}
+% ===============================================================================
+
+Once segmentation isolates objects, boundary representation and region descriptors convert raw pixels into compact shape features (Step 9 of the DIP pipeline).
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{Chain Codes (Freeman):} Represent a boundary by a connected sequence of straight-line segments of specified length and direction using either \textbf{4-directional} ($0\text{--}3$, every $90^\circ$) or \textbf{8-directional} ($0\text{--}7$, every $45^\circ$) codes. Rotation/starting-point invariance is achieved via the \textbf{first difference} (counter-clockwise direction shifts) normalized to the minimum-magnitude integer.
+  \item \textbf{Boundary \& Region Descriptors:}
+    \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+      \item \textbf{Boundary Descriptors:} Boundary length, Diameter $\text{Diam}(B) = \max_{i,j}[D(p_i, p_j)]$, \textbf{Eccentricity} (ratio of major axis to minor axis), and \textbf{Fourier Descriptors} (1D DFT of complex boundary points $s(k)=x_k+jy_k$).
+      \item \textbf{Region Descriptors:} Area, Perimeter, Compactness ($P^2 / A$), and Topological Euler number ($E = C - H$, connected components minus holes).
+    \end{itemize}
+  \item \textbf{Morphological Watershed Segmentation:} Models the gradient magnitude image as a topographic relief flooded from regional minima. \textbf{Catchment basins} form regions; \textbf{watershed lines (dams)} built where floods meet form closed, 1-pixel-wide object boundaries. Marker-controlled watersheds prevent over-segmentation from noise.
+\end{itemize}
 
 % ===============================================================================
 \section{Worked Examples}

@@ -66,6 +66,22 @@ Follow this order for every topic:
 | TikZ diagrams | Block diagrams, circuits, waveforms, flow diagrams |
 | Exam tips box | Frequently asked questions and viva points |
 
+### Foundational Onboarding & Rule-Based Prevention Gates (Mandatory)
+
+To prevent "cold-start" confusion where notes jump straight into granular mechanisms without explaining basic primitives, every module must obey these 5 rules:
+
+1. **Umbrella-Header & Module-1 Primer Gate:** Never begin Module 1 at a granular syllabus sub-bullet when the syllabus starts with an umbrella label (e.g., *"Digital Image Fundamentals — Elements of visual perception..."*, *"Cellular Concepts — Cell structure..."*). Open Module 1 with a compact **0.5–1.0 page Foundations & Domain Primer** containing:
+   - Plain-English `defbox` defining the subject and its core primitive (e.g., Digital Image $f(x,y)$ & Pixel, Optical Fiber Link, Cellular Architecture).
+   - An end-to-end **System / Pipeline Block Diagram** (`tikzbox`).
+   - Core coordinate, unit, and symbol conventions used across the subject.
+2. **Logical Dependency Overrides Syllabus Word Order:** If the syllabus lists policies, historical anecdotes, or applications *before* defining the core subject concept (e.g., NIP-91 before Entrepreneurship, Wavelet history before Fourier limitations), **define the parent concept first**, then cover the policy/history in logical order.
+3. **3-Question Implicit Prerequisite & PYQ Gate:** Before authoring or revising any module, verify against standard textbooks and MAKAUT PYQs:
+   - *(a)* What Chapter 1–2 fundamentals does the syllabus assume silently?
+   - *(b)* What prior-semester concepts does it depend on? (Include a crisp 4–6 line *Prerequisite Recap* when crossing semesters/domains.)
+   - *(c)* If a student opens *this module PDF alone* during exam week, is every symbol, axis, and block defined on first use?
+4. **Inter-Module Domain Bridges (`Modules 2..N`):** Whenever Module $k$ pivots to a new sub-domain (e.g., Color Physics in M3, Video Signal Basics in M7, Data Converter Transfer Curves in M3 of Mixed-Signal), open with a **3–5 line Bridge + Core Primitive `defbox`** before equations.
+5. **Worked Example (`examplebox`) Parity:** Every quantitative, algorithmic, circuit, or coding module should include at least `1–2` concise worked `examplebox`es covering standard MAKAUT numericals or step-by-step traces (with substitutions and units).
+
 ---
 
 ## 2. File Naming & Structure
@@ -1182,5 +1198,8 @@ Before submitting or printing the PDF:
 - [ ] No layout/divider lines intersecting header text (wrap columns in clean card nodes instead)
 - [ ] No content overflows into footer (`\tcbset{breakable}` is present)
 - [ ] Footer shows `\copyright\ Biraj` on every page
+- [ ] Module 1 opens with a compact `0.5–1.0` page Foundations & Domain Primer (core primitive `defbox`, end-to-end `tikzbox`, symbol/coordinate conventions) — no cold-start jumps into granular sub-bullets
+- [ ] Concept order follows logical dependency (parent concept defined before policies/history/applications) and `Modules 2..N` open with a 3–5 line domain bridge when pivoting sub-domains
+- [ ] Quantitative/algorithmic/coding modules include worked `examplebox`(es) with units and substitutions
 - [ ] Aux files cleaned after compilation
 - [ ] PDF security permissions and academic metadata applied (automatically handled via `pdf_secure.py` post-hook, or verified with `python pdf_secure.py --check`)

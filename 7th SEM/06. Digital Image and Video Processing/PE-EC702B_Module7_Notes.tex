@@ -179,13 +179,20 @@
 \newpage
 
 % ===============================================================================
-\section{Inter-Frame Redundancy}
+\section{Digital Video Basics \& Inter-Frame Redundancy}
 % ===============================================================================
 
-A video sequence is a series of consecutive images (frames) captured over time.
+A digital video sequence extends a 2D image into a 3D spatio-temporal signal $f(x,y,t)$, consisting of consecutive frames captured at a frame rate $R_f$ (frames per second, fps).
 
-\begin{tcolorbox}[defbox, title={Temporal Redundancy}]
-\textbf{Inter-Frame (Temporal) Redundancy:} Refers to the massive statistical correlation between successive frames. Since video frames are captured at high rates (typically 24 to 60 frames/sec), adjacent frames contain nearly identical background and object structures, with only minor spatial displacements.
+\begin{tcolorbox}[defbox, title={Digital Video Signal, Scanning \& Temporal Redundancy}]
+\textbf{Progressive vs. Interlaced Scanning:} \textit{Progressive} (e.g., 1080p) scans every horizontal line sequentially per frame; \textit{Interlaced} (e.g., 1080i) splits each frame into odd and even fields to halve bandwidth at the cost of motion combing.
+\par\vspace{2pt}\noindent
+\textbf{Uncompressed Video Storage / Bitrate:} For resolution $W \times H$, $b$ bits/pixel ($24\text{ bits} = 3\text{ bytes}$ for RGB), frame rate $\text{fps}$, and duration $T$ seconds:
+\begin{equation}
+  \text{Bitrate} = W \times H \times b \times \text{fps} \text{ (bps)}, \qquad \text{Storage} = \text{Bitrate} \times T \text{ (bits)}
+\end{equation}
+\par\vspace{2pt}\noindent
+\textbf{Inter-Frame (Temporal) Redundancy:} Refers to the massive statistical correlation between successive frames. Since video frames are captured at high rates (typically 24 to 60 fps), adjacent frames contain nearly identical background and object structures, with only minor spatial displacements.
 \end{tcolorbox}
 
 % ===============================================================================
@@ -216,6 +223,7 @@ The standard method for motion estimation.
       \item Evaluate 8 new locations around the new center. Repeat until step size is $1$.
     \end{enumerate}
     \textit{Computational savings: Requires only 25 computations for $p=7$, compared to 225 for Full Search.}
+  \item \textbf{Sub-Pixel (Half-Pel / Quarter-Pel) Motion Estimation:} True object motion rarely aligns to exact integer pixels. Bilinear/FIR interpolation creates half-pixel ($0.5$) or quarter-pixel ($0.25$) reference grids (used in MPEG-4/H.264), further reducing prediction residual energy.
 \end{itemize}
 
 % ===============================================================================
@@ -401,6 +409,19 @@ Comparing the calculated MAD values:
   \item $\text{MAD}(-1,-1) = 3.00$
 \end{itemize}
 Since $\text{MAD}(0,0) < \text{MAD}(-1,-1)$, the motion vector $\mathbf{v} = (0,0)$ is selected as the preferred motion vector.
+\end{tcolorbox}
+
+\begin{tcolorbox}[examplebox, unbreakable, title={Uncompressed Digital Video Bitrate and Storage}]
+\textbf{Problem:} Calculate the uncompressed bitrate (in Mbps) and storage required for $10\text{ seconds}$ of $640 \times 480$ RGB color video ($3\text{ bytes/pixel}$) at $30\text{ fps}$.
+
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Pixels per frame $= 640 \times 480 = 307,200\text{ pixels}$.
+  \item Bytes per frame $= 307,200 \times 3 = 921,600\text{ bytes} = 7,372,800\text{ bits}$.
+  \item \textbf{Bitrate:} $7,372,800 \times 30 = 221,184,000\text{ bps} \approx 221.18\text{ Mbps}$.
+  \item \textbf{Storage ($10\text{ s}$):} $921,600 \times 30 \times 10 = 276,480,000\text{ bytes} \approx 263.67\text{ MiB}$ ($276.48\text{ MB}$).
+\end{itemize}
 \end{tcolorbox}
 
 \newpage

@@ -179,10 +179,14 @@
 \newpage
 
 % ===============================================================================
-\section{Gray Level Transformations}
+\section{Enhancement Domains \& Gray Level Transformations}
 % ===============================================================================
 
-Gray level transformations operate directly on individual pixel values in the spatial domain. The basic mapping function is $s = T(r)$, where $r$ is the input intensity and $s$ is the processed intensity.
+Image enhancement improves visual interpretability or prepares an image for automated analysis. Enhancement methods fall into two broad domains:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Spatial Domain:} Direct manipulation of pixels via $g(x,y) = T[f(x,y)]$. \textbf{Point processing} uses a $1\times1$ neighborhood ($s=T(r)$), whereas \textbf{neighborhood (mask) processing} uses an $m\times n$ window.
+  \item \textbf{Frequency Domain:} Modifies the 2D Discrete Fourier Transform $F(u,v)$ via a filter $H(u,v)$ as $G(u,v)=H(u,v)F(u,v)$, then takes the inverse 2D DFT.
+\end{itemize}
 
 \begin{tcolorbox}[defbox, title={Standard Gray Level Mapping Functions}]
 \begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt]
@@ -204,6 +208,11 @@ Gray level transformations operate directly on individual pixel values in the sp
     \begin{itemize}[leftmargin=1em, itemsep=1pt]
       \item $\gamma < 1$: Expands dark regions, compresses bright regions.
       \item $\gamma > 1$: Compresses dark regions, expands bright regions.
+    \end{itemize}
+  \item \textbf{Piecewise-Linear: Contrast Stretching \& Bit-Plane Slicing:}
+    \begin{itemize}[leftmargin=1em, itemsep=1pt]
+      \item \textbf{Contrast Stretching:} Expands a narrow input intensity range $[r_1, r_2]$ across $[0, L-1]$ using piecewise slopes to improve low-contrast images.
+      \item \textbf{Bit-Plane Slicing:} Decomposes an $8$-bit image into $8$ binary planes (bit $0$ LSB to bit $7$ MSB). Higher-order planes ($4\text{--}7$) hold visual structure; lower-order planes ($0\text{--}2$) contain fine detail/noise (useful in compression and watermarking).
     \end{itemize}
 \end{enumerate}
 \end{tcolorbox}
@@ -340,6 +349,19 @@ Let $D(u,v) = \sqrt{(u - M/2)^2 + (v - N/2)^2}$ be the distance from the center 
       \item \textbf{Gaussian LPF:} $H(u,v) = e^{-D^2(u,v)/2D_0^2}$. Completely free of ringing.
     \end{itemize}
   \item \textbf{High-Pass Filters (HPF):} Sharpens images (high frequencies are kept, low frequencies attenuated). Formulas are $H_{\text{HPF}}(u,v) = 1 - H_{\text{LPF}}(u,v)$.
+\end{itemize}
+
+\subsection{Key 2D DFT Properties, Homomorphic Filtering, and Wiener Restoration}
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{2D DFT Properties:}
+    \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+      \item \textbf{Separability:} A 2D DFT can be computed via successive 1D DFTs along rows and then columns (reducing complexity).
+      \item \textbf{Translation / Centering:} Multiplying $f(x,y)$ by $(-1)^{x+y}$ shifts the DC origin $F(0,0)$ to the center $(M/2, N/2)$ of the frequency rectangle.
+      \item \textbf{DC Value \& Symmetry:} $F(0,0) = MN\bar{f}$ equals $MN$ times the average image intensity; for real $f(x,y)$, $F(u,v) = F^*(-u,-v)$ (conjugate symmetry).
+    \end{itemize}
+  \item \textbf{Homomorphic Filtering:} Since $f(x,y) = i(x,y)r(x,y)$, taking $\ln f = \ln i + \ln r$ separates illumination (low spatial frequencies) from reflectance (high frequencies). A high-emphasis filter attenuates $\gamma_L < 1$ (slow illumination variations) and boosts $\gamma_H > 1$ (edges/reflectance), then $\exp(\cdot)$ restores the image.
+  \item \textbf{Wiener Filter (Restoration Note):} Minimizes mean-square error between original and restored images under degradation $H(u,v)$ and noise:
+    $W(u,v) = \frac{H^*(u,v)}{|H(u,v)|^2 + S_\eta(u,v)/S_f(u,v)}$, balancing deblurring against noise amplification.
 \end{itemize}
 
 % ===============================================================================

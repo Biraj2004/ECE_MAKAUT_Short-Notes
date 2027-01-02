@@ -235,8 +235,29 @@
 
 Early mobile radio systems utilized high-power transmitters on tall towers to achieve maximum coverage. This centralized approach suffered from severe spectral congestion and could support only a handful of simultaneous users. The cellular concept solved this by replacing a single large transmitter with many low-power transmitters distributed across the service area.
 
-\begin{tcolorbox}[defbox]
-\textbf{Cellular System:} A system in which a geographical area is partitioned into smaller, adjacent subdivisions called \textbf{cells}, each served by its own low-power base station (BS). By limiting transmitter range, the same frequency channels can be reused by different cells at a safe distance, dramatically increasing network capacity.
+\begin{tcolorbox}[defbox, title={\textbf{Cellular System, Network Architecture \& Duplexing}}]
+\textbf{Cellular System:} A wireless architecture partitioning a geographical area into adjacent \textbf{cells}, each served by a low-power Base Transceiver Station (BTS/BS), enabling spatial frequency reuse.
+\par\vspace{2pt}\noindent
+\textbf{Core Entities:} Mobile Station (\textbf{MS}) communicates over radio with a \textbf{BTS}; multiple BTSs connect to a Base Station Controller (\textbf{BSC}), which routes calls through a Mobile Switching Center (\textbf{MSC}) to the core/PSTN network.
+\par\vspace{2pt}\noindent
+\textbf{Duplexing (Two-Way Links):} \textbf{FDD} (Frequency Division Duplexing) uses paired uplink/downlink bands ($f_u, f_d$); \textbf{TDD} (Time Division Duplexing) alternates uplink/downlink time slots on a single carrier.
+\end{tcolorbox}
+
+\begin{tcolorbox}[tikzbox, title={End-to-End Cellular Network Architecture}]
+\centering
+\begin{tikzpicture}[node distance=0.4cm and 0.45cm,
+  sblock/.style={rectangle, draw=myteal, fill=hdrteal, text width=1.82cm,
+    align=center, minimum height=0.78cm, font=\scriptsize\bfseries, rounded corners=3pt, line width=0.7pt}]
+  \node[sblock, draw=myamber, fill=hdramber] (ms) {Mobile Station\\(MS)};
+  \node[sblock, right=1.05cm of ms] (bts) {Base Station\\(BTS)};
+  \node[sblock, right=0.45cm of bts] (bsc) {Base Station\\Controller (BSC)};
+  \node[sblock, right=0.45cm of bsc, draw=myred, fill=hdrred] (msc) {Mobile Switching\\Center (MSC)};
+  \node[sblock, right=0.45cm of msc, draw=mygreen, fill=hdrgreen] (pstn) {PSTN / Core\\Data Network};
+  \draw[arrow] (ms) -- node[above=2pt, font=\tiny\bfseries] {Air (RF)} (bts);
+  \draw[arrow] (bts) -- (bsc);
+  \draw[arrow] (bsc) -- (msc);
+  \draw[arrow] (msc) -- (pstn);
+\end{tikzpicture}
 \end{tcolorbox}
 
 \subsection{Hexagonal Cell Geometry}
@@ -512,6 +533,18 @@ Cellular networks transitioned from analog voice (1G) to digital systems (2G) an
   \item \textbf{IS-95 to 3G:} IS-95A $\to$ IS-95B $\to$ CDMA2000 1xRTT $\to$ CDMA2000 1xEV-DO (Evolution-Data Optimized).
 \end{itemize}
 
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: Frequency Reuse, $C/I$ Ratio \& System Capacity}}]
+\textbf{Problem:} A cellular operator is allocated $S = 420$ duplex voice channels and adopts a $N = 7$ cluster size with cell radius $R = 2\text{ km}$ and path-loss exponent $n = 4$. Find: (a) channels per cell $k$, (b) co-channel reuse distance $D$, (c) worst-case first-tier $C/I$ (in dB, $i_0 = 6$), and (d) total system capacity if the cluster is replicated $M = 12$ times.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) Channels/cell:} $k = \frac{S}{N} = \frac{420}{7} = 60\text{ channels/cell}$.
+  \item \textbf{(b) Reuse Distance ($D$):} $D = R\sqrt{3N} = 2\sqrt{21} \approx 9.165\text{ km}$ ($Q = D/R = 4.58$).
+  \item \textbf{(c) $C/I$ Ratio:} $\frac{C}{I} \approx \frac{(\sqrt{3N})^n}{i_0} = \frac{(\sqrt{21})^4}{6} = \frac{441}{6} = 73.5 \implies 10\log_{10}(73.5) \approx 18.66\text{ dB}$.
+  \item \textbf{(d) Total Capacity:} $C = M \cdot S = 12 \times 420 = 5,040\text{ simultaneous channels}$.
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
 % ===============================================================================
@@ -605,7 +638,7 @@ Erlang B Equation & $P_b = \frac{A^C/C!}{\sum_{k=0}^{C} A^k/k!}$
 \section{Radio Wave Propagation Mechanisms}
 % ===============================================================================
 
-Radio signal propagation in mobile networks is highly dynamic. As electromagnetic waves travel from the transmitter (TX) to the receiver (RX), they interact with physical structures in the environment. These interactions are categorized into three basic mechanisms:
+While Module 1 designed the cellular grid and frequency reuse geometry assuming clean circular coverage, real mobile signals propagate over terrain, buildings, and moving vehicles. Radio signal propagation in mobile networks is highly dynamic. As electromagnetic waves travel from the transmitter (TX) to the receiver (RX), they interact with physical structures in the environment. These interactions are categorized into three basic mechanisms:
 
 \begin{tcolorbox}[defbox]
 \textbf{Basic Propagation Mechanisms:}
@@ -821,6 +854,18 @@ To design error correction codes and interleaver depths, we must know how often 
     \textbf{Significance:} AFD is inversely proportional to $f_m$. Fast-moving vehicles experience short fades, whereas slow-moving users experience long, deep fades.
 \end{itemize}
 
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: Coherence Bandwidth, Doppler Shift \& Fading Type}}]
+\textbf{Problem:} A mobile terminal moves at $v = 72\text{ km/h}$ ($20\text{ m/s}$) receiving a $f_c = 1.8\text{ GHz}$ signal with symbol duration $T_s = 10\,\mu\text{s}$ ($B_s = 100\text{ kHz}$). The channel has rms delay spread $\sigma_\tau = 2\,\mu\text{s}$. Determine: (a) max Doppler shift $f_m$ and coherence time $T_c \approx \frac{0.423}{f_m}$, (b) coherence bandwidth $B_c \approx \frac{1}{5\sigma_\tau}$, and (c) classify the channel as Flat/Frequency-Selective and Slow/Fast fading.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) Doppler \& $T_c$:} $\lambda = \frac{3\times 10^8}{1.8\times 10^9} = 0.1667\text{ m}$. $f_m = \frac{v}{\lambda} = \frac{20}{0.1667} = 120\text{ Hz}$.
+    $T_c \approx \frac{0.423}{120} \approx 3.525\text{ ms}$.
+  \item \textbf{(b) Coherence Bandwidth ($B_c$):} $B_c \approx \frac{1}{5\sigma_\tau} = \frac{1}{5 \times 2\times 10^{-6}} = 100\text{ kHz}$.
+  \item \textbf{(c) Classification:} Since $T_s = 10\,\mu\text{s} \ll T_c = 3.525\text{ ms}$, it is \textbf{Slow Fading}. Since $B_s = 100\text{ kHz} \approx B_c$ (and $T_s \sim 5\sigma_\tau$ not $\gg \sigma_\tau$), ISI occurs—borderline \textbf{Frequency-Selective Fading}.
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
 % ===============================================================================
@@ -916,7 +961,7 @@ Ricean K-factor & $K = \frac{A^2}{2\sigma^2}$ \quad ($K \to 0$ for Rayleigh fadi
 \section{Capacity of Wireless Fading Channels}
 % ===============================================================================
 
-Channel capacity defines the maximum error-free transmission rate achievable over a communication link. Fading causes the signal-to-noise ratio (SNR) at the receiver to fluctuate, making capacity calculations more complex than in static additive white Gaussian noise (AWGN) channels.
+Having modeled fading channel statistics (Module 2), we now determine the fundamental Shannon data-rate limits over fading channels and the compact antenna structures used at mobile terminals and base stations. Channel capacity defines the maximum error-free transmission rate achievable over a communication link. Fading causes the signal-to-noise ratio (SNR) at the receiver to fluctuate, making capacity calculations more complex than in static additive white Gaussian noise (AWGN) channels.
 
 \subsection{Capacity of Flat Fading Channels}
 In flat fading channels, the channel gain is constant across the signal bandwidth but varies over time. Let $B$ be the bandwidth, $g(t)$ be the time-varying channel power gain, $P$ be the transmit power, and $N_0$ be the noise PSD. The instantaneous SNR is:
@@ -1115,6 +1160,17 @@ An antenna array is a spatial arrangement of multiple antenna elements (usually 
   \item By adjusting $\beta$, the main beam can be steered electronically (\textbf{phased arrays}) without physically moving the antenna.
 \end{itemize}
 
+\begin{tcolorbox}[examplebox, unbreakable, title={\textbf{Worked Example: 2-Subchannel Water-Filling Power Allocation}}]
+\textbf{Problem:} Total transmit power $P_{\text{total}} = 5\text{ W}$ is allocated across two parallel subchannels with inverse-gain noise levels $\frac{N_0\Delta f}{g_1} = 1\text{ W}$ and $\frac{N_0\Delta f}{g_2} = 3\text{ W}$. Find the optimal powers $P_1, P_2$ via water-filling.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Assume both channels active: $P_1 = \mu - 1$, $P_2 = \mu - 3$ where $\mu = 1/\lambda_0$ is the water level.
+  \item Power constraint: $P_1 + P_2 = (\mu - 1) + (\mu - 3) = 5 \implies 2\mu = 9 \implies \mu = 4.5\text{ W}$.
+  \item Since $\mu > 3$, both are positive: $P_1 = 4.5 - 1 = 3.5\text{ W}$ (stronger channel), $P_2 = 4.5 - 3 = 1.5\text{ W}$.
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
 % ===============================================================================
@@ -1207,7 +1263,7 @@ Array Factor (Linear Array) & $AF(\theta) = \sum_{m=0}^{M-1} a_m e^{j m (k d \co
 \section{Multiple Access Schemes}
 % ===============================================================================
 
-Multiple access schemes allow many mobile users to share the same physical radio spectrum simultaneously without causing mutual interference.
+After establishing wireless channel capacity and antenna limits (Module 3), practical mobile networks must share that spectrum among millions of users and encode bits onto RF carriers resiliently. Multiple access schemes allow many mobile users to share the same physical radio spectrum simultaneously without causing mutual interference.
 
 \subsection{FDMA, TDMA, CDMA, and SDMA}
 \begin{itemize}[leftmargin=*, itemsep=3.5pt]
@@ -1360,6 +1416,18 @@ The primary drawback of OFDM is its high PAPR.
 \end{tikzpicture}
 \end{tcolorbox}
 
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: OFDM Subcarrier Spacing \& Cyclic Prefix Overhead}}]
+\textbf{Problem:} An OFDM system uses $N = 64$ subcarriers across total bandwidth $B = 20\text{ MHz}$ and inserts a Cyclic Prefix (CP) of $16$ samples ($T_{\text{CP}} = \frac{1}{4} T_{\text{FFT}}$). Find: (a) subcarrier spacing $\Delta f$, (b) useful FFT duration $T_{\text{FFT}}$, (c) total symbol duration $T_{\text{sym}}$, and (d) fractional CP overhead.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) Subcarrier Spacing:} $\Delta f = \frac{B}{N} = \frac{20\text{ MHz}}{64} = 312.5\text{ kHz}$.
+  \item \textbf{(b) Useful Symbol Duration:} $T_{\text{FFT}} = \frac{1}{\Delta f} = \frac{1}{312.5\text{ kHz}} = 3.2\,\mu\text{s}$.
+  \item \textbf{(c) Total Symbol Duration:} $T_{\text{CP}} = 0.25 \times 3.2\,\mu\text{s} = 0.8\,\mu\text{s} \implies T_{\text{sym}} = 3.2 + 0.8 = 4.0\,\mu\text{s}$.
+  \item \textbf{(d) CP Overhead:} $\frac{T_{\text{CP}}}{T_{\text{sym}}} = \frac{0.8}{4.0} = 20\%$.
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
 % ===============================================================================
@@ -1451,7 +1519,7 @@ MSK Frequency Separation & $\Delta f_{\text{min}} = \frac{1}{2T_b}$ \quad (minim
 \section{Diversity Reception Concepts and Combining Methods}
 % ===============================================================================
 
-Fading causes severe degradation in signal quality. Diversity reception exploits the physical fact that if two or more independent signal paths can be established, the probability that all paths fade simultaneously is extremely low.
+While Module 4 focused on transmitter-side multiple access and modulation (OFDM/GMSK), real multipath channels still cause deep signal fades and ISI at the mobile receiver. Receiver diversity, RAKE combining, equalization, and transmit diversity recover reliable symbols from faded signals. Diversity reception exploits the physical fact that if two or more independent signal paths can be established, the probability that all paths fade simultaneously is extremely low.
 
 \begin{tcolorbox}[defbox]
 \textbf{Diversity Reception:} A technique where a receiver is provided with multiple independent copies (channels) of the same transmitted signal, which are then combined to improve the overall Signal-to-Noise Ratio (SNR) and mitigate fading.
@@ -1701,6 +1769,17 @@ Expanding for symbol $s_0$:
 \end{equation}
 This yields an exact diversity order of 2, equivalent to 1x2 MRC at the receiver, but implemented at the transmitter.
 
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: Selection Combining vs. MRC Output SNR}}]
+\textbf{Problem:} A 3-branch diversity receiver observes instantaneous branch SNRs of $\gamma_1 = 4\text{ dB}$, $\gamma_2 = 10\text{ dB}$, and $\gamma_3 = 7\text{ dB}$. Compare the output SNR (in linear scale and dB) using (a) Selection Combining (SC) and (b) Maximal Ratio Combining (MRC).
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Convert branch SNRs to linear: $\gamma_1 = 10^{0.4} \approx 2.51$, $\gamma_2 = 10^{1.0} = 10.0$, $\gamma_3 = 10^{0.7} \approx 5.01$.
+  \item \textbf{(a) Selection Combining (SC):} $\gamma_{\text{SC}} = \max(2.51, 10.0, 5.01) = 10.0 = 10.0\text{ dB}$.
+  \item \textbf{(b) Maximal Ratio Combining (MRC):} $\gamma_{\text{MRC}} = 2.51 + 10.0 + 5.01 = 17.52 \implies 10\log_{10}(17.52) \approx 12.44\text{ dB}$ ($+2.44\text{ dB}$ gain over SC!).
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
 % ===============================================================================
@@ -1791,7 +1870,7 @@ Alamouti Decoded Symbol & $\tilde{s}_0 = h_0^* r_0 + h_1 r_1^*$
 \section{Multiple-Input Multiple-Output (MIMO) Systems}
 % ===============================================================================
 
-MIMO systems employ multiple antennas at both the transmitter and receiver to improve link reliability and throughput without requiring extra bandwidth or transmit power.
+Extending the single-stream transmit/receive diversity concepts of Module 5, MIMO scales to multiple antennas at both ends to unlock spatial multiplexing capacity, alongside real-world cellular system standards (GSM/GPRS/EDGE/IS-95/WCDMA). MIMO systems employ multiple antennas at both the transmitter and receiver to improve link reliability and throughput without requiring extra bandwidth or transmit power.
 
 \begin{tcolorbox}[defbox]
 \textbf{MIMO System:} A wireless technology utilizing $N_T$ transmit antennas and $N_R$ receive antennas to establish a multi-antenna channel. The received signal vector $\mathbf{y}$ is modeled as:
@@ -1896,43 +1975,45 @@ GSM is the definitive 2G digital cellular standard, operating primarily in the 9
 
 \begin{tcolorbox}[tikzbox, title={GSM System Architecture Block Diagram}]
 \centering
-\begin{tikzpicture}[node distance=0.4cm and 0.55cm,
-  sblock/.style={rectangle, draw=myteal, fill=hdrteal, text width=1.5cm,
-    align=center, minimum height=0.85cm, font=\scriptsize,
+\begin{tikzpicture}[scale=0.86, transform shape, node distance=0.45cm and 0.7cm,
+  sblock/.style={rectangle, draw=myteal, fill=hdrteal, text width=1.45cm,
+    align=center, minimum height=0.8cm, font=\scriptsize,
     rounded corners=3pt, line width=0.7pt}]
 
-  % Subsystems demarcation
-  \draw[dashed, color=mgframe] (-2.2, 2.5) -- (-2.2, -2.5) node[below, font=\tiny] {MS};
-  \draw[dashed, color=mgframe] (1.6, 2.5) -- (1.6, -2.5) node[below, font=\tiny] {BSS};
-  \draw[dashed, color=mgframe] (5.6, 2.5) -- (5.6, -2.5) node[below, font=\tiny] {NSS};
-
-  % MS Nodes
-  \node[sblock, draw=myred, fill=hdrred] (ms) at (-3, 0) {\textbf{MS}\\(Handset +\\SIM)};
+  % MS Node
+  \node[sblock, draw=myred, fill=hdrred] (ms) at (-3.6, 0) {\textbf{MS}\\(Handset +\\SIM)};
 
   % BSS Nodes
-  \node[sblock] (bts) at (-0.5, 0) {\textbf{BTS}};
-  \node[sblock, right=0.6cm of bts] (bsc) {\textbf{BSC}};
+  \node[sblock, right=0.85cm of ms] (bts) {\textbf{BTS}};
+  \node[sblock, right=0.85cm of bts] (bsc) {\textbf{BSC}};
 
   % NSS Nodes
-  \node[sblock, right=0.8cm of bsc] (msc) {\textbf{MSC}};
-  \node[sblock, above=0.4cm of msc] (hlr) {\textbf{HLR}};
-  \node[sblock, right=0.5cm of hlr] (vlr) {\textbf{VLR}};
-  \node[sblock, below=0.4cm of msc] (auc) {\textbf{AuC}};
-  \node[sblock, right=0.5cm of auc] (eir) {\textbf{EIR}};
+  \node[sblock, right=0.85cm of bsc] (msc) {\textbf{MSC}};
+  \node[sblock, above=0.55cm of msc, xshift=-0.8cm] (hlr) {\textbf{HLR}};
+  \node[sblock, above=0.55cm of msc, xshift=0.95cm] (vlr) {\textbf{VLR}};
+  \node[sblock, below=0.55cm of msc, xshift=-0.8cm] (auc) {\textbf{AuC}};
+  \node[sblock, below=0.55cm of msc, xshift=0.95cm] (eir) {\textbf{EIR}};
 
   % External Network
-  \node[sblock, right=0.8cm of msc, draw=myamber, fill=hdramber] (pstn) {\textbf{PSTN /}\\ \textbf{PDN}};
+  \node[sblock, right=1.2cm of msc, draw=myamber, fill=hdramber] (pstn) {\textbf{PSTN /}\\ \textbf{PDN}};
 
   % Connections
-  \draw[arrow, redarrow] (ms) -- (bts) node[midway, above] {Um};
-  \draw[arrow] (bts) -- (bsc) node[midway, above] {Abis};
-  \draw[arrow] (bsc) -- (msc) node[midway, above] {A};
+  \draw[arrow, redarrow] (ms) -- (bts) node[midway, above, font=\tiny] {Um};
+  \draw[arrow] (bts) -- (bsc) node[midway, above, font=\tiny] {Abis};
+  \draw[arrow] (bsc) -- (msc) node[midway, above, font=\tiny] {A};
   \draw[arrow] (msc) -- (pstn);
   
-  \draw[line] (msc) |- (hlr);
-  \draw[line] (msc) |- (auc);
+  \draw[line] (msc) -- (hlr);
+  \draw[line] (msc) -- (vlr);
+  \draw[line] (msc) -- (auc);
+  \draw[line] (msc) -- (eir);
   \draw[line] (hlr) -- (vlr);
   \draw[line] (auc) -- (eir);
+
+  % Subsystem labels below main path
+  \node[below=0.25cm of ms, font=\tiny\bfseries, color=myred] {MS};
+  \node[below=0.25cm of $(bts)!0.5!(bsc)$, font=\tiny\bfseries, color=myteal] {BSS (Base Station Subsystem)};
+  \node[below=0.25cm of pstn, font=\tiny\bfseries, color=myamber] {Core / External};
 \end{tikzpicture}
 \end{tcolorbox}
 
@@ -1970,6 +2051,18 @@ IS-95 is the first CDMA-based 2G standard, operating in 1.25 MHz channels.
   \item \textbf{WCDMA (Wideband CDMA / UMTS):} The dominant 3G standard. Operates in 5 MHz channels (chip rate of 3.84 Mcps). Supports asynchronous base stations and coherent detection on the uplink using pilot symbols.
   \item \textbf{CDMA2000:} A 3G standard evolution of IS-95. Uses a chip rate of 1.2288 Mcps (1xRTT) and is backward compatible with IS-95 hardware.
 \end{itemize}
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: MIMO Spatial Multiplexing Capacity Gain}}]
+\textbf{Problem:} Compare the Shannon capacity of a SISO ($1\times1$) link vs. an ideal parallel $4\times4$ MIMO spatial-multiplexing link with equal power per antenna, bandwidth $B = 10\text{ MHz}$, and per-stream $\text{SNR} = 15$ ($\approx 11.76\text{ dB}$).
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{SISO ($1\times1$):} $C_{\text{SISO}} = B\log_2(1 + \text{SNR}) = 10\log_2(1 + 15) = 10 \times 4 = 40\text{ Mbps}$.
+  \item \textbf{Ideal $4\times4$ MIMO:} With $N_{\min} = \min(4,4) = 4$ orthogonal spatial streams:
+    $$C_{\text{MIMO}} = 4 \times B\log_2(1 + 15) = 4 \times 40 = 160\text{ Mbps}$$
+    ($4\times$ capacity without extra bandwidth!)
+\end{itemize}
+\end{tcolorbox}
 
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE

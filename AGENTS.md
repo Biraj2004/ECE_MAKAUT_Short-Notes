@@ -342,6 +342,13 @@ From §1 of the spec:
 **Topic order:**
 > Definition → Concept → Working → Formula → Diagram → Advantages/Disadvantages → Applications → Exam Points
 
+**Foundational Onboarding & Prevention Rules (Mandatory — §1 of `Notes_Build_Guide.md`):**
+1. **Umbrella-Header & Module-1 Primer Gate:** Never begin Module 1 at a granular syllabus sub-bullet. Open with a compact `0.5–1.0` page Foundations & Domain Primer (core primitive `defbox`, end-to-end `tikzbox`, symbol/coordinate/unit conventions).
+2. **Logical Dependency Overrides Syllabus Order:** Define the parent concept before policies, history, or applications that depend on it.
+3. **3-Question Implicit Prerequisite & PYQ Gate:** Cover silent Chapter 1–2 fundamentals, add a 4–6 line *Prerequisite Recap* across semesters where needed, and define every symbol/axis on first use.
+4. **Inter-Module Domain Bridges (`Modules 2..N`):** Open sub-domain pivots with a 3–5 line bridge + core primitive `defbox`.
+5. **Worked Example Parity:** Include `1–2` worked `examplebox`es in quantitative/algorithmic/coding modules.
+
 **Quick Revision page** (mandatory last section, starts with `\newpage`):
 1. `formulabox` — Key Formulas at a Glance
 2. `defbox` — One-Line Definitions
@@ -448,18 +455,18 @@ Examples: `01. Control System/`, `02. Computer Network/`
 | Subject | Modules | Module PDFs | Combined PDF | Pages |
 |---|---|---|---|---|
 | HS-HU701 Principles of Management | 4 | ✅ All compiled | `HS-HU701_Principles_of_Management.pdf` | 45 |
-| PE-EC701A Microwave Theory and Technique | 9 | ✅ All compiled | `PE-EC701A_Microwave_Theory_and_Technique.pdf` | 71 |
-| PE-EC701B Satellite Communication | 6 | ✅ All compiled | `PE-EC701B_Satellite_Communication.pdf` | 42 |
+| PE-EC701A Microwave Theory and Technique | 9 | ✅ All compiled | `PE-EC701A_Microwave_Theory_and_Technique.pdf` | 74 |
+| PE-EC701B Satellite Communication | 6 | ✅ All compiled | `PE-EC701B_Satellite_Communication.pdf` | 47 |
 | PE-EC701C Mobile Communication and Networks | 6 | ✅ All compiled | `PE-EC701C_Mobile_Communication_and_Networks.pdf` | 51 |
 | PE-EC702A Adaptive Signal Processing | 5 | ✅ All compiled | `PE-EC702A_Adaptive_Signal_Processing.pdf` | 36 |
-| PE-EC702B Digital Image and Video Processing | 8 | ✅ All compiled | `PE-EC702B_Digital_Image_and_Video_Processing.pdf` | 54 |
-| PE-EC702C Neural Network and Fuzzy Logic Control | 5 | ✅ All compiled | `PE-EC702C_Neural_Network_and_Fuzzy_Logic_Control.pdf` | 40 |
-| PE-EC703A Embedded System | 5 | ✅ All compiled | `PE-EC703A_Embedded_System.pdf` | 52 |
-| PE-EC703B Wireless Sensor Networks | 5 | ✅ All compiled | `PE-EC703B_Wireless_Sensor_Networks.pdf` | 56 |
-| PE-EC703C Wavelet Transforms | 7 | ✅ All compiled | `PE-EC703C_Wavelet_Transforms.pdf` | 42 |
-| OE-EC704A Web Technology | 10 | ✅ All compiled | `OE-EC704A_Web_Technology.pdf` | 70 |
+| PE-EC702B Digital Image and Video Processing | 8 | ✅ All compiled | `PE-EC702B_Digital_Image_and_Video_Processing.pdf` | 60 |
+| PE-EC702C Neural Network and Fuzzy Logic Control | 5 | ✅ All compiled | `PE-EC702C_Neural_Network_and_Fuzzy_Logic_Control.pdf` | 41 |
+| PE-EC703A Embedded System | 5 | ✅ All compiled | `PE-EC703A_Embedded_System.pdf` | 53 |
+| PE-EC703B Wireless Sensor Networks | 5 | ✅ All compiled | `PE-EC703B_Wireless_Sensor_Networks.pdf` | 58 |
+| PE-EC703C Wavelet Transforms | 7 | ✅ All compiled | `PE-EC703C_Wavelet_Transforms.pdf` | 43 |
+| OE-EC704A Web Technology | 10 | ✅ All compiled | `OE-EC704A_Web_Technology.pdf` | 72 |
 | OE-EC704C Entrepreneurship | 4 | ✅ All compiled | `OE-EC704C_Entrepreneurship.pdf` | 33 |
-| OE-EC704B Optimization Technique | 6 | ✅ All compiled | `OE-EC704B_Optimization_Technique.pdf` | 36 |
+| OE-EC704B Optimization Technique | 6 | ✅ All compiled | `OE-EC704B_Optimization_Technique.pdf` | 39 |
 
 **8th SEM — complete and compiled:**
 

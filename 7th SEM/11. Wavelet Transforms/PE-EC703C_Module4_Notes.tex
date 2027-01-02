@@ -186,7 +186,7 @@
 \section{2-Channel Filter Banks and Subband Coding}
 % ===============================================================================
 
-Multi-resolution analysis is implemented in practice using \textbf{digital filter banks}. A \textbf{2-Channel Filter Bank} splits a signal into two subbands (Analysis) and reconstructs it back to a single signal (Synthesis).
+Translating the nested MRA subspaces of Module 3 into fast $O(N)$ DSP algorithms leads directly to Mallat's 2-channel quadrature mirror filter (QMF) bank. Multi-resolution analysis is implemented in practice using \textbf{digital filter banks}. A \textbf{2-Channel Filter Bank} splits a signal into two subbands (Analysis) and reconstructs it back to a single signal (Synthesis).
 
 \subsection{Analysis and Synthesis Filter Banks}
 \begin{enumerate}[leftmargin=*, itemsep=4pt]
@@ -343,6 +343,17 @@ Several standard orthogonal families exist, each offering unique trade-offs:
   \item \textbf{Symlets (symN):} Designed by Ingrid Daubechies to be "least asymmetric" versions of the db wavelets, providing near-linear phase characteristics while maintaining orthonormality.
   \item \textbf{Coiflets (coifN):} Scaling functions also have vanishing moments, which improves polynomial approximation accuracy in both scaling and wavelet spaces.
 \end{enumerate}
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: QMF High-Pass Filter Derivation from Low-Pass}}]
+\textbf{Problem:} Given a normalized Haar low-pass analysis filter $H_0(z) = \frac{1}{\sqrt{2}}(1 + z^{-1})$, find the corresponding orthonormal high-pass analysis filter $H_1(z)$ and verify the alias-cancellation condition $H_0(-z)G_0(z) + H_1(-z)G_1(z) = 0$ with $G_0(z) = H_0(z^{-1}), G_1(z) = H_1(z^{-1})$.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Using alternating flip $h_1[n] = (-1)^n h_0[1-n]$: $h_1[0] = +\frac{1}{\sqrt{2}}, h_1[1] = -\frac{1}{\sqrt{2}} \implies H_1(z) = \frac{1}{\sqrt{2}}(1 - z^{-1})$.
+  \item Alias check: $H_0(-z)G_0(z) = \frac{1}{2}(1-z^{-1})(1+z)$ and $H_1(-z)G_1(z) = \frac{1}{2}(1+z^{-1})(1-z) = -\frac{1}{2}(1-z^{-1})(1+z)$.
+  \item Their sum is identically $0$ (exact alias cancellation!).
+\end{itemize}
+\end{tcolorbox}
 
 \newpage
 % ===============================================================================

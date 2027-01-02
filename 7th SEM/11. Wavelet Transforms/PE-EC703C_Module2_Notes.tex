@@ -185,7 +185,7 @@
 \section{Continuous Time Wavelets \& Definition of CWT}
 % ===============================================================================
 
-The Continuous Wavelet Transform (CWT) maps a 1D time-domain signal into a 2D time-scale plane, allowing localized spectral analysis.
+Motivated by the fixed-window limits of FT and STFT (Module 1), we formalize the Continuous Wavelet Transform (CWT), which analyzes signals across continuous scale ($a$) and time-shift ($b$) parameters. The Continuous Wavelet Transform (CWT) maps a 1D time-domain signal into a 2D time-scale plane, allowing localized spectral analysis.
 
 \begin{tcolorbox}[defbox, title={\textbf{Definition of CWT}}]
 The \textbf{Continuous Wavelet Transform (CWT)} of a continuous-time signal $x(t) \in L^2(\mathbb{R})$ is the correlation of the signal with a scaled and translated version of a mother wavelet function $\psi(t)$:
@@ -224,27 +224,27 @@ Hence, the CWT behaves as a \textbf{constant-Q bandpass filter bank}.
 
 \begin{tcolorbox}[tikzbox, title={Wavelet Dilation and Compression}]
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=0.88]
   % Mother Wavelet
-  \draw[arrow] (0,-1) -- (4,-1);
+  \draw[arrow] (0,-1) -- (3.8,-1);
   \draw[arrow] (0.2,-2.2) -- (0.2,0.2);
-  \draw[line, color=myteal, line width=1.2pt, domain=0.4:3.6, samples=100] 
-    plot (\x, {-1 + 1.1*exp(-(\x-2)^2/0.25)*cos(deg(15*(\x-2)))});
-  \node[font=\small\bfseries, color=myteal] at (2,0.5) {Mother Wavelet ($a=1$, $b=0$)};
+  \draw[line, color=myteal, line width=1.2pt, domain=0.4:3.4, samples=100] 
+    plot (\x, {-1 + 1.1*exp(-(\x-1.9)^2/0.25)*cos(deg(15*(\x-1.9)))});
+  \node[font=\scriptsize\bfseries, color=myteal] at (1.9,0.55) {Mother Wavelet ($a=1, b=0$)};
 
   % Dilated (Large Scale)
-  \draw[arrow] (5.5,-1) -- (9.5,-1);
-  \draw[arrow] (5.7,-2.2) -- (5.7,0.2);
-  \draw[line, color=myamber, line width=1.2pt, domain=5.9:9.1, samples=100] 
-    plot (\x, {-1 + 0.8*exp(-(\x-7.5)^2/0.9)*cos(deg(7*(\x-7.5)))});
-  \node[font=\small\bfseries, color=myamber] at (7.5,0.5) {Dilated Wavelet ($a=2.0$, $b=0$)};
+  \draw[arrow] (5.2,-1) -- (9.0,-1);
+  \draw[arrow] (5.4,-2.2) -- (5.4,0.2);
+  \draw[line, color=myamber, line width=1.2pt, domain=5.6:8.6, samples=100] 
+    plot (\x, {-1 + 0.8*exp(-(\x-7.1)^2/0.9)*cos(deg(7*(\x-7.1)))});
+  \node[font=\scriptsize\bfseries, color=myamber] at (7.1,0.55) {Dilated ($a=2.0, b=0$)};
 
   % Compressed and Translated
-  \draw[arrow] (11,-1) -- (15,-1);
-  \draw[arrow] (11.2,-2.2) -- (11.2,0.2);
-  \draw[line, color=myred, line width=1.2pt, domain=12.2:13.8, samples=100] 
-    plot (\x, {-1 + 1.5*exp(-(\x-13)^2/0.06)*cos(deg(30*(\x-13)))});
-  \node[font=\small\bfseries, color=myred] at (13,0.5) {Compressed \& Shifted ($a=0.5$, $b=3.0$)};
+  \draw[arrow] (10.4,-1) -- (14.2,-1);
+  \draw[arrow] (10.6,-2.2) -- (10.6,0.2);
+  \draw[line, color=myred, line width=1.2pt, domain=11.5:13.1, samples=100] 
+    plot (\x, {-1 + 1.4*exp(-(\x-12.3)^2/0.06)*cos(deg(30*(\x-12.3)))});
+  \node[font=\scriptsize\bfseries, color=myred] at (12.3,0.55) {Compressed \& Shifted ($a=0.5, b=3$)};
 \end{tikzpicture}
 \end{tcolorbox}
 
@@ -273,6 +273,17 @@ $$x(t) = \frac{1}{C_{\psi}} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} CWT_
 \subsection{Energy Conservation (Parseval's Relation)}
 The wavelet transform preserves energy. If $x(t) \in L^2(\mathbb{R})$, then:
 $$\int_{-\infty}^{\infty} |x(t)|^2 dt = \frac{1}{C_{\psi}} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} |CWT_x(a, b)|^2 \frac{da db}{a^2}$$
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: Haar CWT Evaluation \& Scale-to-Frequency Mapping}}]
+\textbf{Problem:} Compute $CWT_x(a,b)$ for a constant unit step signal $x(t) = 5$ using the Haar mother wavelet ($\psi(t) = +1$ for $0 \le t < 1/2$, $-1$ for $1/2 \le t < 1$, else $0$) at scale $a = 2$ and shift $b = 0$. Also find the equivalent center frequency $f$ if a Morlet wavelet with $f_c = 0.8125\text{ Hz}$ is used at $a = 0.05$ with sampling period $T_s = 1\text{ ms}$.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Haar CWT:} $\psi_{2,0}(t) = \frac{1}{\sqrt{2}}\psi(t/2)$ equals $+\frac{1}{\sqrt{2}}$ on $[0,1)$ and $-\frac{1}{\sqrt{2}}$ on $[1,2)$.
+    $$CWT_x(2,0) = \int_0^1 \frac{5}{\sqrt{2}}dt - \int_1^2 \frac{5}{\sqrt{2}}dt = \frac{5}{\sqrt{2}} - \frac{5}{\sqrt{2}} = 0\text{ (constant signals have zero detail!).}$$
+  \item \textbf{Pseudo-Frequency:} $f = \frac{f_c}{a \cdot T_s} = \frac{0.8125}{0.05 \times 10^{-3}} = 16.25\text{ kHz}$.
+\end{itemize}
+\end{tcolorbox}
 
 \newpage
 % ===============================================================================

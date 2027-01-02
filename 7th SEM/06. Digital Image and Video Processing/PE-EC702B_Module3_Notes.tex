@@ -179,10 +179,16 @@
 \newpage
 
 % ===============================================================================
-\section{Color Models}
+\section{Color Physics \& Color Models}
 % ===============================================================================
 
-Color models provide a standardized way to specify colors. They are typically categorized as hardware-oriented (RGB, YUV) or human-oriented (HSI).
+\begin{tcolorbox}[defbox, title={Color Physics \& Perception Primer}]
+\textbf{Achromatic vs. Chromatic Light:} \textit{Achromatic} light has only intensity (gray level). \textit{Chromatic} light spans wavelengths $\approx 400\text{--}700\text{ nm}$ and is characterized by \textbf{radiance} (total energy in Watts), \textbf{luminance} (perceived energy in lumens), and \textbf{brightness} (subjective descriptor).
+\par\vspace{2pt}\noindent
+\textbf{CIE Primaries \& Chromaticity:} CIE standardized primaries at Red ($700\text{ nm}$), Green ($546.1\text{ nm}$), and Blue ($435.8\text{ nm}$). Normalized trichromatic coefficients $x = X/(X+Y+Z)$, $y = Y/(X+Y+Z)$, $z = 1-x-y$ form the 2D CIE chromaticity diagram.
+\end{tcolorbox}
+
+Color models provide a standardized way to specify colors. They are categorized as hardware-oriented (RGB, CMY/CMYK, YUV) or human-oriented (HSI).
 
 \subsection{RGB Color Model}
 The RGB model is based on a 3D Cartesian coordinate system where the primary colors Red, Green, and Blue are at three corners. The values are typically normalized to $[0,1]$:
@@ -191,10 +197,20 @@ The RGB model is based on a 3D Cartesian coordinate system where the primary col
   \item Colors are additive: combining primaries yields secondary colors (Cyan, Magenta, Yellow).
 \end{itemize}
 
-\subsection{YUV Color Model}
+\subsection{CMY and CMYK Subtractive Color Models}
+Used in color printers and plotters where pigments \textit{subtract} (absorb) RGB components from white light:
+\begin{equation}
+  C = 1 - R, \qquad M = 1 - G, \qquad Y = 1 - B
+\end{equation}
+Because mixing $C+M+Y$ produces muddy brown rather than pure black, a fourth Black ($K$) ink channel is added in \textbf{CMYK}:
+\begin{equation}
+  K = \min(C, M, Y), \quad C' = C - K, \quad M' = M - K, \quad Y' = Y - K
+\end{equation}
+
+\subsection{YUV Color Model \& Color-to-Grayscale Conversion}
 Used widely in television transmission and video compression standards (like MPEG/H.26X). It decouples brightness (Luminance) from color (Chrominance):
 \begin{itemize}[leftmargin=*, itemsep=3.5pt]
-  \item \textbf{Y (Luminance):} Represents brightness information.
+  \item \textbf{Y (Luminance / Grayscale Conversion):} Represents perceived brightness (green contributes most due to human eye sensitivity). Converting an RGB image to grayscale uses $Y = 0.299R + 0.587G + 0.114B$.
   \item \textbf{U and V (Chrominance):} Represent color differences.
   \item Conversion from RGB to YUV:
     \begin{align}
@@ -280,8 +296,10 @@ where $n$ is the number of color space dimensions (e.g., $n=3$ for RGB/HSI).
       s_i = \begin{cases} r_i & \text{if } \|\mathbf{z} - \mathbf{a}\| \le D_0 \\ 0.5 & \text{if } \|\mathbf{z} - \mathbf{a}\| > D_0 \end{cases}
     \end{equation}
   \item \textbf{Tone and Color Corrections:} Adjusting brightness, contrast, and gamma on color channels. Applying gamma correction on Intensity ($I$) in HSI space preserves the original hue and saturation, avoiding unwanted color shifts that occur when applying it directly on individual RGB channels.
+  \item \textbf{Pseudo-Color Image Processing:} Assigns colors to monochrome gray values for human visualization (e.g., medical/thermal imaging) via \textbf{Intensity Slicing} (splitting gray levels into planes mapped to colors) or \textbf{Gray-Level-to-Color Transformations} (three independent transfer functions $f_R, f_G, f_B$).
 \end{itemize}
 
+\newpage
 % ===============================================================================
 \section{Color Image Smoothing and Sharpening}
 % ===============================================================================
@@ -299,7 +317,7 @@ For a neighborhood $S_{xy}$, the average vector is:
 \end{equation}
 Since vector addition is performed component-wise, smoothing each RGB channel independently yields the exact same result as full-color vector smoothing.
 
-\subsection{Color Image Sharpening}
+\subsection{Color Image Sharpening and Color Edge Detection}
 Sharpening utilizes the Laplacian operator. In RGB vector space:
 \begin{equation}
   \nabla^2 \mathbf{c}(x,y) = \begin{bmatrix}
@@ -309,6 +327,8 @@ Sharpening utilizes the Laplacian operator. In RGB vector space:
   \end{bmatrix}
 \end{equation}
 Like smoothing, color sharpening can be executed by applying the Laplacian operator independently to the Red, Green, and Blue channels.
+\par\vspace{3pt}\noindent
+\textbf{Color Edge Detection (Di Zenzo Vector Gradient):} Unlike smoothing/sharpening, computing edges per channel and summing can miss opposing edges. Di Zenzo's method computes the vector gradient directly from $g_{xx} = \left|\frac{\partial \mathbf{c}}{\partial x}\right|^2$, $g_{yy} = \left|\frac{\partial \mathbf{c}}{\partial y}\right|^2$, and $g_{xy} = \frac{\partial \mathbf{c}}{\partial x} \cdot \frac{\partial \mathbf{c}}{\partial y}$ to find the maximum rate-of-change direction $\theta(x,y) = \frac{1}{2}\tan^{-1}\!\left(\frac{2g_{xy}}{g_{xx}-g_{yy}}\right)$.
 
 % ===============================================================================
 \section{Color Segmentation}

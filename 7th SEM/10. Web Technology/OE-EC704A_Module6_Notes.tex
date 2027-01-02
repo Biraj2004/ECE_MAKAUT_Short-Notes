@@ -192,7 +192,7 @@
 \section{String Basics and Immutability}
 % ===============================================================================
 
-In Java, strings are represented by the \texttt{String} class inside the \texttt{java.lang} package. 
+Having covered program flow and exception safety (Modules 2--5), text processing in Java relies on understanding why \texttt{String} objects are immutable and when to switch to mutable \texttt{StringBuffer}/\texttt{StringBuilder}. In Java, strings are represented by the \texttt{String} class inside the \texttt{java.lang} package. 
 
 \begin{tcolorbox}[defbox, title={\textbf{String Immutability Concept}}]
 Java String objects are \textbf{immutable}, meaning their values cannot be changed once they are created in memory. Any modification operation (like concatenation or case conversion) does not alter the original string; instead, it returns a reference to a completely new String object.
@@ -207,30 +207,30 @@ To save memory and increase performance, JVM maintains a special memory area ins
 
 \begin{tcolorbox}[tikzbox, title={String Memory References: General Heap vs. String Constant Pool (SCP)}]
 \centering
-\begin{tikzpicture}[scale=0.9]
-  % Stack variables
-  \node (s1) at (-4, 2) {\small\texttt{String s1 = "Java";}};
-  \node (s2) at (-4, 1) {\small\texttt{String s2 = "Java";}};
-  \node (s3) at (-4, 0) {\small\texttt{String s3 = new String("Java");}};
+\begin{tikzpicture}[scale=0.88]
+  % Stack variables (left-aligned anchors keep arrows clear of code text)
+  \node[anchor=east, font=\footnotesize] (s1) at (-1.4, 2.0) {\texttt{String s1 = "Java";}};
+  \node[anchor=east, font=\footnotesize] (s2) at (-1.4, 1.0) {\texttt{String s2 = "Java";}};
+  \node[anchor=east, font=\footnotesize] (s3) at (-1.4, 0.0) {\texttt{String s3 = new String("Java");}};
 
   % General Heap Boundary
-  \draw[draw=mydark, fill=mygray, line width=1pt, rounded corners=6pt] (-1,-1.2) rectangle (6,3.2);
-  \node[anchor=north east, font=\tiny\bfseries] at (6,3.1) {General Heap Space};
+  \draw[draw=mydark, fill=mygray, line width=1pt, rounded corners=6pt] (-0.7,-1.2) rectangle (6.2,3.2);
+  \node[anchor=north east, font=\tiny\bfseries] at (6.1,3.1) {General Heap Space};
 
   % SCP Boundary inside Heap
-  \draw[draw=myteal, fill=hdrteal, line width=1pt, rounded corners=5pt] (2.2,-0.8) rectangle (5.5,2.6);
-  \node[anchor=north, font=\tiny\bfseries, color=myteal] at (3.85,2.5) {String Constant Pool (SCP)};
+  \draw[draw=myteal, fill=hdrteal, line width=1pt, rounded corners=5pt] (2.6,-0.8) rectangle (5.8,2.6);
+  \node[anchor=north, font=\tiny\bfseries, color=myteal] at (4.2,2.5) {String Constant Pool (SCP)};
 
   % String value inside SCP
-  \node[draw=mygreen, fill=hdrgreen, rounded corners=2pt, font=\small\ttfamily] (java_literal) at (3.85, 0.9) {"Java"};
+  \node[draw=mygreen, fill=hdrgreen, rounded corners=2pt, font=\small\ttfamily] (java_literal) at (4.2, 1.1) {"Java"};
 
   % Heap object
-  \node[draw=myred, fill=hdrred, rounded corners=2pt, font=\small\ttfamily] (heap_obj) at (0.8, 0) {String Object};
+  \node[draw=myred, fill=hdrred, rounded corners=2pt, font=\scriptsize\ttfamily] (heap_obj) at (0.95, 0.0) {String Object};
 
   % Connections
-  \draw[arrow] (-1.9, 2) -- (java_literal.west);
-  \draw[arrow] (-1.9, 1) -- (java_literal.west);
-  \draw[arrow] (-1.3, 0) -- (heap_obj.west);
+  \draw[arrow] (s1.east) -- (java_literal.west);
+  \draw[arrow] (s2.east) -- (java_literal.west);
+  \draw[arrow] (s3.east) -- (heap_obj.west);
   \draw[arrow] (heap_obj.east) -- (java_literal.west);
 \end{tikzpicture}
 \end{tcolorbox}
@@ -310,6 +310,10 @@ Java provides two major methods to perform conversions to strings:
   \item \textbf{\texttt{reverse()}:} Reverses the sequence of characters in-place.
   \item \textbf{Capacity vs. Length:} \texttt{length()} returns the actual number of characters stored, while \texttt{capacity()} returns the total allocated buffer space.
 \end{itemize}
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: \texttt{String} vs. \texttt{StringBuffer} Memory Behavior}}]
+\textbf{Trace:} \texttt{String s = "ECE"; s.concat("7"); print(s);} outputs \texttt{ECE} (immutability leaves \texttt{s} unchanged). By contrast, \texttt{StringBuffer sb = new StringBuffer("ECE"); sb.append("7"); print(sb);} outputs \texttt{ECE7} in-place without allocating a new object.
+\end{tcolorbox}
 
 \newpage
 % ===============================================================================

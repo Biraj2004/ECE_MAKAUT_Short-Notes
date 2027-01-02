@@ -186,6 +186,8 @@
 \section{Multi-resolution Analysis (MRA) Framework}
 % ===============================================================================
 
+While CWT (Module 2) is redundant over continuous $(a,b)$, practical digital processing requires discrete dyadic scales ($a=2^j, b=k2^j$) arranged into orthogonal nested subspaces.
+
 \begin{tcolorbox}[defbox, title={\textbf{Definition of Multi-resolution Analysis}}]
 \textbf{Multi-resolution Analysis (MRA)} is a mathematical framework developed by Mallat and Meyer to construct orthonormal wavelet bases. It represents a continuous-time signal $x(t) \in L^2(\mathbb{R})$ as a limit of successive approximations, each representing a different resolution level.
 \end{tcolorbox}
@@ -282,22 +284,22 @@ $$h_1[0] = \frac{1}{\sqrt{2}}, \quad h_1[1] = -\frac{1}{\sqrt{2}} \quad (\text{a
 \begin{tikzpicture}[scale=0.95]
   % Scaling Function Plot
   \draw[arrow] (-0.5,0) -- (2.5,0) node[right, font=\tiny] {$t$};
-  \draw[arrow] (0,-0.5) -- (0,1.8) node[above, font=\tiny] {$\phi(t)$};
+  \draw[arrow] (0,-0.5) -- (0,1.65) node[left, font=\tiny] {$\phi(t)$};
   \draw[line, color=mygreen, line width=1.5pt] (-0.5,0) -- (0,0) -- (0,1.2) -- (1.8,1.2) -- (1.8,0) -- (2.3,0);
   \node[left, font=\tiny] at (0,1.2) {$1.0$};
   \node[below, font=\tiny] at (1.8,0) {$1.0$};
-  \node[font=\small\bfseries, color=mygreen] at (1,1.5) {Haar Scaling Function $\phi(t)$};
+  \node[font=\small\bfseries, color=mygreen] at (1,1.9) {Haar Scaling Function $\phi(t)$};
 
   % Wavelet Function Plot
   \draw[arrow] (4.5,0) -- (7.5,0) node[right, font=\tiny] {$t$};
-  \draw[arrow] (5.0,-1.5) -- (5.0,1.8) node[above, font=\tiny] {$\psi(t)$};
+  \draw[arrow] (5.0,-1.5) -- (5.0,1.65) node[left, font=\tiny] {$\psi(t)$};
   \draw[line, color=myred, line width=1.5pt] 
     (4.5,0) -- (5.0,0) -- (5.0,1.2) -- (6.0,1.2) -- (6.0,-1.2) -- (7.0,-1.2) -- (7.0,0) -- (7.3,0);
   \node[left, font=\tiny] at (5.0,1.2) {$1.0$};
   \node[left, font=\tiny] at (5.0,-1.2) {$-1.0$};
   \node[below, font=\tiny] at (6.0,0) {$0.5$};
   \node[below, font=\tiny] at (7.0,0) {$1.0$};
-  \node[font=\small\bfseries, color=myred] at (6,1.5) {Haar Wavelet $\psi(t)$};
+  \node[font=\small\bfseries, color=myred] at (6,1.9) {Haar Wavelet $\psi(t)$};
 \end{tikzpicture}
 \end{tcolorbox}
 
@@ -331,6 +333,17 @@ Due to their simple step-like structure and ease of computational implementation
   \item \textbf{High-Frequency Feature Extraction:} By decomposing the high-frequency bands recursively, Haar packets capture structural texture details in images that standard DWT skips.
   \item \textbf{Real-Time Low-Power Hardware Implementations:} Since the Haar filter coefficients ($1/\sqrt{2}$) involve simple additions and subtractions, Haar packet transforms are ideal for low-cost hardware implementation on microcontrollers and FPGAs.
 \end{itemize}
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: 1-Level Haar DWT Decomposition}}]
+\textbf{Problem:} Decompose the 4-point discrete signal $\mathbf{x} = [6, 2, 10, 14]$ using a 1-level orthonormal Haar DWT with scaling coefficients $h_0 = [\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}]$ and wavelet coefficients $h_1 = [\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}]$.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Approximation ($a_k = \frac{x[2k]+x[2k+1]}{\sqrt{2}}$):} $a_0 = \frac{6+2}{\sqrt{2}} = 4\sqrt{2}$; \quad $a_1 = \frac{10+14}{\sqrt{2}} = 12\sqrt{2}$.
+  \item \textbf{Detail ($d_k = \frac{x[2k]-x[2k+1]}{\sqrt{2}}$):} $d_0 = \frac{6-2}{\sqrt{2}} = 2\sqrt{2}$; \quad $d_1 = \frac{10-14}{\sqrt{2}} = -2\sqrt{2}$.
+  \item \textbf{Energy Conservation (Parseval):} $\|\mathbf{x}\|^2 = 36+4+100+196 = 336$; \quad $\|\mathbf{a}\|^2 + \|\mathbf{d}\|^2 = 32+288+8+8 = 336$.
+\end{itemize}
+\end{tcolorbox}
 
 \newpage
 % ===============================================================================

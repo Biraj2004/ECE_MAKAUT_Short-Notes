@@ -191,7 +191,7 @@
 \section{Multiple-Input Multiple-Output (MIMO) Systems}
 % ===============================================================================
 
-MIMO systems employ multiple antennas at both the transmitter and receiver to improve link reliability and throughput without requiring extra bandwidth or transmit power.
+Extending the single-stream transmit/receive diversity concepts of Module 5, MIMO scales to multiple antennas at both ends to unlock spatial multiplexing capacity, alongside real-world cellular system standards (GSM/GPRS/EDGE/IS-95/WCDMA). MIMO systems employ multiple antennas at both the transmitter and receiver to improve link reliability and throughput without requiring extra bandwidth or transmit power.
 
 \begin{tcolorbox}[defbox]
 \textbf{MIMO System:} A wireless technology utilizing $N_T$ transmit antennas and $N_R$ receive antennas to establish a multi-antenna channel. The received signal vector $\mathbf{y}$ is modeled as:
@@ -296,43 +296,45 @@ GSM is the definitive 2G digital cellular standard, operating primarily in the 9
 
 \begin{tcolorbox}[tikzbox, title={GSM System Architecture Block Diagram}]
 \centering
-\begin{tikzpicture}[node distance=0.4cm and 0.55cm,
-  sblock/.style={rectangle, draw=myteal, fill=hdrteal, text width=1.5cm,
-    align=center, minimum height=0.85cm, font=\scriptsize,
+\begin{tikzpicture}[scale=0.86, transform shape, node distance=0.45cm and 0.7cm,
+  sblock/.style={rectangle, draw=myteal, fill=hdrteal, text width=1.45cm,
+    align=center, minimum height=0.8cm, font=\scriptsize,
     rounded corners=3pt, line width=0.7pt}]
 
-  % Subsystems demarcation
-  \draw[dashed, color=mgframe] (-2.2, 2.5) -- (-2.2, -2.5) node[below, font=\tiny] {MS};
-  \draw[dashed, color=mgframe] (1.6, 2.5) -- (1.6, -2.5) node[below, font=\tiny] {BSS};
-  \draw[dashed, color=mgframe] (5.6, 2.5) -- (5.6, -2.5) node[below, font=\tiny] {NSS};
-
-  % MS Nodes
-  \node[sblock, draw=myred, fill=hdrred] (ms) at (-3, 0) {\textbf{MS}\\(Handset +\\SIM)};
+  % MS Node
+  \node[sblock, draw=myred, fill=hdrred] (ms) at (-3.6, 0) {\textbf{MS}\\(Handset +\\SIM)};
 
   % BSS Nodes
-  \node[sblock] (bts) at (-0.5, 0) {\textbf{BTS}};
-  \node[sblock, right=0.6cm of bts] (bsc) {\textbf{BSC}};
+  \node[sblock, right=0.85cm of ms] (bts) {\textbf{BTS}};
+  \node[sblock, right=0.85cm of bts] (bsc) {\textbf{BSC}};
 
   % NSS Nodes
-  \node[sblock, right=0.8cm of bsc] (msc) {\textbf{MSC}};
-  \node[sblock, above=0.4cm of msc] (hlr) {\textbf{HLR}};
-  \node[sblock, right=0.5cm of hlr] (vlr) {\textbf{VLR}};
-  \node[sblock, below=0.4cm of msc] (auc) {\textbf{AuC}};
-  \node[sblock, right=0.5cm of auc] (eir) {\textbf{EIR}};
+  \node[sblock, right=0.85cm of bsc] (msc) {\textbf{MSC}};
+  \node[sblock, above=0.55cm of msc, xshift=-0.8cm] (hlr) {\textbf{HLR}};
+  \node[sblock, above=0.55cm of msc, xshift=0.95cm] (vlr) {\textbf{VLR}};
+  \node[sblock, below=0.55cm of msc, xshift=-0.8cm] (auc) {\textbf{AuC}};
+  \node[sblock, below=0.55cm of msc, xshift=0.95cm] (eir) {\textbf{EIR}};
 
   % External Network
-  \node[sblock, right=0.8cm of msc, draw=myamber, fill=hdramber] (pstn) {\textbf{PSTN /}\\ \textbf{PDN}};
+  \node[sblock, right=1.2cm of msc, draw=myamber, fill=hdramber] (pstn) {\textbf{PSTN /}\\ \textbf{PDN}};
 
   % Connections
-  \draw[arrow, redarrow] (ms) -- (bts) node[midway, above] {Um};
-  \draw[arrow] (bts) -- (bsc) node[midway, above] {Abis};
-  \draw[arrow] (bsc) -- (msc) node[midway, above] {A};
+  \draw[arrow, redarrow] (ms) -- (bts) node[midway, above, font=\tiny] {Um};
+  \draw[arrow] (bts) -- (bsc) node[midway, above, font=\tiny] {Abis};
+  \draw[arrow] (bsc) -- (msc) node[midway, above, font=\tiny] {A};
   \draw[arrow] (msc) -- (pstn);
   
-  \draw[line] (msc) |- (hlr);
-  \draw[line] (msc) |- (auc);
+  \draw[line] (msc) -- (hlr);
+  \draw[line] (msc) -- (vlr);
+  \draw[line] (msc) -- (auc);
+  \draw[line] (msc) -- (eir);
   \draw[line] (hlr) -- (vlr);
   \draw[line] (auc) -- (eir);
+
+  % Subsystem labels below main path
+  \node[below=0.25cm of ms, font=\tiny\bfseries, color=myred] {MS};
+  \node[below=0.25cm of $(bts)!0.5!(bsc)$, font=\tiny\bfseries, color=myteal] {BSS (Base Station Subsystem)};
+  \node[below=0.25cm of pstn, font=\tiny\bfseries, color=myamber] {Core / External};
 \end{tikzpicture}
 \end{tcolorbox}
 
@@ -370,6 +372,18 @@ IS-95 is the first CDMA-based 2G standard, operating in 1.25 MHz channels.
   \item \textbf{WCDMA (Wideband CDMA / UMTS):} The dominant 3G standard. Operates in 5 MHz channels (chip rate of 3.84 Mcps). Supports asynchronous base stations and coherent detection on the uplink using pilot symbols.
   \item \textbf{CDMA2000:} A 3G standard evolution of IS-95. Uses a chip rate of 1.2288 Mcps (1xRTT) and is backward compatible with IS-95 hardware.
 \end{itemize}
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: MIMO Spatial Multiplexing Capacity Gain}}]
+\textbf{Problem:} Compare the Shannon capacity of a SISO ($1\times1$) link vs. an ideal parallel $4\times4$ MIMO spatial-multiplexing link with equal power per antenna, bandwidth $B = 10\text{ MHz}$, and per-stream $\text{SNR} = 15$ ($\approx 11.76\text{ dB}$).
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{SISO ($1\times1$):} $C_{\text{SISO}} = B\log_2(1 + \text{SNR}) = 10\log_2(1 + 15) = 10 \times 4 = 40\text{ Mbps}$.
+  \item \textbf{Ideal $4\times4$ MIMO:} With $N_{\min} = \min(4,4) = 4$ orthogonal spatial streams:
+    $$C_{\text{MIMO}} = 4 \times B\log_2(1 + 15) = 4 \times 40 = 160\text{ Mbps}$$
+    ($4\times$ capacity without extra bandwidth!)
+\end{itemize}
+\end{tcolorbox}
 
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE

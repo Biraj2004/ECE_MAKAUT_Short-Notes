@@ -185,7 +185,7 @@
 \section{Limitations of Wavelets in Two Dimensions}
 % ===============================================================================
 
-Standard 2D wavelets are created by tensor products of 1D wavelets (separable DWT). Their spatial support is square (isotropic). While excellent at representing point singularities, they struggle to capture \textbf{line or curve singularities} (such as edges in an image). 
+While Module 6 showed how 1D/2D wavelets excel at compression and denoising, isotropic square wavelets struggle along smooth 2D curves—motivating directional multi-scale transforms beyond wavelets. Standard 2D wavelets are created by tensor products of 1D wavelets (separable DWT). Their spatial support is square (isotropic). While excellent at representing point singularities, they struggle to capture \textbf{line or curve singularities} (such as edges in an image). 
 
 To represent a smooth curve, 2D wavelets require a large number of coefficients at fine scales, failing to achieve optimal \textbf{sparsity}. This limitation is known as the \textit{curse of dimensionality} for directional features.
 
@@ -211,9 +211,8 @@ While Ridgelets handle straight line singularities, real-world images contain cu
 A key mathematical property of curvelets is \textbf{Parabolic Scaling}, which governs the relationship between the width and length of their spatial support at scale $j$:
 \begin{tcolorbox}[formulabox, title={\textbf{Parabolic Scaling Law}}]
 $$\text{width} \approx \text{length}^2 \quad \implies \quad \text{width} \propto 2^{-j}, \quad \text{length} \propto 2^{-j/2}$$
-\tcbset{after={\color{black}}}
 \end{tcolorbox}
-At fine scales, curvelets become highly needle-like (highly anisotropic), allowing them to align perfectly with curved edge structures.
+\par\vspace{4pt}\noindent At fine scales, curvelets become highly needle-like (highly anisotropic), allowing them to align perfectly with curved edge structures.
 
 \subsection{Digital Curvelet Transform Implementation}
 Two fast algorithms exist for the discrete curvelet transform:
@@ -277,6 +276,16 @@ Two fast algorithms exist for the discrete curvelet transform:
           \item \textbf{Directional Image Denoising:} Removing noise while preserving sharp curved edges.
         \end{itemize}
 \end{itemize}
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: Curvelet Parabolic Scaling vs. 2D Wavelets}}]
+\textbf{Problem:} At scale $j = 4$ (dyadic scale $2^{-j} = 1/16$), compare the directional element aspect ratio of a Curvelet needle ($\text{width} \approx 2^{-j}, \text{length} \approx 2^{-j/2}$) against a standard isotropic 2D wavelet square ($\text{width} = \text{length} = 2^{-j}$).
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{2D Wavelet:} Width $= 2^{-4} = 1/16$, Length $= 1/16$ (aspect ratio $1:1$, needs many elements to tile a curve).
+  \item \textbf{Curvelet:} Width $= 2^{-4} = 1/16$, Length $= 2^{-2} = 1/4$ (aspect ratio $1:4$, obeying $\text{width} \approx \text{length}^2$), achieving optimal $O(N^{-2})$ curved-edge approximation!
+\end{itemize}
+\end{tcolorbox}
 
 \newpage
 % ===============================================================================

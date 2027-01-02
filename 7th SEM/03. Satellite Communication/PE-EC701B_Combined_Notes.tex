@@ -63,14 +63,14 @@
 \renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
 \renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
-\setlength{\cftbeforesecskip}{7pt}
+\setlength{\cftbeforesecskip}{5pt}
 \renewcommand{\cftsubsecfont}{\small\color{mydark}}
 \renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
-\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{2pt}
 \setlength{\cftsubsecindent}{1.4em}
 \renewcommand{\cftpartfont}{\normalsize\bfseries\color{myteal}}
 \renewcommand{\cftpartpagefont}{\normalsize\bfseries\color{myteal}}
-\setlength{\cftbeforepartskip}{14pt}
+\setlength{\cftbeforepartskip}{10pt}
 \renewcommand{\arraystretch}{1.45}
 \setlength{\tabcolsep}{6pt}
 \arrayrulecolor{mydark}
@@ -266,6 +266,25 @@ The block diagram below details the basic architecture of a satellite communicat
 \end{tikzpicture}
 \end{tcolorbox}
 
+\subsection{Orbital Regimes (LEO, MEO, GEO) and Global Coverage}
+Satellites are placed in specific orbital altitude bands depending on coverage area, latency, and power constraints:
+
+\par\vspace{6pt}\noindent
+{\renewcommand{\arraystretch}{1.45}%
+\begin{tabularx}{\linewidth}{|B{1.6cm}|B{3.1cm}|B{2.5cm}|Y|}\hline
+\textbf{Orbit} & \textbf{Altitude} & \textbf{One-Way Delay} & \textbf{Key Features \& Applications} \\
+\hline
+\textbf{LEO} & $500\text{--}2,000\text{ km}$ & $\sim 2\text{--}10\text{ ms}$ & Very low latency and path loss; moves fast across sky (needs 40--100+ satellite constellations, e.g., Starlink, Iridium). \\
+\hline
+\textbf{MEO} & $5,000\text{--}20,200\text{ km}$ & $\sim 30\text{--}70\text{ ms}$ & Moderate coverage and Doppler; used by navigation constellations (GPS at $20,200\text{ km}$, NavIC). \\
+\hline
+\textbf{GEO} & $35,786\text{ km}$ & $\sim 120\text{ ms}$ ($\sim 240\text{ ms}$ RTT) & Appears stationary from Earth ($T = 23\text{h }56\text{m}$); fixed dish antennas; DTH TV, VSAT, weather. \\
+\hline
+\end{tabularx}}
+
+\par\vspace{8pt}\noindent
+\textbf{Three-GEO Global Coverage:} Because a single GEO satellite illuminates a cone covering $\sim 42.4\%$ of Earth's surface (Earth-edge elevation $\approx 0^\circ$, practical $\ge 5^\circ$), \textbf{three GEO satellites spaced $120^\circ$ apart in longitude} over the equator provide continuous global coverage (except extreme polar latitudes $> \pm 81^\circ$).
+
 % ===============================================================================
 \section{Brief History of Satellite Systems}
 % ===============================================================================
@@ -356,6 +375,18 @@ This design choice is guided by three main engineering reasons:
   \item \textbf{Feedback Prevention:} The frequency translation prevents electromagnetic feedback loop oscillations inside the satellite transponder.
 \end{enumerate}
 
+\begin{tcolorbox}[examplebox, title={GEO Propagation Delay and Transponder LO Shift}]
+\textbf{Problem:} A C-band GEO satellite at altitude $h = 35,786\text{ km}$ directly overhead (zenith) receives an uplink carrier at $f_u = 6.175\text{ GHz}$ and transmits on downlink $f_d = 3.950\text{ GHz}$. Calculate (a) the minimum round-trip propagation delay (Earth $\to$ Satellite $\to$ Earth) and (b) the transponder local oscillator frequency $f_{LO}$.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) Round-Trip Delay:} Total distance $= 2h = 2 \times 35,786\text{ km} = 71,572\text{ km} = 7.1572 \times 10^7\text{ m}$.
+    $$T_d = \frac{2h}{c} = \frac{7.1572 \times 10^7}{3 \times 10^8} \approx 0.2386\text{ s} = 238.6\text{ ms}$$
+    \textit{(For slant paths at lower elevation angles, typical round-trip delay is $\approx 250\text{--}280\text{ ms}$.)}
+  \item \textbf{(b) Local Oscillator Shift:} $f_{LO} = f_u - f_d = 6.175 - 3.950 = 2.225\text{ GHz}$.
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
 % ===============================================================================
@@ -444,7 +475,7 @@ Uplink vs Downlink & $f_{\text{uplink}} > f_{\text{downlink}}$ \quad (e.g., $6/4
 \section{Kepler's Laws of Planetary Motion}
 % ===============================================================================
 
-Orbital mechanics is governed by Newton's laws of motion and gravitation, which validate Kepler's three empirical laws of planetary motion. Originally formulated for planets orbiting the Sun, they apply identically to artificial satellites orbiting the Earth.
+After understanding orbital regimes (LEO/MEO/GEO) in Module 1, we now analyze the exact mathematical laws governing how satellites stay in orbit and how orbital altitude determines velocity and period. Orbital mechanics is governed by Newton's laws of motion and gravitation, which validate Kepler's three empirical laws of planetary motion. Originally formulated for planets orbiting the Sun, they apply identically to artificial satellites orbiting the Earth.
 
 \begin{tcolorbox}[defbox]
 \textbf{Kepler's Laws:} Three laws describing the motion of orbiting bodies:
@@ -654,6 +685,21 @@ Subtracting Earth's equatorial radius ($R_E \approx 6,378$ km):
   h_{GEO} = a - R_E \approx 35,786 \text{ km}
 \end{equation}
 This derivation establishes the standard altitude of geostationary satellites.
+
+\begin{tcolorbox}[examplebox, title={Elliptical Orbit Parameters: Eccentricity, Period \& Velocities}]
+\textbf{Problem:} A satellite travels in an elliptical orbit with apogee altitude $h_a = 4,000\text{ km}$ and perigee altitude $h_p = 500\text{ km}$. Taking Earth's radius $R_E = 6,378\text{ km}$ and $\mu = 3.986 \times 10^5\text{ km}^3/\text{s}^2$, find: (a) semimajor axis $a$ and eccentricity $e$, (b) orbital period $T$, and (c) maximum and minimum orbital speeds.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) Radii, $a$, and $e$:} $r_a = 6378 + 4000 = 10,378\text{ km}$; \quad $r_p = 6378 + 500 = 6,878\text{ km}$.
+    $$a = \frac{r_a + r_p}{2} = \frac{10378 + 6878}{2} = 8,628\text{ km}, \qquad e = \frac{r_a - r_p}{r_a + r_p} = \frac{3500}{17256} \approx 0.2028$$
+  \item \textbf{(b) Orbital Period ($T$):}
+    $$T = 2\pi\sqrt{\frac{a^3}{\mu}} = 2\pi\sqrt{\frac{(8628)^3}{3.986 \times 10^5}} \approx 7,976.7\text{ s} \approx 132.9\text{ min}$$
+  \item \textbf{(c) Velocities (Vis-Viva):}
+    $$v_{\max} = \sqrt{\frac{\mu}{a}\left(\frac{1+e}{1-e}\right)} = \sqrt{\frac{3.986\times 10^5}{8628}\cdot\frac{1.2028}{0.7972}} \approx 8.35\text{ km/s (at perigee)}$$
+    $$v_{\min} = \sqrt{\frac{\mu}{a}\left(\frac{1-e}{1+e}\right)} = \sqrt{\frac{3.986\times 10^5}{8628}\cdot\frac{0.7972}{1.2028}} \approx 5.53\text{ km/s (at apogee)}$$
+\end{itemize}
+\end{tcolorbox}
 
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
@@ -869,6 +915,17 @@ The power subsystem must generate, store, regulate, and distribute electrical po
   \item \textbf{Power Conditioning Unit (PCU):} Regulates the bus voltage (typically 28V, 50V, or 100V DC) and controls battery charging/discharge rates.
 \end{itemize}
 
+\begin{tcolorbox}[examplebox, unbreakable, title={Eclipse Battery Sizing for a GEO Satellite}]
+\textbf{Problem:} A GEO satellite requires a continuous payload + bus load of $P_{\text{load}} = 2,400\text{ W}$ during its maximum solar eclipse duration of $t_{\text{eclipse}} = 72\text{ min} = 1.2\text{ hours}$. If the regulated bus voltage is $V_{\text{bus}} = 50\text{ V}$ and the maximum allowed Depth of Discharge is $\text{DoD} = 60\%$, calculate the required battery Ampere-hour (Ah) capacity.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Energy required during eclipse $= P_{\text{load}} \times t_{\text{eclipse}} = 2,400 \times 1.2 = 2,880\text{ Wh}$.
+  \item Required Battery Capacity:
+    $$C_{\text{req}} = \frac{P_{\text{load}} \times t_{\text{eclipse}}}{\text{DoD} \times V_{\text{bus}}} = \frac{2,880}{0.60 \times 50} = \frac{2,880}{30} = 96\text{ Ah}$$
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
 % ===============================================================================
@@ -1026,22 +1083,21 @@ During this alignment, the ground station antenna points directly at the satelli
 
 \begin{tcolorbox}[tikzbox, title={Sun Transit Outage Alignment}]
 \centering
-\begin{tikzpicture}[scale=0.95, every node/.style={font=\scriptsize}]
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\scriptsize}]
   % Sun (Right side)
-  \fill[color=myamber!35, draw=myamber, line width=1pt] (5,0) circle (0.6cm);
-  \node at (5,0) {\textbf{Sun}};
+  \fill[color=myamber!35, draw=myamber, line width=1pt] (5.5,0) circle (0.6cm);
+  \node at (5.5,0) {\textbf{Sun}};
   
   % Satellite (Center)
-  \fill[color=myteal!20, draw=myteal] (1.5,0) circle (0.25cm);
-  \node at (1.5,0.4) {Satellite};
+  \fill[color=myteal!20, draw=myteal] (1.2,0) circle (0.25cm);
+  \node at (1.2,0.5) {Satellite};
   
   % Earth Station (Left side)
-  \node[block, text width=1.8cm] (es) at (-2.5,0) {\textbf{Earth Station}\\[-1pt](Receiving Dish)};
+  \node[block, text width=2.0cm] (es) at (-3.2,0) {\textbf{Earth Station}\\[-1pt](Receiving Dish)};
   
-  % Alignment line
-  \draw[color=myred, thick, dashed] (es.east) -- (1.25,0);
-  \draw[arrow, color=myteal] (1.75,0) -- node[midway, above] {Downlink ($f_d$)} (es.east);
-  \draw[arrow, color=myamber, line width=1.2pt] (4.4,0) -- node[midway, below, color=myamber] {Solar Microwave Noise} (1.75,0);
+  % Alignment line & signal arrows
+  \draw[arrow, color=myteal] (0.95,0) -- node[midway, above, yshift=2pt] {Downlink ($f_d$)} (es.east);
+  \draw[arrow, color=myamber, line width=1.2pt] (4.9,0) -- node[midway, below, yshift=-3pt, color=myamber] {Solar Microwave Noise} (1.45,0);
 \end{tikzpicture}
 \end{tcolorbox}
 
@@ -1125,6 +1181,18 @@ Where:
   \item \textbf{High Frequency Vulnerability:} Since $\Delta f \propto f$, Doppler shift is severe at high frequencies (Ku and Ka bands) and in Low Earth Orbit (LEO) systems where orbital speed is extremely high ($v \approx 7.5$ km/s).
   \item \textbf{Receiver Tracking:} Receiver circuits must implement automatic frequency control (AFC) loops to track the frequency drift and maintain demodulator lock.
 \end{enumerate}
+
+\begin{tcolorbox}[examplebox, title={LEO Satellite Doppler Shift Calculation}]
+\textbf{Problem:} A LEO satellite moves at speed $v = 7.5\text{ km/s}$ and transmits a Ku-band downlink carrier at $f = 12\text{ GHz}$. Calculate the Doppler frequency shift $\Delta f$ and received frequency $f'$ when the satellite approaches an Earth station at an angle $\theta = 30^\circ$ to the line of sight.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Radial velocity: $v_r = v\cos\theta = 7.5 \times 10^3 \times \cos 30^\circ = 7500 \times 0.866 = 6,495.2\text{ m/s}$.
+  \item Doppler shift (positive since approaching):
+    $$\Delta f = +f\frac{v_r}{c} = \frac{12 \times 10^9 \times 6495.2}{3 \times 10^8} \approx +259.8\text{ kHz}$$
+  \item Received carrier frequency: $f' = 12\text{ GHz} + 259.8\text{ kHz} = 12.0002598\text{ GHz}$.
+\end{itemize}
+\end{tcolorbox}
 
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
@@ -1361,6 +1429,20 @@ Rain introduces a dual penalty on the link:
 \end{enumerate}
 
 This increase in $T_{ant}$ directly raises the system noise temperature $T_s$, thereby raising the noise floor ($N$). This combined effect severely degrades the overall received $[C/N]$ ratio.
+
+\begin{tcolorbox}[examplebox, title={System Noise Temperature, G/T, and Clear-Air Link Budget}]
+\textbf{Problem:} A $4\text{ GHz}$ downlink receiver has antenna gain $G_r = 42\text{ dBi}$, clear-sky antenna noise temperature $T_{\text{ant}} = 40\text{ K}$, feeder loss $L = 1\text{ dB}$ ($L_{\text{lin}} = 1.259$) at $T_0 = 290\text{ K}$, and LNA noise temperature $T_{\text{rx}} = 75\text{ K}$. Given satellite $\text{EIRP} = 48\text{ dBW}$, total path losses $L_{\text{losses}} = 197\text{ dB}$, and bandwidth $B = 36\text{ MHz}$, compute: (a) System noise temperature $T_s$ and Figure of Merit $G/T$, and (b) clear-air $[C/N]_{\text{dB}}$.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) System Noise Temp \& $G/T$:}
+    $$T_s = \frac{40}{1.259} + 290\left(1 - \frac{1}{1.259}\right) + 75 \approx 31.77 + 59.66 + 75 = 166.4\text{ K}$$
+    $T_{s,\text{dBK}} = 10\log_{10}(166.4) \approx 22.21\text{ dBK}$. Note feeder loss reduces effective gain to $G_r - L_{\text{dB}} = 41\text{ dBi}$ (or if referred to antenna port: $42 - 22.21 = 19.79\text{ dB/K}$; referred to receiver input: $41 - 22.21 = 18.79\text{ dB/K}$). Using $G/T = 18.79\text{ dB/K}$:
+  \item \textbf{(b) Carrier-to-Noise Ratio ($[C/N]_{\text{dB}}$):}
+    $B_{\text{dB-Hz}} = 10\log_{10}(36 \times 10^6) \approx 75.56\text{ dB-Hz}$.
+    $$[C/N]_{\text{dB}} = 48 - 197 + 18.79 + 228.6 - 75.56 = 22.83\text{ dB}$$
+\end{itemize}
+\end{tcolorbox}
 
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE
@@ -1599,6 +1681,17 @@ In decibels:
   G_{p\_dB} = 10 \log_{10}\left( \frac{R_c}{R_d} \right)
 \end{equation}
 A higher processing gain provides greater immunity to interference and jamming.
+
+\begin{tcolorbox}[examplebox, title={TDMA Frame Efficiency and CDMA Processing Gain}]
+\textbf{Problem:} (a) A TDMA frame of duration $T_f = 2\text{ ms}$ carries $N = 10$ traffic bursts. Each burst uses preamble $t_{\text{preamble}} = 8\,\mu\text{s}$ and guard time $t_g = 4\,\mu\text{s}$. Find the frame efficiency $\eta_f$. (b) A DS-CDMA link uses data rate $R_d = 64\text{ kbps}$ and chip rate $R_c = 4.096\text{ Mcps}$. Find the processing gain $G_p$ in dB.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) TDMA Frame Efficiency:} $T_{\text{overhead}} = N(t_{\text{preamble}} + t_g) = 10(8 + 4)\,\mu\text{s} = 120\,\mu\text{s} = 0.12\text{ ms}$.
+    $$\eta_f = 1 - \frac{0.12}{2.0} = 1 - 0.06 = 0.94 = 94\%$$
+  \item \textbf{(b) CDMA Processing Gain:} $G_p = \frac{R_c}{R_d} = \frac{4.096 \times 10^6}{64 \times 10^3} = 64 \implies G_{p,\text{dB}} = 10\log_{10}(64) \approx 18.06\text{ dB}$.
+\end{itemize}
+\end{tcolorbox}
 
 % ===============================================================================
 % MANDATORY QUICK REVISION PAGE

@@ -192,6 +192,8 @@
 \section{Design Principles for Wireless Sensor Networks}
 % ===============================================================================
 
+Having covered networking, routing, and security protocols (Modules 1--4), we conclude by synthesizing the cross-layer design principles, WSN-to-Internet gateway integration, and TinyOS/nesC software architecture that tie a real mote deployment together.
+
 WSN design is fundamentally different from traditional network design. The scarcity of energy, computation, and memory requires application-aware, cross-layer, and energy-first design principles.
 
 \begin{tcolorbox}[formulabox, title={\textbf{Core WSN Design Principles}}]
@@ -508,6 +510,23 @@ Long-running operations (radio TX, ADC conversion) are split into:
 \textbf{Use case} & WSN motes (8/16-bit MCU) & General-purpose (Raspberry Pi) & IoT/embedded (ARM Cortex-M) \\
 \hline
 \end{tabularx}}
+
+\begin{tcolorbox}[examplebox, unbreakable, title={\textbf{Worked Example: Minimal nesC Module \& Configuration Wiring}}]
+\textbf{Goal:} Toggle an LED periodically every $500\text{ ms}$ using TinyOS split-phase \texttt{Boot} and \texttt{Timer} interfaces.
+\par\vspace{3pt}\noindent
+\textbf{1. Module (\texttt{BlinkC.nc}):}
+\par\noindent\texttt{module BlinkC \{ uses interface Boot; uses interface Timer<TMilli> as T0; uses interface Leds; \}}\\
+\texttt{implementation \{}\\
+\texttt{\quad event void Boot.booted() \{ call T0.startPeriodic(500); \}}\\
+\texttt{\quad event void T0.fired() \{ call Leds.led0Toggle(); \}}\\
+\texttt{\}}
+\par\vspace{3pt}\noindent
+\textbf{2. Configuration (\texttt{BlinkAppC.nc} --- compile-time wiring):}
+\par\noindent\texttt{configuration BlinkAppC \{\} implementation \{}\\
+\texttt{\quad components MainC, BlinkC, LedsC, new TimerMilliC() as T;}\\
+\texttt{\quad BlinkC.Boot -> MainC.Boot; BlinkC.T0 -> T; BlinkC.Leds -> LedsC;}\\
+\texttt{\}}
+\end{tcolorbox}
 
 % ===============================================================================
 \newpage

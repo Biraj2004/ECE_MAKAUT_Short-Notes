@@ -63,14 +63,14 @@
 \renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
 \renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
-\setlength{\cftbeforesecskip}{7pt}
+\setlength{\cftbeforesecskip}{5pt}
 \renewcommand{\cftsubsecfont}{\small\color{mydark}}
 \renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
-\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{2pt}
 \setlength{\cftsubsecindent}{1.4em}
 \renewcommand{\cftpartfont}{\normalsize\bfseries\color{myteal}}
 \renewcommand{\cftpartpagefont}{\normalsize\bfseries\color{myteal}}
-\setlength{\cftbeforepartskip}{14pt}
+\setlength{\cftbeforepartskip}{10pt}
 \renewcommand{\arraystretch}{1.45}
 \setlength{\tabcolsep}{6pt}
 \arrayrulecolor{mydark}
@@ -213,8 +213,83 @@
 \clearpage
 
 % -- Module 1 -----------------------------------------------------------------
-\modulestart{1}{Elements of Visual Perception}
+\modulestart{1}{Digital Image Processing: Foundation \& Coordinates}
 
+\section{Digital Image Processing: Foundation \& Coordinates}
+% ===============================================================================
+
+Before studying human vision or hardware sensors, we must define what a digital image is and how a computer represents it mathematically.
+
+\begin{tcolorbox}[defbox, title={Digital Image, Pixel, and Pixel Depth}]
+\textbf{Digital Image:} A two-dimensional function $f(x,y)$ where spatial coordinates $(x,y)$ and intensity amplitude $f$ are both finite, discrete quantities.
+\par\vspace{2pt}\noindent
+\textbf{Pixel (Picture Element / Pel):} The smallest addressable unit of a digital image at discrete location $(x,y)$ carrying a quantized intensity value $f(x,y)$.
+\par\vspace{2pt}\noindent
+\textbf{Pixel Depth (Bit Depth $k$):} The number of bits used to represent each pixel (e.g., $k=8$ bits gives $L = 2^8 = 256$ gray levels; $k=24$ bits for RGB color).
+\end{tcolorbox}
+
+\subsection{Image Coordinate Convention and Levels of DIP}
+\begin{itemize}[leftmargin=*, itemsep=2.5pt]
+  \item \textbf{Coordinate Convention:} Origin $(0,0)$ is at the \textbf{top-left corner}; row index $x \in [0, M-1]$ increases \textbf{downward}; column index $y \in [0, N-1]$ increases \textbf{rightward}.
+  \item \textbf{Image vs. Scene:} A \textbf{scene} is a continuous 3D physical environment (retains depth), whereas a \textbf{digital image} is a discrete 2D sensor projection $f(x,y)$ where depth is lost.
+\end{itemize}
+
+\par\vspace{6pt}\noindent
+{\renewcommand{\arraystretch}{1.35}%
+\begin{tabularx}{\linewidth}{|B{2.5cm}|B{3.1cm}|Y|Y|}
+\hline
+\textbf{Level} & \textbf{Input $\to$ Output} & \textbf{Core Operations} & \textbf{Examples} \\
+\hline
+Low-Level & Image $\to$ Image & Primitive pixel ops (no intelligence) & Noise filtering, contrast enhancement, sharpening \\
+\hline
+Mid-Level & Image $\to$ Attributes & Extracting edges, regions, contours & Segmentation, object description, classification \\
+\hline
+High-Level & Attributes $\to$ Meaning & Cognitive scene interpretation & Autonomous driving, medical diagnosis \\
+\hline
+\end{tabularx}}
+
+\subsection{Ten Fundamental Steps in Digital Image Processing}
+\begin{tcolorbox}[tikzbox, title={Ten Fundamental Steps of Digital Image Processing (Gonzalez \& Woods)}]
+\centering
+\begin{tikzpicture}[node distance=0.35cm and 0.35cm,
+  sblock/.style={rectangle, draw=myteal, fill=hdrteal, text width=2.2cm,
+    align=center, minimum height=0.82cm, font=\tiny\bfseries,
+    rounded corners=3pt, line width=0.65pt},
+  kb/.style={rectangle, draw=myred, fill=hdrred, text width=4.8cm,
+    align=center, minimum height=0.7cm, font=\scriptsize\bfseries,
+    rounded corners=3pt, line width=0.8pt}]
+  % Top row (1 -> 5)
+  \node[sblock] (s1) {1. Image\\Acquisition};
+  \node[sblock, right=of s1] (s2) {2. Image\\Enhancement};
+  \node[sblock, right=of s2] (s3) {3. Image\\Restoration};
+  \node[sblock, right=of s3] (s4) {4. Color Image\\Processing};
+  \node[sblock, right=of s4] (s5) {5. Wavelets \&\\Multiresolution};
+  % Knowledge Base
+  \node[kb, below=0.55cm of s3] (kb) {Knowledge Base (Domain Rules \& Constraints)};
+  % Bottom row (10 <- 6)
+  \node[sblock, below=0.55cm of kb] (s8) {8. Segmentation};
+  \node[sblock, left=of s8] (s9) {9. Representation\\\& Description};
+  \node[sblock, left=of s9] (s10) {10. Object\\Recognition};
+  \node[sblock, right=of s8] (s7) {7. Morphological\\Processing};
+  \node[sblock, right=of s7] (s6) {6. Compression};
+  % Flow arrows
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+  \draw[arrow] (s4) -- (s5);
+  \draw[arrow] (s5.south) -- (s6.north);
+  \draw[arrow] (s6) -- (s7);
+  \draw[arrow] (s7) -- (s8);
+  \draw[arrow] (s8) -- (s9);
+  \draw[arrow] (s9) -- (s10);
+  % KB links
+  \draw[<->, dashed, color=myred, line width=0.6pt] (s3.south) -- (kb.north);
+  \draw[<->, dashed, color=myred, line width=0.6pt] (kb.south) -- (s8.north);
+\end{tikzpicture}
+\par\vspace{2pt}\scriptsize\textit{Exam Rule: Representation and description (Step 9) almost always follow the output of Segmentation (Step 8).}
+\end{tcolorbox}
+
+% ===============================================================================
 \section{Elements of Visual Perception}
 % ===============================================================================
 
@@ -224,20 +299,24 @@ Understanding human visual perception is crucial for digital image processing be
 \textbf{Brightness Adaptation:} The human eye can operate over an enormous dynamic range ($10^{10}$ units), but cannot view this entire range simultaneously. It accomplishes this by changing its overall sensitivity, a process known as \textit{brightness adaptation}.
 \end{tcolorbox}
 
-\subsection{Eye Structure and Receptors}
-The human eye contains two primary photoreceptors located on the retina:
+\subsection{Eye Structure, Optics, and Receptors}
+The human eye is nearly spherical ($\approx 20\text{ mm}$ diameter); the lens-to-retina distance is $\approx 17\text{ mm}$ (ranging $14\text{--}17\text{ mm}$ with accommodation). Two primary photoreceptors lie on the retina:
 \begin{itemize}[leftmargin=*, itemsep=2.5pt]
-  \item \textbf{Cones (Photopic Vision):} Approximately 6 to 7 million receptors located mainly in the central portion of the retina (fovea). Highly sensitive to color. Allows resolve of fine details.
+  \item \textbf{Cones (Photopic Vision):} Approximately 6 to 7 million receptors located mainly in the central portion of the retina (fovea). Highly sensitive to color and fine details (bright light).
   \item \textbf{Rods (Scotopic Vision):} Approximately 75 to 150 million receptors distributed over the retinal surface. Give a general, overall picture of the field of view. Sensitive to low illumination levels (night vision), but are color-blind.
+  \item \textbf{Blind Spot (Optic Disc):} A small region on the retina where the optic nerve exits the eye; it contains \textbf{no rods or cones}, creating a localized blind zone.
 \end{itemize}
 
-\subsection{Contrast Discrimination and Weber Ratio}
-The ability of the eye to discriminate between different intensity levels is characterized by the \textbf{Weber Ratio}.
+\subsection{Contrast Discrimination, Mach Bands, and Illumination Model}
 \begin{itemize}[leftmargin=*, itemsep=3pt]
-  \item A subject is exposed to a uniform background intensity $I$.
-  \item A short duration increment $\Delta I$ is added.
-  \item The ratio $\frac{\Delta I}{I}$ at which the subject can just detect the change is called the \textbf{Weber Fraction}.
-  \item A small Weber fraction indicates good intensity discrimination (high sensitivity), whereas a large fraction indicates poor discrimination (occurring at low illumination).
+  \item \textbf{Weber Ratio ($\Delta I_c / I$):} A subject views a uniform background $I$ with a short increment $\Delta I_c$. The threshold ratio $\Delta I_c / I$ is the \textbf{Weber Fraction}: small values mean high contrast sensitivity (bright light), large values mean poor discrimination (dim light).
+  \item \textbf{Mach Band Effect:} Perceived brightness is not a simple monotonic function of intensity; the eye undershoots and overshoots intensity steps at boundaries, creating phantom dark/bright bands.
+  \item \textbf{Simultaneous Contrast:} A region's perceived brightness depends strongly on the intensity of its surrounding background (a gray square appears darker on a white background than on a black background).
+  \item \textbf{Image Formation Model:} An observed image is the product of illumination $i(x,y)$ and surface reflectance $r(x,y)$:
+    \begin{equation}
+      f(x,y) = i(x,y)\,r(x,y), \qquad 0 < i(x,y) < \infty, \quad 0 < r(x,y) < 1
+    \end{equation}
+    ($r=0$ means total absorption; $r=1$ means total reflectance).
 \end{itemize}
 
 % ===============================================================================
@@ -286,11 +365,22 @@ where $k$ is the number of bits required to store each pixel. The total number o
   b = M \times N \times k
 \end{equation}
 
-\subsection{Resolution and Spatial Regressions}
+\subsection{Resolution Types, Isopreference Curves, and Zooming}
 \begin{itemize}[leftmargin=*, itemsep=3.5pt]
-  \item \textbf{Spatial Resolution:} The smallest discernible detail in an image, measured in dots/pixels per unit distance (e.g., dpi). Insufficient spatial sampling causes \textbf{aliasing} (moir\'{e} patterns).
-  \item \textbf{Intensity Resolution:} The smallest discernible change in gray level, measured in bits per pixel.
-  \item \textbf{False Contouring:} An effect caused by insufficient quantization levels (typically $k < 4$ bits), producing visible, artificial boundaries between smooth gray-level transitions.
+  \item \textbf{Four Types of Image Resolution:}
+    \begin{enumerate}[label=(\alph*), leftmargin=1.5em, itemsep=1pt]
+      \item \textbf{Spatial Resolution:} Smallest discernible spatial detail (measured in line pairs/mm or dpi). Insufficient sampling causes \textbf{aliasing} (moir\'{e} patterns).
+      \item \textbf{Intensity (Gray-Level) Resolution:} Smallest discernible change in intensity, determined by bit depth $k$ ($L=2^k$). Low $k$ ($k < 4$) causes \textbf{false contouring} (artificial banding).
+      \item \textbf{Temporal Resolution:} Frame capture rate in video sequences (frames per second, fps).
+      \item \textbf{Spectral Resolution:} Width and number of wavelength bands captured (e.g., RGB vs. multispectral satellite bands).
+    \end{enumerate}
+  \item \textbf{Isopreference Curves:} Plot combinations of spatial size ($N$) and bit depth ($k$) that yield equal subjective visual quality. For detail-rich images, curves become nearly vertical (requiring high $N$ rather than very high $k$); for smooth/low-detail images (e.g., a face), fewer pixels suffice while higher $k$ prevents false contouring.
+  \item \textbf{Zooming and Image Interpolation:} Resizing an image onto a finer grid requires estimating unknown pixel intensities:
+    \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+      \item \textbf{Nearest-Neighbor Interpolation:} Assigns the intensity of the closest input pixel. Fast, but creates blocky \textbf{checkerboard artifacts}.
+      \item \textbf{Bilinear Interpolation:} Uses weighted averages of the 4 nearest neighbors via $v(x,y) = ax + by + cxy + d$. Smooth, moderate cost.
+      \item \textbf{Bicubic Interpolation:} Fits a cubic polynomial over the 16 nearest neighbors ($4\times4$ grid); preserves sharp edges best.
+    \end{itemize}
 \end{itemize}
 
 % ===============================================================================
@@ -493,29 +583,28 @@ Weber Fraction & $\text{Weber Ratio} = \frac{\Delta I}{I}$ \quad ($\Delta I$ = j
 
 \begin{tcolorbox}[defbox, title={\textbf{One-Line Definitions}}]
 \begin{itemize}[leftmargin=*, itemsep=2.5pt, topsep=0pt]
-  \item \textbf{Photopic Vision:} Vision mediated by cone cells under bright light, providing high color and spatial resolution.
-  \item \textbf{Scotopic Vision:} Vision mediated by rod cells under low light, providing color-blind, coarse spatial vision.
-  \item \textbf{Sampling:} Discretizing continuous coordinates $(x,y)$ to define spatial resolution.
-  \item \textbf{Quantization:} Discretizing continuous amplitude (gray level) to define intensity resolution.
-  \item \textbf{False Contouring:} Artificial banding appearing in regions of smooth transitions due to low quantization.
+  \item \textbf{Digital Image \& Pixel:} A discrete 2D array $f(x,y)$ of quantized intensities, where each element at $(x,y)$ is a pixel (pel).
+  \item \textbf{Photopic vs. Scotopic Vision:} Photopic (cones, fovea, bright light, color) vs. Scotopic (rods, peripheral retina, dim light, color-blind).
+  \item \textbf{Blind Spot (Optic Disc):} Retinal exit point of the optic nerve devoid of rods and cones.
+  \item \textbf{Sampling vs. Quantization:} Sampling digitizes spatial coordinates $(x,y)$; quantization digitizes intensity amplitude $f$.
+  \item \textbf{False Contouring:} Artificial banding in smooth regions caused by too few quantization levels ($k < 4$).
   \item \textbf{m-Adjacency:} Mixed adjacency that prevents dual-path ambiguities by checking vertical/horizontal neighbors.
 \end{itemize}
 \end{tcolorbox}
 
 \begin{tcolorbox}[exambox, title={\textbf{Frequently Asked / Viva Questions}}]
-\begin{enumerate}[leftmargin=*, itemsep=3.5pt, label=\arabic*.]
-  \item \Q{State the difference between rods and cones.} Cones are located mainly in the fovea, are color-sensitive, and operate in bright light (photopic vision). Rods are distributed across the retina, are highly sensitive to low light (scotopic vision), and are color-blind.
-  \item \Q{What is Weber ratio? What does a low Weber ratio imply?} It is the ratio of the just noticeable increment in intensity $\Delta I$ to the background intensity $I$. A low Weber ratio implies high intensity discrimination capability of the human eye.
-  \item \Q{Why is m-adjacency preferred over 8-adjacency?} 8-adjacency can lead to multiple, ambiguous paths between two pixels (e.g., both diagonal and horizontal-vertical paths simultaneously). m-adjacency resolves this by choosing the diagonal path only when no horizontal-vertical path exists.
-  \item \Q{Explain the concept of false contouring.} If the number of quantization levels $L$ is too low (typically $< 16$ levels), the smooth transitions of intensity appear as discrete, nested bands of constant gray level with sharp, artificial boundaries.
-  \item \Q{How does city-block distance differ from chessboard distance?} $D_4$ distance (city-block) allows only horizontal and vertical movements, while $D_8$ distance (chessboard) allows both horizontal-vertical and diagonal movements. For any two points, $D_8(p,q) \le D_4(p,q)$.
-  \item \Q{What is spatial resolution and how is it measured?} It is the smallest discernible detail in an image. It is measured in terms of line pairs per unit distance or dots per inch (dpi).
-  \item \Q{What is the storage size of a $512 \times 512$ image with 256 gray levels?} $256 = 2^8$, so $k = 8$ bits. Total size $b = 512 \times 512 \times 8 = 2,097,152 \text{ bits} = 256 \text{ KB}$.
-  \item \Q{What causes aliasing in digital images?} Aliasing occurs when the sampling frequency is less than twice the maximum spatial frequency of the image (violating the Nyquist criterion), causing high-frequency details to wrap as moir\'{e} patterns.
-  \item \Q{Define a path between two pixels $p$ and $q$.} A path is a sequence of distinct pixels $(x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)$ where $(x_0, y_0) = p$, $(x_n, y_n) = q$, and $(x_i, y_i)$ is adjacent to $(x_{i-1}, y_{i-1})$ for all $1 \le i \le n$.
-  \item \Q{What are the components of an image sensing device?} An image sensing device consists of a filter (to select wavelength band), a sensing material (to convert photon energy to charge), and a readout circuit (to convert charge to voltage).
+\begin{enumerate}[topsep=0pt, label=\textbf{Q\arabic*.}, itemsep=4pt]
+  \item \Q{Define digital image, pixel, and pixel depth.} A digital image is a 2D discrete function $f(x,y)$ with finite coordinates and intensities. A pixel (pel) is its smallest addressable element. Pixel depth $k$ is the number of bits per pixel ($L=2^k$ gray levels).
+  \item \Q{In the DIP pipeline, which block feeds Representation and Description?} Segmentation (Step 8). Representation converts segmented pixel boundaries/regions into a form suitable for computer processing, and description extracts quantitative features.
+  \item \Q{State the difference between rods and cones, and what is the blind spot?} Cones lie mainly in the fovea, sense color, and operate in bright light (photopic). Rods cover the retina, sense dim light (scotopic), and are color-blind. The blind spot (optic disc) is where the optic nerve exits with zero photoreceptors.
+  \item \Q{What is Weber ratio? What does a low Weber ratio imply?} It is the ratio of the just noticeable increment in intensity $\Delta I_c$ to the background intensity $I$. A low Weber ratio implies high intensity discrimination capability of the human eye.
+  \item \Q{Distinguish between Mach band effect and simultaneous contrast.} Mach bands are perceived brightness overshoots/undershoots at sharp intensity steps; simultaneous contrast is when a uniform region's perceived brightness shifts depending on its surrounding background intensity.
+  \item \Q{Compare Nearest-Neighbor, Bilinear, and Bicubic interpolation for image zooming.} Nearest-neighbor copies the closest pixel (fast, blocky artifacts); Bilinear interpolates from 4 neighbors (smooth); Bicubic interpolates from 16 neighbors ($4\times4$, sharpest edges, highest computation).
+  \item \Q{Why is m-adjacency preferred over 8-adjacency?} 8-adjacency can lead to multiple, ambiguous paths between two pixels (e.g., both diagonal and horizontal-vertical paths simultaneously). m-adjacency resolves this by choosing the diagonal path only when $N_4(p) \cap N_4(q)$ has no pixels in $V$.
+  \item \Q{Explain false contouring and aliasing.} False contouring is artificial intensity banding due to insufficient quantization levels ($k < 4$). Aliasing (moir\'{e} patterns) occurs when spatial sampling violates the Nyquist rate.
+  \item \Q{How does city-block distance differ from chessboard distance?} $D_4$ (city-block) allows only horizontal/vertical steps, while $D_8$ (chessboard) allows diagonal steps as well. Always $D_8(p,q) \le D_4(p,q)$.
+  \item \Q{What is the storage size of a $512 \times 512$ image with 256 gray levels?} $256 = 2^8 \Rightarrow k = 8$ bits. Total size $b = 512 \times 512 \times 8 = 2,097,152 \text{ bits} = 256 \text{ KB}$.
 \end{enumerate}
-\tcbset{colbacktitle=myteal, coltitle=white}
 \end{tcolorbox}
 
 \begin{tcolorbox}[tikzbox, title={Comparison of Pixel Distances}]
@@ -536,12 +625,16 @@ Chessboard ($D_8$) & Horizontal, vertical, and diagonal & $\max(2,2) = 2$ \\[4pt
 
 
 % -- Module 2 -----------------------------------------------------------------
-\modulestart{2}{Gray Level Transformations}
+\modulestart{2}{Enhancement Domains \& Gray Level Transformations}
 
-\section{Gray Level Transformations}
+\section{Enhancement Domains \& Gray Level Transformations}
 % ===============================================================================
 
-Gray level transformations operate directly on individual pixel values in the spatial domain. The basic mapping function is $s = T(r)$, where $r$ is the input intensity and $s$ is the processed intensity.
+Image enhancement improves visual interpretability or prepares an image for automated analysis. Enhancement methods fall into two broad domains:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Spatial Domain:} Direct manipulation of pixels via $g(x,y) = T[f(x,y)]$. \textbf{Point processing} uses a $1\times1$ neighborhood ($s=T(r)$), whereas \textbf{neighborhood (mask) processing} uses an $m\times n$ window.
+  \item \textbf{Frequency Domain:} Modifies the 2D Discrete Fourier Transform $F(u,v)$ via a filter $H(u,v)$ as $G(u,v)=H(u,v)F(u,v)$, then takes the inverse 2D DFT.
+\end{itemize}
 
 \begin{tcolorbox}[defbox, title={Standard Gray Level Mapping Functions}]
 \begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt]
@@ -563,6 +656,11 @@ Gray level transformations operate directly on individual pixel values in the sp
     \begin{itemize}[leftmargin=1em, itemsep=1pt]
       \item $\gamma < 1$: Expands dark regions, compresses bright regions.
       \item $\gamma > 1$: Compresses dark regions, expands bright regions.
+    \end{itemize}
+  \item \textbf{Piecewise-Linear: Contrast Stretching \& Bit-Plane Slicing:}
+    \begin{itemize}[leftmargin=1em, itemsep=1pt]
+      \item \textbf{Contrast Stretching:} Expands a narrow input intensity range $[r_1, r_2]$ across $[0, L-1]$ using piecewise slopes to improve low-contrast images.
+      \item \textbf{Bit-Plane Slicing:} Decomposes an $8$-bit image into $8$ binary planes (bit $0$ LSB to bit $7$ MSB). Higher-order planes ($4\text{--}7$) hold visual structure; lower-order planes ($0\text{--}2$) contain fine detail/noise (useful in compression and watermarking).
     \end{itemize}
 \end{enumerate}
 \end{tcolorbox}
@@ -701,6 +799,19 @@ Let $D(u,v) = \sqrt{(u - M/2)^2 + (v - N/2)^2}$ be the distance from the center 
   \item \textbf{High-Pass Filters (HPF):} Sharpens images (high frequencies are kept, low frequencies attenuated). Formulas are $H_{\text{HPF}}(u,v) = 1 - H_{\text{LPF}}(u,v)$.
 \end{itemize}
 
+\subsection{Key 2D DFT Properties, Homomorphic Filtering, and Wiener Restoration}
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{2D DFT Properties:}
+    \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+      \item \textbf{Separability:} A 2D DFT can be computed via successive 1D DFTs along rows and then columns (reducing complexity).
+      \item \textbf{Translation / Centering:} Multiplying $f(x,y)$ by $(-1)^{x+y}$ shifts the DC origin $F(0,0)$ to the center $(M/2, N/2)$ of the frequency rectangle.
+      \item \textbf{DC Value \& Symmetry:} $F(0,0) = MN\bar{f}$ equals $MN$ times the average image intensity; for real $f(x,y)$, $F(u,v) = F^*(-u,-v)$ (conjugate symmetry).
+    \end{itemize}
+  \item \textbf{Homomorphic Filtering:} Since $f(x,y) = i(x,y)r(x,y)$, taking $\ln f = \ln i + \ln r$ separates illumination (low spatial frequencies) from reflectance (high frequencies). A high-emphasis filter attenuates $\gamma_L < 1$ (slow illumination variations) and boosts $\gamma_H > 1$ (edges/reflectance), then $\exp(\cdot)$ restores the image.
+  \item \textbf{Wiener Filter (Restoration Note):} Minimizes mean-square error between original and restored images under degradation $H(u,v)$ and noise:
+    $W(u,v) = \frac{H^*(u,v)}{|H(u,v)|^2 + S_\eta(u,v)/S_f(u,v)}$, balancing deblurring against noise amplification.
+\end{itemize}
+
 % ===============================================================================
 \section{Worked Examples}
 % ===============================================================================
@@ -837,12 +948,18 @@ Ramp Response Width & Produces thick, double-pixel edges & Produces thin, single
 
 
 % -- Module 3 -----------------------------------------------------------------
-\modulestart{3}{Color Models}
+\modulestart{3}{Color Physics \& Color Models}
 
-\section{Color Models}
+\section{Color Physics \& Color Models}
 % ===============================================================================
 
-Color models provide a standardized way to specify colors. They are typically categorized as hardware-oriented (RGB, YUV) or human-oriented (HSI).
+\begin{tcolorbox}[defbox, title={Color Physics \& Perception Primer}]
+\textbf{Achromatic vs. Chromatic Light:} \textit{Achromatic} light has only intensity (gray level). \textit{Chromatic} light spans wavelengths $\approx 400\text{--}700\text{ nm}$ and is characterized by \textbf{radiance} (total energy in Watts), \textbf{luminance} (perceived energy in lumens), and \textbf{brightness} (subjective descriptor).
+\par\vspace{2pt}\noindent
+\textbf{CIE Primaries \& Chromaticity:} CIE standardized primaries at Red ($700\text{ nm}$), Green ($546.1\text{ nm}$), and Blue ($435.8\text{ nm}$). Normalized trichromatic coefficients $x = X/(X+Y+Z)$, $y = Y/(X+Y+Z)$, $z = 1-x-y$ form the 2D CIE chromaticity diagram.
+\end{tcolorbox}
+
+Color models provide a standardized way to specify colors. They are categorized as hardware-oriented (RGB, CMY/CMYK, YUV) or human-oriented (HSI).
 
 \subsection{RGB Color Model}
 The RGB model is based on a 3D Cartesian coordinate system where the primary colors Red, Green, and Blue are at three corners. The values are typically normalized to $[0,1]$:
@@ -851,10 +968,20 @@ The RGB model is based on a 3D Cartesian coordinate system where the primary col
   \item Colors are additive: combining primaries yields secondary colors (Cyan, Magenta, Yellow).
 \end{itemize}
 
-\subsection{YUV Color Model}
+\subsection{CMY and CMYK Subtractive Color Models}
+Used in color printers and plotters where pigments \textit{subtract} (absorb) RGB components from white light:
+\begin{equation}
+  C = 1 - R, \qquad M = 1 - G, \qquad Y = 1 - B
+\end{equation}
+Because mixing $C+M+Y$ produces muddy brown rather than pure black, a fourth Black ($K$) ink channel is added in \textbf{CMYK}:
+\begin{equation}
+  K = \min(C, M, Y), \quad C' = C - K, \quad M' = M - K, \quad Y' = Y - K
+\end{equation}
+
+\subsection{YUV Color Model \& Color-to-Grayscale Conversion}
 Used widely in television transmission and video compression standards (like MPEG/H.26X). It decouples brightness (Luminance) from color (Chrominance):
 \begin{itemize}[leftmargin=*, itemsep=3.5pt]
-  \item \textbf{Y (Luminance):} Represents brightness information.
+  \item \textbf{Y (Luminance / Grayscale Conversion):} Represents perceived brightness (green contributes most due to human eye sensitivity). Converting an RGB image to grayscale uses $Y = 0.299R + 0.587G + 0.114B$.
   \item \textbf{U and V (Chrominance):} Represent color differences.
   \item Conversion from RGB to YUV:
     \begin{align}
@@ -940,8 +1067,10 @@ where $n$ is the number of color space dimensions (e.g., $n=3$ for RGB/HSI).
       s_i = \begin{cases} r_i & \text{if } \|\mathbf{z} - \mathbf{a}\| \le D_0 \\ 0.5 & \text{if } \|\mathbf{z} - \mathbf{a}\| > D_0 \end{cases}
     \end{equation}
   \item \textbf{Tone and Color Corrections:} Adjusting brightness, contrast, and gamma on color channels. Applying gamma correction on Intensity ($I$) in HSI space preserves the original hue and saturation, avoiding unwanted color shifts that occur when applying it directly on individual RGB channels.
+  \item \textbf{Pseudo-Color Image Processing:} Assigns colors to monochrome gray values for human visualization (e.g., medical/thermal imaging) via \textbf{Intensity Slicing} (splitting gray levels into planes mapped to colors) or \textbf{Gray-Level-to-Color Transformations} (three independent transfer functions $f_R, f_G, f_B$).
 \end{itemize}
 
+\newpage
 % ===============================================================================
 \section{Color Image Smoothing and Sharpening}
 % ===============================================================================
@@ -959,7 +1088,7 @@ For a neighborhood $S_{xy}$, the average vector is:
 \end{equation}
 Since vector addition is performed component-wise, smoothing each RGB channel independently yields the exact same result as full-color vector smoothing.
 
-\subsection{Color Image Sharpening}
+\subsection{Color Image Sharpening and Color Edge Detection}
 Sharpening utilizes the Laplacian operator. In RGB vector space:
 \begin{equation}
   \nabla^2 \mathbf{c}(x,y) = \begin{bmatrix}
@@ -969,6 +1098,8 @@ Sharpening utilizes the Laplacian operator. In RGB vector space:
   \end{bmatrix}
 \end{equation}
 Like smoothing, color sharpening can be executed by applying the Laplacian operator independently to the Red, Green, and Blue channels.
+\par\vspace{3pt}\noindent
+\textbf{Color Edge Detection (Di Zenzo Vector Gradient):} Unlike smoothing/sharpening, computing edges per channel and summing can miss opposing edges. Di Zenzo's method computes the vector gradient directly from $g_{xx} = \left|\frac{\partial \mathbf{c}}{\partial x}\right|^2$, $g_{yy} = \left|\frac{\partial \mathbf{c}}{\partial y}\right|^2$, and $g_{xy} = \frac{\partial \mathbf{c}}{\partial x} \cdot \frac{\partial \mathbf{c}}{\partial y}$ to find the maximum rate-of-change direction $\theta(x,y) = \frac{1}{2}\tan^{-1}\!\left(\frac{2g_{xy}}{g_{xx}-g_{yy}}\right)$.
 
 % ===============================================================================
 \section{Color Segmentation}
@@ -1123,9 +1254,18 @@ Decoupled Brightness & No & Yes (via $Y$) & Yes (via $I$) \\
 
 Image segmentation is based on one of two basic properties of intensity values: discontinuity (partitioning based on abrupt changes) or similarity (partitioning into homogeneous regions).
 
-\begin{tcolorbox}[defbox, title={Edge and Line Detection}]
-\textbf{Edge Detection:} The process of locating boundaries where intensity changes rapidly. These are classified as step edges (ideal abrupt transitions) or ramp edges (gradual, practical transitions due to blur).
+\begin{tcolorbox}[defbox, title={Discontinuity Detection Primitives}]
+\textbf{Point, Line, and Edge Detection:} Discontinuities are detected by convolving $f(x,y)$ with spatial mask $w$: $R = \sum_{i=1}^9 w_i z_i$. \textbf{Edges} are localized transitions classified as step edges (ideal abrupt jumps) or ramp edges (practical blurred transitions).
 \end{tcolorbox}
+
+\subsection{Point, Line, and Basic Edge Masks (1st \& 2nd Order)}
+Before advanced detectors like Canny, basic discontinuity operators use $3\times3$ masks:
+\begin{itemize}[leftmargin=*, itemsep=2.5pt]
+  \item \textbf{Point Detection:} Mask $\begin{bmatrix} -1 & -1 & -1 \\ -1 & 8 & -1 \\ -1 & -1 & -1 \end{bmatrix}$ detects an isolated point if $|R| \ge T$.
+  \item \textbf{Line Detection:} Directional $3\times3$ masks (row/column/$\pm 45^\circ$, e.g., horizontal $\begin{bmatrix} -1 & -1 & -1 \\ 2 & 2 & 2 \\ -1 & -1 & -1 \end{bmatrix}$) emphasize 1-pixel lines in the matching orientation.
+  \item \textbf{1st-Order Gradient Operators:} \textbf{Roberts} ($2\times2$ diagonal cross-differences $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$), \textbf{Prewitt} ($3\times3$ uniform weights $\pm 1$), and \textbf{Sobel} ($3\times3$ center weight $\pm 2$ for better noise smoothing).
+  \item \textbf{2nd-Order Operators (Zero-Crossings):} \textbf{Laplacian} $\nabla^2 f$ is isotropic and produces thin double-edges (noise-sensitive); \textbf{Marr-Hildreth (LoG)} smooths with a Gaussian first: $\nabla^2 G(x,y) = \left[\frac{x^2+y^2-2\sigma^2}{\sigma^4}\right]e^{-(x^2+y^2)/2\sigma^2}$.
+\end{itemize}
 
 \subsection{Canny Edge Detection Algorithm}
 The Canny detector is considered the optimal edge detector due to its low error rate, precise edge localization, and single response constraint.
@@ -1285,6 +1425,22 @@ Region-based segmentation groups pixels directly into regions based on similarit
 \end{tcolorbox}
 
 % ===============================================================================
+\section{Boundary Representation, Descriptors \& Watershed}
+% ===============================================================================
+
+Once segmentation isolates objects, boundary representation and region descriptors convert raw pixels into compact shape features (Step 9 of the DIP pipeline).
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{Chain Codes (Freeman):} Represent a boundary by a connected sequence of straight-line segments of specified length and direction using either \textbf{4-directional} ($0\text{--}3$, every $90^\circ$) or \textbf{8-directional} ($0\text{--}7$, every $45^\circ$) codes. Rotation/starting-point invariance is achieved via the \textbf{first difference} (counter-clockwise direction shifts) normalized to the minimum-magnitude integer.
+  \item \textbf{Boundary \& Region Descriptors:}
+    \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+      \item \textbf{Boundary Descriptors:} Boundary length, Diameter $\text{Diam}(B) = \max_{i,j}[D(p_i, p_j)]$, \textbf{Eccentricity} (ratio of major axis to minor axis), and \textbf{Fourier Descriptors} (1D DFT of complex boundary points $s(k)=x_k+jy_k$).
+      \item \textbf{Region Descriptors:} Area, Perimeter, Compactness ($P^2 / A$), and Topological Euler number ($E = C - H$, connected components minus holes).
+    \end{itemize}
+  \item \textbf{Morphological Watershed Segmentation:} Models the gradient magnitude image as a topographic relief flooded from regional minima. \textbf{Catchment basins} form regions; \textbf{watershed lines (dams)} built where floods meet form closed, 1-pixel-wide object boundaries. Marker-controlled watersheds prevent over-segmentation from noise.
+\end{itemize}
+
+% ===============================================================================
 \section{Worked Examples}
 % ===============================================================================
 
@@ -1401,12 +1557,12 @@ Open Boundaries & Yes (requires edge linking) & No (always yields closed regions
 
 
 % -- Module 5 -----------------------------------------------------------------
-\modulestart{5}{Limitations of Fourier Transform}
+\modulestart{5}{Limitations of Fourier Transform \& Wavelet Bridge}
 
-\section{Limitations of Fourier Transform}
+\section{Limitations of Fourier Transform \& Wavelet Bridge}
 % ===============================================================================
 
-The Fourier Transform is highly effective at analyzing stationary signals. However, it loses all temporal information when transforming to the frequency domain.
+While the 2D DFT (Module II) is ideal for global frequency filtering of stationary signals, image edges, corners, and transients are \textit{spatially localized}. Multi-resolution wavelets represent an image simultaneously across multiple scales (coarse-to-fine resolution) and locations, enabling progressive transmission and sparse edge representation.
 
 \begin{tcolorbox}[defbox, title={Time-Frequency Limitations}]
 \textbf{Uncertainty Principle (Heisenberg's):} States that one cannot simultaneously determine both the exact time location and frequency content of a signal with infinite precision:
@@ -1537,6 +1693,8 @@ Discrete wavelet decomposition and reconstruction are implemented using digital 
       H_0(-z)G_0(z) &+ H_1(-z)G_1(z) = 0 \quad \text{(Alias Cancellation)}
     \end{align}
   \item \textbf{Wavelet Packets:} In standard DWT, only the low-pass output is recursively decomposed. In \textbf{Wavelet Packet decomposition}, both the low-pass and high-pass branches are recursively filtered, producing a balanced tree.
+  \item \textbf{Fast Wavelet Transform (FWT) \& Haar Basis:} Mallat's FWT computes discrete wavelet coefficients in $O(N)$ operations by cascading 2-channel analysis filter banks without evaluating continuous integrals. The \textbf{Haar Wavelet} is the simplest orthogonal basis: scaling box $\phi(t) = 1$ on $[0,1)$ and mother step $\psi(t) = +1$ on $[0, 1/2)$, $-1$ on $[1/2, 1)$.
+  \item \textbf{Wavelet Image Denoising (Thresholding):} Taking DWT concentrates signal energy into a few large detail coefficients while noise spreads across small coefficients. \textbf{Hard thresholding} sets $|w| < T$ to $0$ (keeps $|w|\ge T$); \textbf{Soft thresholding} additionally shrinks kept coefficients by $T$ toward $0$ for smoother output.
 \end{itemize}
 
 % ===============================================================================
@@ -1665,13 +1823,22 @@ Suitable For & Stationary signals & Quasi-stationary & Non-stationary (transient
 
 Data compression reduces the amount of data required to represent a given quantity of information by identifying and eliminating statistical redundancies.
 
-\begin{tcolorbox}[defbox, title={Types of Image Redundancy}]
+\begin{tcolorbox}[defbox, title={Types of Image Redundancy \& Compression Metrics}]
 \begin{itemize}[leftmargin=*, itemsep=3.5pt]
   \item \textbf{Coding Redundancy:} Occurs when the codes assigned to gray levels do not minimize average code word length. Resolved by assigning shorter codes to highly probable intensities (entropy coding).
   \item \textbf{Inter-pixel (Spatial) Redundancy:} Results from the high correlation between adjacent pixels. We compress by encoding differences rather than absolute values (predictive coding).
   \item \textbf{Psycho-visual Redundancy:} Information that is ignored by the human visual system (e.g., fine details in highly textured or colored areas). Quantization represents this lossy elimination.
 \end{itemize}
+\par\vspace{3pt}\noindent
+\textbf{Compression Ratio \& Relative Redundancy:} If $n_1$ and $n_2$ are the numbers of information-carrying bits before and after compression, then $C_R = \frac{n_1}{n_2}$ and \textbf{Relative Data Redundancy} is $R_D = 1 - \frac{1}{C_R}$ (e.g., $C_R=10 \Rightarrow R_D = 0.9$, meaning $90\%$ redundancy).
 \end{tcolorbox}
+
+\subsection{Fidelity Criteria (Measuring Reconstruction Quality)}
+For lossy compression, distortion between original $f(x,y)$ and reconstructed $\hat{f}(x,y)$ ($M\times N$) is measured using:
+\begin{itemize}[leftmargin=*, itemsep=2.5pt]
+  \item \textbf{Objective Criteria:} Root Mean Square Error $e_{\text{rms}} = \sqrt{\frac{1}{MN}\sum_{x,y}[\hat{f}(x,y)-f(x,y)]^2}$, Signal-to-Noise Ratio $\text{SNR}_{\text{ms}} = \frac{\sum \hat{f}^2}{\sum (\hat{f}-f)^2}$, and Peak SNR $\text{PSNR} = 10\log_{10}\!\left(\frac{(L-1)^2}{\text{MSE}}\right)\text{ dB}$.
+  \item \textbf{Subjective Criteria:} Human viewer quality ratings (e.g., Mean Opinion Score, MOS on a 1--5 scale).
+\end{itemize}
 
 % ===============================================================================
 \section{Lossless Compression Methods}
@@ -1698,6 +1865,9 @@ The residual $e(n)$ has a highly peaked histogram centered at 0, which requires 
 % ===============================================================================
 
 Lossy compression yields high compression ratios by discarding psycho-visually redundant information, preventing exact image reconstruction.
+
+\subsection{Lossy Predictive Coding (DPCM with Quantizer)}
+Unlike lossless predictive coding, \textbf{lossy DPCM} inserts a \textbf{quantizer} inside the closed feedback loop before the entropy encoder. The predictor estimates $\hat{f}(n)$ from \textit{reconstructed} (quantized) past samples $\dot{f}(n-i) = \hat{f}(n-i) + \dot{e}(n-i)$ so that quantization error does not accumulate across pixels at the decoder.
 
 \subsection{Discrete Cosine Transform (DCT) and Transform Coding}
 Transform coding maps pixels into the frequency domain, concentrating energy into a few coefficients. The 2D DCT is defined as:
@@ -1907,15 +2077,22 @@ Progressive Display & Poor support & High support (resolution scalability) \\
 
 
 % -- Module 7 -----------------------------------------------------------------
-\modulestart{7}{Inter-Frame Redundancy}
+\modulestart{7}{Digital Video Basics \& Inter-Frame Redundancy}
 
-\section{Inter-Frame Redundancy}
+\section{Digital Video Basics \& Inter-Frame Redundancy}
 % ===============================================================================
 
-A video sequence is a series of consecutive images (frames) captured over time.
+A digital video sequence extends a 2D image into a 3D spatio-temporal signal $f(x,y,t)$, consisting of consecutive frames captured at a frame rate $R_f$ (frames per second, fps).
 
-\begin{tcolorbox}[defbox, title={Temporal Redundancy}]
-\textbf{Inter-Frame (Temporal) Redundancy:} Refers to the massive statistical correlation between successive frames. Since video frames are captured at high rates (typically 24 to 60 frames/sec), adjacent frames contain nearly identical background and object structures, with only minor spatial displacements.
+\begin{tcolorbox}[defbox, title={Digital Video Signal, Scanning \& Temporal Redundancy}]
+\textbf{Progressive vs. Interlaced Scanning:} \textit{Progressive} (e.g., 1080p) scans every horizontal line sequentially per frame; \textit{Interlaced} (e.g., 1080i) splits each frame into odd and even fields to halve bandwidth at the cost of motion combing.
+\par\vspace{2pt}\noindent
+\textbf{Uncompressed Video Storage / Bitrate:} For resolution $W \times H$, $b$ bits/pixel ($24\text{ bits} = 3\text{ bytes}$ for RGB), frame rate $\text{fps}$, and duration $T$ seconds:
+\begin{equation}
+  \text{Bitrate} = W \times H \times b \times \text{fps} \text{ (bps)}, \qquad \text{Storage} = \text{Bitrate} \times T \text{ (bits)}
+\end{equation}
+\par\vspace{2pt}\noindent
+\textbf{Inter-Frame (Temporal) Redundancy:} Refers to the massive statistical correlation between successive frames. Since video frames are captured at high rates (typically 24 to 60 fps), adjacent frames contain nearly identical background and object structures, with only minor spatial displacements.
 \end{tcolorbox}
 
 % ===============================================================================
@@ -1946,6 +2123,7 @@ The standard method for motion estimation.
       \item Evaluate 8 new locations around the new center. Repeat until step size is $1$.
     \end{enumerate}
     \textit{Computational savings: Requires only 25 computations for $p=7$, compared to 225 for Full Search.}
+  \item \textbf{Sub-Pixel (Half-Pel / Quarter-Pel) Motion Estimation:} True object motion rarely aligns to exact integer pixels. Bilinear/FIR interpolation creates half-pixel ($0.5$) or quarter-pixel ($0.25$) reference grids (used in MPEG-4/H.264), further reducing prediction residual energy.
 \end{itemize}
 
 % ===============================================================================
@@ -2133,6 +2311,19 @@ Comparing the calculated MAD values:
 Since $\text{MAD}(0,0) < \text{MAD}(-1,-1)$, the motion vector $\mathbf{v} = (0,0)$ is selected as the preferred motion vector.
 \end{tcolorbox}
 
+\begin{tcolorbox}[examplebox, unbreakable, title={Uncompressed Digital Video Bitrate and Storage}]
+\textbf{Problem:} Calculate the uncompressed bitrate (in Mbps) and storage required for $10\text{ seconds}$ of $640 \times 480$ RGB color video ($3\text{ bytes/pixel}$) at $30\text{ fps}$.
+
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Pixels per frame $= 640 \times 480 = 307,200\text{ pixels}$.
+  \item Bytes per frame $= 307,200 \times 3 = 921,600\text{ bytes} = 7,372,800\text{ bits}$.
+  \item \textbf{Bitrate:} $7,372,800 \times 30 = 221,184,000\text{ bps} \approx 221.18\text{ Mbps}$.
+  \item \textbf{Storage ($10\text{ s}$):} $921,600 \times 30 \times 10 = 276,480,000\text{ bytes} \approx 263.67\text{ MiB}$ ($276.48\text{ MB}$).
+\end{itemize}
+\end{tcolorbox}
+
 \newpage
 
 % ===============================================================================
@@ -2207,7 +2398,7 @@ Random Access Point & Yes & No & No \\
 \section{Temporal Video Segmentation}
 % ===============================================================================
 
-Video segmentation partitions a video sequence into structurally meaningful units. Temporal segmentation focuses on dividing the video stream into continuous camera sequences called \textbf{shots}.
+In the video structure hierarchy (\textbf{Video $\to$ Scene $\to$ Shot $\to$ Frame}), video segmentation partitions a stream into meaningful temporal units (shots) or spatial moving objects. Temporal segmentation focuses on dividing the video stream into continuous camera sequences called \textbf{shots}.
 
 \begin{tcolorbox}[defbox, title={Video Shot Definitions}]
 \textbf{Video Shot:} A continuous sequence of frames captured by a single camera without interruption.
@@ -2298,6 +2489,22 @@ Object tracking monitors the position and trajectory of a segmented object over 
   \item \textbf{Mean-Shift Tracking:} A non-parametric iterative algorithm that locates the local maxima (peak) of a probability distribution (e.g., color histogram). It moves a tracking window towards the center of gravity of the target color distribution in each frame.
   \item \textbf{Particle Filters:} Uses Monte Carlo simulations (representing the target state probability distribution by a set of weighted particles) to track objects in non-Gaussian, non-linear environments.
 \end{enumerate}
+
+% ===============================================================================
+\section{Image Recognition and Classification Basics}
+% ===============================================================================
+
+After segmentation and feature description (Step 10 of the DIP pipeline), object recognition assigns a label to an object based on its feature vector $\mathbf{x} = [x_1, x_2, \dots, x_n]^T$.
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{Decision-Theoretic Recognition:} Classifies quantitative feature vectors into $W$ pattern classes $\{\omega_1, \dots, \omega_W\}$:
+    \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+      \item \textbf{Minimum-Distance Classifier:} Assigns $\mathbf{x}$ to the class whose prototype mean vector $\mathbf{m}_j$ maximizes linear decision function $d_j(\mathbf{x}) = \mathbf{x}^T\mathbf{m}_j - \frac{1}{2}\mathbf{m}_j^T\mathbf{m}_j$ (minimizing Euclidean distance $\|\mathbf{x}-\mathbf{m}_j\|$).
+      \item \textbf{Correlation / Template Matching:} Slides subimage template $w(x,y)$ over $f(x,y)$ and locates peak normalized cross-correlation.
+      \item \textbf{Optimum Bayes Classifier:} Minimizes expected classification loss using class prior probabilities $P(\omega_j)$ and likelihoods $p(\mathbf{x}|\omega_j)$.
+    \end{itemize}
+  \item \textbf{Structural Recognition:} Represents complex shapes as relationships among primitives (e.g., strings from chain codes, trees, or graphs) and classifies via formal grammar parsing or graph matching.
+\end{itemize}
 
 % ===============================================================================
 \section{Worked Examples}

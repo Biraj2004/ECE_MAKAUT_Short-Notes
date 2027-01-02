@@ -186,7 +186,7 @@
 \section{Bi-orthogonal Wavelets}
 % ===============================================================================
 
-Orthonormal wavelets (like the Daubechies family) cannot be symmetric (except for the Haar wavelet). In image processing, asymmetry introduces phase distortion, which is highly visible. To achieve both \textbf{compact support}, \textbf{orthogonality}, and \textbf{symmetry} (linear phase), we relax the self-orthogonality requirement and use \textbf{Bi-orthogonal Wavelets}.
+While Module 4 focused on single-basis orthonormal filter banks (which cannot be symmetric except Haar), linear-phase symmetry is essential in image processing to avoid boundary artifacts. Orthonormal wavelets (like the Daubechies family) cannot be symmetric (except for the Haar wavelet). In image processing, asymmetry introduces phase distortion, which is highly visible. To achieve both \textbf{compact support}, \textbf{orthogonality}, and \textbf{symmetry} (linear phase), we relax the self-orthogonality requirement and use \textbf{Bi-orthogonal Wavelets}.
 
 \subsection{Dual Scaling and Wavelet Functions}
 A bi-orthogonal wavelet system uses two scaling functions ($\phi$, $\tilde{\phi}$) and two wavelet functions ($\psi$, $\tilde{\psi}$):
@@ -274,30 +274,30 @@ In a standard DWT, only the low-frequency approximation coefficients ($a_j$) are
 
 \begin{tcolorbox}[tikzbox, title={Wavelet Packet (WP) vs. Standard DWT Trees}]
 \centering
-\begin{tikzpicture}[scale=0.9,
-  node/.style={circle, draw=mydark, fill=mygray, minimum size=0.8cm, font=\tiny\bfseries}]
+\begin{tikzpicture}[scale=0.86,
+  node/.style={circle, draw=mydark, fill=mygray, minimum size=0.75cm, font=\tiny\bfseries}]
   
   % Standard DWT Tree
-  \node at (1.5,2.5) {\small\bfseries Standard DWT Tree (Octave-Band)};
-  \node[node] (s0) at (1.5,1.5) {$x$};
-  \node[node] (sa1) at (0.5,0.5) {$a_1$};
-  \node[node] (sd1) at (2.5,0.5) {$d_1$};
-  \node[node] (sa2) at (-0.3,-0.5) {$a_2$};
-  \node[node] (sd2) at (1.3,-0.5) {$d_2$};
+  \node[font=\footnotesize\bfseries] at (1.1,2.45) {Standard DWT Tree (Octave-Band)};
+  \node[node] (s0) at (1.1,1.5) {$x$};
+  \node[node] (sa1) at (0.1,0.5) {$a_1$};
+  \node[node] (sd1) at (2.1,0.5) {$d_1$};
+  \node[node] (sa2) at (-0.6,-0.5) {$a_2$};
+  \node[node] (sd2) at (0.8,-0.5) {$d_2$};
   \draw[arrow] (s0) -- (sa1);
   \draw[arrow] (s0) -- (sd1);
   \draw[arrow] (sa1) -- (sa2);
   \draw[arrow] (sa1) -- (sd2);
 
   % Wavelet Packet Tree
-  \node at (7.5,2.5) {\small\bfseries Wavelet Packet Tree (Full Binary)};
-  \node[node] (w0) at (7.5,1.5) {$x$};
-  \node[node] (wa1) at (6.5,0.5) {$a_1$};
-  \node[node] (wd1) at (8.5,0.5) {$d_1$};
-  \node[node] (wa2) at (5.7,-0.5) {$aa_2$};
-  \node[node] (wad2) at (7.1,-0.5) {$da_2$};
-  \node[node] (wda2) at (7.9,-0.5) {$ad_2$};
-  \node[node] (wd2) at (9.3,-0.5) {$dd_2$};
+  \node[font=\footnotesize\bfseries] at (8.0,2.45) {Wavelet Packet Tree (Full Binary)};
+  \node[node] (w0) at (8.0,1.5) {$x$};
+  \node[node] (wa1) at (7.0,0.5) {$a_1$};
+  \node[node] (wd1) at (9.0,0.5) {$d_1$};
+  \node[node] (wa2) at (6.1,-0.5) {$aa_2$};
+  \node[node] (wad2) at (7.4,-0.5) {$da_2$};
+  \node[node] (wda2) at (8.6,-0.5) {$ad_2$};
+  \node[node] (wd2) at (9.9,-0.5) {$dd_2$};
   \draw[arrow] (w0) -- (wa1);
   \draw[arrow] (w0) -- (wd1);
   \draw[arrow] (wa1) -- (wa2);
@@ -305,7 +305,6 @@ In a standard DWT, only the low-frequency approximation coefficients ($a_j$) are
   \draw[arrow] (wd1) -- (wda2);
   \draw[arrow] (wd1) -- (wd2);
 \end{tikzpicture}
-\tcbset{after={\color{black}}}
 \end{tcolorbox}
 
 \textbf{Advantages of Wavelet Packets:}
@@ -313,6 +312,16 @@ In a standard DWT, only the low-frequency approximation coefficients ($a_j$) are
   \item \textbf{Rich Spectral Breakdown:} Yields $2^J$ subbands at level $J$, dividing the frequency spectrum uniformly (equal-width subbands).
   \item \textbf{Best Basis Selection:} Using entropy metrics (like \textbf{Shannon entropy}), the algorithm selects the optimal path through the tree to maximize sparsity, matching the signal's specific frequency patterns.
 \end{itemize}
+
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: 2D Separable DWT Subband Dimensions}}]
+\textbf{Problem:} A $512 \times 512$ grayscale image undergoes a 2-level separable 2D DWT decomposition. State the subband names and pixel dimensions at Level 1 and Level 2.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Level 1:} Produces four subbands ($\text{LL}_1, \text{LH}_1, \text{HL}_1, \text{HH}_1$), each of size $256 \times 256$ pixels.
+  \item \textbf{Level 2 (applied to $\text{LL}_1$):} Produces four subbands ($\text{LL}_2, \text{LH}_2, \text{HL}_2, \text{HH}_2$), each of size $128 \times 128$ pixels (total $7$ subbands keeping $512^2$ total coefficients).
+\end{itemize}
+\end{tcolorbox}
 
 \newpage
 % ===============================================================================

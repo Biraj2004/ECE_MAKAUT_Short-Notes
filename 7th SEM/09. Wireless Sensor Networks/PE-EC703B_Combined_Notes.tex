@@ -64,14 +64,14 @@
 \renewcommand{\cftsecfont}{\normalsize\bfseries\color{mydark}}
 \renewcommand{\cftsecpagefont}{\normalsize\bfseries\color{mydark}}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
-\setlength{\cftbeforesecskip}{7pt}
+\setlength{\cftbeforesecskip}{5pt}
 \renewcommand{\cftsubsecfont}{\small\color{mydark}}
 \renewcommand{\cftsubsecpagefont}{\small\color{mydark}}
-\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{2pt}
 \setlength{\cftsubsecindent}{1.4em}
 \renewcommand{\cftpartfont}{\normalsize\bfseries\color{myteal}}
 \renewcommand{\cftpartpagefont}{\normalsize\bfseries\color{myteal}}
-\setlength{\cftbeforepartskip}{14pt}
+\setlength{\cftbeforepartskip}{10pt}
 \renewcommand{\arraystretch}{1.45}
 \setlength{\tabcolsep}{6pt}
 \arrayrulecolor{mydark}
@@ -284,6 +284,7 @@ A WSN consists of:
 \end{tikzpicture}
 \end{tcolorbox}
 
+\newpage
 % ===============================================================================
 \section{Unique Constraints and Challenges in WSN}
 % ===============================================================================
@@ -451,6 +452,18 @@ WSNs are classified based on deployment medium, node mobility, and communication
 \end{longtable}
 \endgroup}
 
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: Single-Hop vs. Two-Hop Transmit Energy}}]
+\textbf{Problem:} A sensor node transmits a packet of $l = 2,000\text{ bits}$ over distance $d = 100\text{ m}$ to the sink. Using the free-space radio model with $E_{\text{elec}} = 50\text{ nJ/bit}$ and $\varepsilon_{\text{fs}} = 10\text{ pJ/bit/m}^2$, compare the total energy of (a) direct transmission ($100\text{ m}$) vs. (b) 2-hop relay via a midpoint node ($50\text{ m} + 50\text{ m}$, including $E_{\text{rx}}$ at relay).
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) Direct ($100\text{ m}$):}
+    $E_{\text{direct}} = l(E_{\text{elec}} + \varepsilon_{\text{fs}}d^2) = 2000\left(50\times 10^{-9} + 10\times 10^{-12}\times 100^2\right) = 2000(50 + 100)\text{ nJ} = 300\,\mu\text{J}$.
+  \item \textbf{(b) Two-Hop ($50\text{ m} + 50\text{ m}$):}
+    Each $50\text{ m}$ TX takes $2000(50 + 10^{-2}\times 2500)\text{ nJ} = 2000(75)\text{ nJ} = 150\,\mu\text{J}$; relay RX takes $2000\times 50\text{ nJ} = 100\,\mu\text{J}$. Note that $150 + 100 + 150 = 400\,\mu\text{J}$ in short-range free-space, whereas for longer links ($d > d_0$, multipath $d^4$) or when the relay aggregates data, multi-hop saves massive energy and keeps RF power within $0\text{ dBm}$ limits.
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 \newpage
 \begin{center}
@@ -551,6 +564,8 @@ Mobile & Land/air & RF & Dynamic topology \\
 
 \section{Mobile Ad-hoc Networks (MANETs)}
 % ===============================================================================
+
+After understanding WSN concepts and constraints in Module 1, we compare WSNs against their closest wireless cousin—MANETs—and examine the hardware building blocks inside a single sensor mote.
 
 \begin{tcolorbox}[defbox, title={\textbf{MANET --- Definition}}]
 A \textbf{Mobile Ad-hoc Network (MANET)} is a self-configuring, infrastructure-free wireless network of mobile devices (laptops, PDAs, smartphones) that communicate directly with each other through multi-hop wireless links. There is no fixed base station or access point; every node acts as both a \textbf{host} and a \textbf{router}.
@@ -836,6 +851,17 @@ E_{\text{node}} = E_{\text{sense}} + E_{\text{process}} + E_{\text{tx}} + E_{\te
 \textbf{Key insight:} Communication energy $\gg$ computation energy. Reducing data volume (aggregation) and distance (clustering) drastically extends node lifetime.
 \end{tcolorbox}
 
+\begin{tcolorbox}[examplebox, unbreakable, title={\textbf{Worked Example: Duty Cycling and Node Battery Lifetime}}]
+\textbf{Problem:} A sensor node is powered by a $3\text{ V}$, $2400\text{ mAh}$ battery pack. Its RF transceiver draws $20\text{ mA}$ in active TX/RX mode and $0.02\text{ mA}$ ($20\,\mu\text{A}$) in sleep mode. Compare the node lifetime for (a) Always-ON operation vs. (b) $1\%$ duty cycle ($10\text{ ms}$ active every $1\text{ s}$).
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) Always-ON ($100\%$):} $I_{\text{avg}} = 20\text{ mA} \implies T = \frac{2400\text{ mAh}}{20\text{ mA}} = 120\text{ hours} = 5\text{ days}$.
+  \item \textbf{(b) $1\%$ Duty Cycle:} $I_{\text{avg}} = (0.01 \times 20) + (0.99 \times 0.02) = 0.2 + 0.0198 \approx 0.2198\text{ mA}$.
+    $$T = \frac{2400\text{ mAh}}{0.2198\text{ mA}} \approx 10,919\text{ hours} \approx 455\text{ days}\text{ (over 1.2 years!)}$$
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 \newpage
 \begin{center}
@@ -938,6 +964,8 @@ Node failures & Exceptional & Expected \\
 
 \section{MAC Protocols for WSN}
 % ===============================================================================
+
+With single-node hardware and radio energy constraints established (Module 2), we now examine the communication protocols that schedule when motes wake up to share the channel (MAC layer) and how packets reach the sink (Routing layer).
 
 \begin{tcolorbox}[defbox, title={\textbf{MAC Protocol --- Definition}}]
 A \textbf{Medium Access Control (MAC) protocol} governs how sensor nodes share the common wireless channel. In WSN, the MAC layer has an additional critical responsibility: \textbf{energy management} --- scheduling the radio's sleep/wake cycle to minimize idle listening, overhearing, and collision-related retransmissions.
@@ -1404,6 +1432,17 @@ r \leq \frac{R}{\sqrt{5}}
 \]
 where $R$ is the wireless transmission range of the nodes.
 
+\begin{tcolorbox}[examplebox, unbreakable, title={\textbf{Worked Example: LEACH Cluster-Head Probability \& GAF Grid Size}}]
+\textbf{Problem:} (a) In a LEACH network with target cluster-head fraction $p = 0.05$ ($5\%$), what is the cluster-head election probability $P(n)$ for an eligible node ($n \notin G$) in round $r = 4$? (b) If a WSN node's radio range is $R = 50\text{ m}$, find the maximum GAF virtual grid cell size $r$.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{(a) LEACH Probability:} $\frac{1}{p} = 20$ rounds per epoch. $r \bmod 20 = 4$.
+    $$P(n) = \frac{0.05}{1 - 0.05(4)} = \frac{0.05}{0.80} = 0.0625\text{ (6.25\%)}$$
+  \item \textbf{(b) GAF Grid Size:} $r \le \frac{R}{\sqrt{5}} = \frac{50}{2.236} \approx 22.36\text{ m}$.
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 \newpage
 \begin{center}
@@ -1530,6 +1569,8 @@ GAF & Routing & Grid-based sleep management & Topology control, sleep cells \\
 
 \section{Dissemination Protocols for Large Sensor Networks}
 % ===============================================================================
+
+Scaling beyond small clusters (Module 3) to thousands of nodes requires large-scale data dissemination, chain-based gathering and fusion, end-to-end QoS guarantees, and lightweight cryptographic security against exposed-node attacks.
 
 \begin{tcolorbox}[defbox, title={\textbf{Data Dissemination --- Definition}}]
 \textbf{Data dissemination} in WSN refers to the protocols and mechanisms by which data (or interest/queries) is \textbf{propagated} across the network from a source to one or more destinations. In large sensor networks, efficient dissemination avoids flooding, reduces redundancy, and saves energy.
@@ -1827,6 +1868,17 @@ Standard MACs require the receiver to share the key with the sender. In broadcas
   \item \textbf{Threshold-based schemes:} A secret key is split into $n$ shares using Shamir's Secret Sharing; any $k$ out of $n$ nodes can reconstruct the key.
 \end{itemize}
 
+\begin{tcolorbox}[examplebox, title={\textbf{Worked Example: Data Aggregation Energy Savings}}]
+\textbf{Problem:} Suppose $k = 8$ sensor nodes in a cluster each generate a $b = 500\text{-bit}$ temperature packet and send it to a Cluster Head (CH) located $1\text{ hop}$ from the sink. If the energy to transmit 1 bit to the sink is $E_{\text{tx/bit}} = 120\text{ nJ/bit}$, compute the transmission energy saved per round by aggregating the 8 readings into 1 packet at the CH.
+\par\noindent\rule{\linewidth}{0.5pt}\par
+\textbf{Solution:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item Without aggregation (8 packets forwarded): $8 \times 500 \times 120\text{ nJ} = 480\,\mu\text{J}$.
+  \item With aggregation (1 packet forwarded): $1 \times 500 \times 120\text{ nJ} = 60\,\mu\text{J}$.
+  \item \textbf{Energy Saved:} $E_{\text{saved}} = (k - 1) \times b \times E_{\text{tx/bit}} = 7 \times 500 \times 120\text{ nJ} = 420\,\mu\text{J}$ ($87.5\%$ reduction).
+\end{itemize}
+\end{tcolorbox}
+
 % ===============================================================================
 \newpage
 \begin{center}
@@ -1931,6 +1983,8 @@ Node capture & Physical & Key pre-distribution, threshold \\
 
 \section{Design Principles for Wireless Sensor Networks}
 % ===============================================================================
+
+Having covered networking, routing, and security protocols (Modules 1--4), we conclude by synthesizing the cross-layer design principles, WSN-to-Internet gateway integration, and TinyOS/nesC software architecture that tie a real mote deployment together.
 
 WSN design is fundamentally different from traditional network design. The scarcity of energy, computation, and memory requires application-aware, cross-layer, and energy-first design principles.
 
@@ -2248,6 +2302,23 @@ Long-running operations (radio TX, ADC conversion) are split into:
 \textbf{Use case} & WSN motes (8/16-bit MCU) & General-purpose (Raspberry Pi) & IoT/embedded (ARM Cortex-M) \\
 \hline
 \end{tabularx}}
+
+\begin{tcolorbox}[examplebox, unbreakable, title={\textbf{Worked Example: Minimal nesC Module \& Configuration Wiring}}]
+\textbf{Goal:} Toggle an LED periodically every $500\text{ ms}$ using TinyOS split-phase \texttt{Boot} and \texttt{Timer} interfaces.
+\par\vspace{3pt}\noindent
+\textbf{1. Module (\texttt{BlinkC.nc}):}
+\par\noindent\texttt{module BlinkC \{ uses interface Boot; uses interface Timer<TMilli> as T0; uses interface Leds; \}}\\
+\texttt{implementation \{}\\
+\texttt{\quad event void Boot.booted() \{ call T0.startPeriodic(500); \}}\\
+\texttt{\quad event void T0.fired() \{ call Leds.led0Toggle(); \}}\\
+\texttt{\}}
+\par\vspace{3pt}\noindent
+\textbf{2. Configuration (\texttt{BlinkAppC.nc} --- compile-time wiring):}
+\par\noindent\texttt{configuration BlinkAppC \{\} implementation \{}\\
+\texttt{\quad components MainC, BlinkC, LedsC, new TimerMilliC() as T;}\\
+\texttt{\quad BlinkC.Boot -> MainC.Boot; BlinkC.T0 -> T; BlinkC.Leds -> LedsC;}\\
+\texttt{\}}
+\end{tcolorbox}
 
 % ===============================================================================
 \newpage
